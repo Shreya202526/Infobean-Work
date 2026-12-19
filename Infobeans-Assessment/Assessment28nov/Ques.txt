@@ -1,0 +1,325 @@
+QNO 1: Employee Payroll Management System
+
+Maximum Marks: 10
+
+Time:90 mins
+
+A company wants to develop an Employee Payroll Management System using Python, MySQL and Layered Architecture.
+
+The system should allow the company to manage employee records, generate department-wise reports, increment employee salaries and analyze employee salary details.
+
+1. Database Design
+
+Create a database named:
+
+`company_db`
+
+Create the following table:
+
+Table Name: employee
+
+| Field Name | Data Type |
+|---|---|
+| emp_id | INT PRIMARY KEY |
+| emp_name | VARCHAR(50) |
+| department | VARCHAR(30) |
+| salary | DECIMAL(10,2) |
+| experience | INT |
+
+
+create table employee(emp_id INT,emp_name VARCHAR(20),department VARCHAR(20),salary decimal(10,2),experience INT);
+
+
+ Sample Data
+
+Insert the following records into the employee table:
+
+| emp_id | emp_name | department | salary | experience |
+|---|---|---|---:|---:|
+| 101 | Amit | IT | 45000 | 3 |
+| 102 | Rahul | HR | 35000 | 5 |
+| 103 | Priya | IT | 60000 | 7 |
+| 104 | Neha | Finance | 50000 | 4 |
+| 105 | Rohit | IT | 30000 | 2 |
+
+insert into employee(emp_id,emp_name,department,salary,experience)
+values
+(101 ,'Amit' , 'IT' ,45000 ,3),
+(102,'Rahul','HR',35000,5),
+(103,'Priya','IT',60000,7),
+(104,'Neha','Finance',50000,4),
+(105,'Rohit','IT',30000,2);
+
+
+
+
+2. Project Structure
+
+Develop a menu-driven Employee Payroll Management System using the following layered architecture:
+
+
+EmployeePayrollSystem/
+│
+├── database/
+│   └── connection.py
+│
+├── dao/
+│   └── employee_dao.py
+│
+├── service/
+│   └── employee_service.py
+│
+└── main.py
+```
+
+3. Application Requirements
+
+The application should provide the following operations:
+
+Menu 1: Add Employee
+
+Accept the following details from the user:
+
+- Employee ID
+- Employee Name
+- Department
+- Salary
+- Experience
+
+-->Processing:
+- Insert the employee details into the employee table.
+- Employee ID must be unique.
+- Validate that salary and experience are not negative.
+
+-->Expected Output:**
+
+Enter Employee ID: 106
+Enter Employee Name: Sneha
+Enter Department: HR
+Enter Salary: 42000
+Enter Experience: 4
+
+Employee added successfully!
+
+If the employee ID already exists, display:
+
+Employee ID already exists!
+
+Menu 2: Update Employee
+
+Accept the following details:
+
+- Employee ID
+- New Employee Name
+- New Salary
+
+Processing:
+- Update the employee name and salary for the given employee ID.
+- Display an appropriate message based on whether the record was updated.
+- Salary must not be negative.
+
+Expected Output:
+
+Enter Employee ID: 101
+Enter New Employee Name: Amit Sharma
+Enter New Salary: 50000
+
+Employee details updated successfully!
+
+If the employee ID does not exist, display:
+
+Employee not found!
+
+Menu 3: Display All Employees
+
+Processing:
+- Retrieve all employee records from the database.
+- Display employee ID, name, department, salary and experience.
+- Display records in ascending order of salary.
+
+Expected Output:
+
+Employee ID | Name  | Department | Salary | Experience
+-------------------------------------------------------
+105         | Rohit | IT         | 30000  | 2
+102         | Rahul | HR         | 35000  | 5
+101         | Amit  | IT         | 45000  | 3
+104         | Neha  | Finance    | 50000  | 4
+103         | Priya | IT         | 60000  | 7
+```
+
+ Menu 4: Department-wise Employee Report
+
+Accept the department name from the user.
+
+**Processing:**
+- Retrieve all employees belonging to the specified department.
+- Display complete details of those employees.
+- Calculate and display the total number of employees in that department.
+- Calculate and display the average salary of that department.
+- If no employees belong to the specified department, display an appropriate message.
+
+Expected Output:
+
+Enter Department Name: IT
+
+Employees in IT Department
+--------------------------------
+101 | Amit  | 45000 | 3
+103 | Priya | 60000 | 7
+105 | Rohit | 30000 | 2
+
+Total Employees: 3
+Average Salary: 45000.00
+
+Menu 5: Salary Increment
+
+Accept the following details from the user:
+
+- Department Name
+- Increment Percentage
+
+Processing:
+- Increase the salary of all employees belonging to the specified department by the given percentage.
+- Display the number of employees whose salaries were updated.
+- Do not accept a negative increment percentage.
+- If no employees belong to the specified department, display an appropriate message.
+
+Expected Output:
+
+Enter Department Name: IT
+Enter Increment Percentage: 10
+
+Salary increment applied successfully!
+Number of employees updated: 3
+
+**Example:**
+
+If an employee's current salary is ₹45,000 and the increment percentage is 10%, the new salary should be:
+
+```text
+New Salary = 45000 + (45000 * 10 / 100)
+
+New Salary = 49500
+```
+
+Menu 6: Display Highest Paid Employee
+
+**Processing:**
+- Retrieve the employee having the highest salary from the employee table.
+- Display complete employee details, including employee ID, name, department, salary and experience.
+- If multiple employees have the same highest salary, display all such employees.
+
+**Expected Output:**
+
+Highest Paid Employee Details
+--------------------------------
+Employee ID: 103
+Employee Name: Priya
+Department: IT
+Salary: 60000
+Experience: 7 Years
+```
+
+Menu 7: Display Employees Above Average Salary
+
+**Processing:**
+- Calculate the average salary of all employees in the employee table.
+- Display the complete details of employees whose salary is greater than the overall average salary.
+- Use an SQL subquery to calculate the average salary.
+- If no employees satisfy the condition, display an appropriate message.
+
+**Expected Output:**
+
+```text
+Employees Having Salary Above Average
+--------------------------------------
+
+Employee ID: 103
+Employee Name: Priya
+Department: IT
+Salary: 60000
+Experience: 7 Years
+```
+
+Menu 8: Exit
+
+- Terminate the application.
+- Display an appropriate exit message.
+
+**Expected Output:**
+
+```text
+Thank you for using Employee Payroll Management System!
+```
+
+4. Expected Main Menu
+
+The application must continuously display the following menu until the user selects Exit.
+
+========== EMPLOYEE PAYROLL MANAGEMENT SYSTEM ==========
+
+1. Add Employee
+2. Update Employee
+3. Display All Employees
+4. Department-wise Employee Report
+5. Salary Increment
+6. Display Highest Paid Employee
+7. Display Employees Above Average Salary
+8. Exit
+
+========================================================
+
+Enter your choice:
+
+5. Architecture Rules
+
+Students must strictly follow the given layered architecture.
+
+**Database Layer – connection.py**
+
+- Establish a connection with the MySQL database.
+- Create a function to return the database connection.
+
+**DAO Layer – employee_dao.py**
+
+- Write all SQL queries in this layer.
+- Implement database operations using Python MySQL Connector.
+- Use parameterized queries.
+- Perform INSERT, UPDATE and SELECT operations.
+
+**Service Layer – employee_service.py**
+
+- Implement business logic and validations.
+- Validate employee details wherever required.
+- Call the appropriate DAO methods.
+- Handle business-related conditions and messages.
+
+Main Layer – main.py
+
+- Display the menu.
+- Accept input from the user.
+- Call the appropriate Service Layer methods.
+- Display results and messages.
+
+ 6. General Instructions
+
+1. Use Python MySQL Connector (PDBC).
+2. Follow the given layered architecture strictly.
+3. Do not write SQL queries in `main.py` or `employee_service.py`.
+4. Use parameterized queries to prevent SQL injection.
+5. All database operations must be performed using PDBC.
+
+Important: Students must implement all the above operations and demonstrate the working application.
+
+Marks distribution..
+S.No. Component Marks
+1 Structure Design, Database Connection and Model Creation 1
+2 Add Employee 0.5
+3 Update Employee 0.5
+4 Display All Employees 1
+5 Department-wise Employee Report 1.5
+6 Salary Increment 1.5
+7 Display Highest Paid Employee 2
+8 Display Employees Above Average Salary 2
+Total 10 Marks

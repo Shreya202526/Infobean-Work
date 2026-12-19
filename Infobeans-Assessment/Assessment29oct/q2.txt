@@ -1,0 +1,135 @@
+Employee Management System(3.5)
+
+Write SQL queries for all the following questions using the `employees` table and sample data provided below.
+
+Table: `employees`
+
+Columns: `employee_id`, `employee_name`, `department`, `city`, `salary`, `joining_date`, `experience`, `age`, `gender`,
+ `employment_type`, `skills`, `email`, `manager_id`
+create table employees(employee_id INT PRIMARY KEY,employee_name VARCHAR(20),department VARCHAR(20),city VARCHAR(20),salary DECIMAL(10,2),joining_date DATE,experience INT,age INT,gender enum('male','female'),employment_type varchar(20),skills set('java','sql','python','react','spring'),email VARCHAR(30),manager_id INT);
+
+
+Sample Data
+
+| employee_id | employee_name | department | city | salary | joining_date | experience | age | gender | employment_type | skills | email | manager_id |
+|---:|---|---|---|---:|---|---:|---:|---|---|---|---|---:|
+| 101 | Amit Sharma | IT | Indore | 75000 | 2023-05-10 | 5 | 30 | MALE | FULL_TIME | JAVA,SQL,SPRING | amit@company.com | 501 |
+| 102 | Sneha Patel | Finance | Pune | 65000 | 2024-02-15 | 4 | 28 | FEMALE | FULL_TIME | SQL,PYTHON | sneha@company.com | 502 |
+| 103 | Rahul Verma | Development | Delhi | 85000 | 2022-08-20 | 7 | 32 | MALE | FULL_TIME | JAVA,SQL,REACT | rahul@company.com | 501 |
+| 104 | Anjali Gupta | HR | Mumbai | 35000 | 2023-11-01 | 3 | 27 | FEMALE | CONTRACT | SQL | NULL | 503 |
+| 105 | Suresh Kumar | IT | Bhopal | 28000 | 2021-06-12 | 6 | 35 | MALE | FULL_TIME | JAVA,SPRING | NULL | NULL |
+| 106 | Priya Singh | Development | Indore | 95000 | 2025-01-10 | 4 | 29 | FEMALE | FULL_TIME | PYTHON,REACT,SQL | priya@company.com | 501 |
+| 107 | Arjun Mehta | Finance | Delhi | 45000 | 2022-03-25 | 3 | 26 | MALE | PART_TIME | SQL,PYTHON | arjun@company.com | NULL |
+| 108 | Simran Kaur | IT | Pune | 55000 | 2024-07-18 | 5 | 31 | FEMALE | FULL_TIME | JAVA,SQL,REACT | simran@company.com | 504 |
+
+Note: The `skills` column is a MySQL `SET` column. Use appropriate conditions to check individual skills.
+
+Questions
+
+Q1. (0.5 Marks)
+
+Display employees belonging to IT, Finance, or Development whose salary is between ₹40,000 and ₹90,000, experience is greater than 3 years, email and manager ID are both NOT NULL, and city is neither Mumbai nor Bhopal.
+
+mysql> select * from employees where department in ('IT','Finance','Development') and salary between 40000 and 90000 and experience>3 and email is not null and employment_type is not null and city not in ('Mumbai','Bhopal');
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+--------------------+------------+
+| employee_id | employee_name | department  | city   | salary   | joining_date | experience | age  | gender | employment_type | skills          | email              | manager_id |
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+--------------------+------------+
+|         101 | Amit Sharma   | IT          | Indore | 75000.00 | 2023-05-10   |          5 |   30 | male   | FULL_TIME       | java,sql,spring | amit@company.com   |        501 |
+|         102 | Sneha Patel   | Finance     | Pune   | 65000.00 | 2024-02-15   |          4 |   28 | female | FULL_TIME       | sql,python      | sneha@company.com  |        502 |
+|         103 | Rahul Verma   | Development | Delhi  | 85000.00 | 2022-08-20   |          7 |   32 | male   | FULL_TIME       | java,sql,react  | rahul@company.com  |        501 |
+|         108 | Simran Kaur   | IT          | Pune   | 55000.00 | 2024-07-18   |          5 |   31 | female | FULL_TIME       | java,sql,react  | simran@company.com |        504 |
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+--------------------+------------+
+4 rows in set (0.03 sec)
+
+
+Q2. (0.5 Marks)
+
+Display employees whose names start with 'A' or contain the letter 'a', who joined after '2023-01-01', and whose salary is greater than ₹50,000 OR experience is greater than 6 years. Exclude employees from HR and Mumbai.
+smysql> select * from employees where ( employee_name like'A%' or employee_name like '%A%') and joining_date>'2023-01-01' and (salary>50000 or experience>6) and city!='Mumbai' and department!='HR' ;
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+--------------------+------------+
+| employee_id | employee_name | department  | city   | salary   | joining_date | experience | age  | gender | employment_type | skills           | email              | manager_id |
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+--------------------+------------+
+|         101 | Amit Sharma   | IT          | Indore | 75000.00 | 2023-05-10   |          5 |   30 | male   | FULL_TIME       | java,sql,spring  | amit@company.com   |        501 |
+|         102 | Sneha Patel   | Finance     | Pune   | 65000.00 | 2024-02-15   |          4 |   28 | female | FULL_TIME       | sql,python       | sneha@company.com  |        502 |
+|         106 | Priya Singh   | Development | Indore | 95000.00 | 2025-01-10   |          4 |   29 | female | FULL_TIME       | sql,python,react | priya@company.com  |        501 |
+|         108 | Simran Kaur   | IT          | Pune   | 55000.00 | 2024-07-18   |          5 |   31 | female | FULL_TIME       | java,sql,react   | simran@company.com |        504 |
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+--------------------+------------+
+4 rows in set (0.04 sec)
+
+
+
+Q3. (0.5 Marks)
+
+Display FULL_TIME employees from IT or Development who have **both JAVA and SQL skills or both PYTHON and REACT skills**, earn more than ₹60,000, and have a non-NULL email.
+mysql> select * from employees where employment_type='FULL_TIME' and department in ('IT','Development') and (skills like '%java%sql' or skills like '%python%react%') and salary>60000 and email is not null;
++-------------+---------------+-------------+--------+-----
+
+-----+--------------+------------+------+--------+-----------------+------------------+-------------------+------------+
+| employee_id | employee_name | department  | city   | salary   | joining_date | experience | age  | gender | employment_type | skills           | email             | manager_id |
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+-------------------+------------+
+|         106 | Priya Singh   | Development | Indore | 95000.00 | 2025-01-10   |          4 |   29 | female | FULL_TIME       | sql,python,react | priya@company.com |        501 |
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+-------------------+------------+
+1 row in set (0.00 sec)
+
+
+
+
+Q4. (0.5 Marks)
+
+Display employees from IT, Finance, or HR whose age is between 25 and 40, salary is NOT between ₹30,000 and ₹60,000, experience is greater than 2 years, and city is neither Mumbai nor Bhopal.
+select * from employees where department in ('IT','Finance','HR') and age between 25 and 40 and salary not in between 30000 and 60000 and experience>2 and city not in ('Mumbai' ,'Bhopal');
+mysql> select * from employees where department in ('IT','Finance','HR') and age between 25 and 40 and salary not  between 30000 and 60000 and experience>2 and city not in ('Mumbai' ,'Bhopal');
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+-------------------+------------+
+| employee_id | employee_name | department | city   | salary   | joining_date | experience | age  | gender | employment_type | skills          | email             | manager_id |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+-------------------+------------+
+|         101 | Amit Sharma   | IT         | Indore | 75000.00 | 2023-05-10   |          5 |   30 | male   | FULL_TIME       | java,sql,spring | amit@company.com  |        501 |
+|         102 | Sneha Patel   | Finance    | Pune   | 65000.00 | 2024-02-15   |          4 |   28 | female | FULL_TIME       | sql,python      | sneha@company.com |        502 |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+-------------------+------------+
+2 rows in set (0.00 sec)
+
+
+
+Q5. (0.5 Marks)
+
+Display employees who joined between '2022-01-01' and '2025-12-31', have JAVA or PYTHON skills, earn more than ₹45,000, and have either email or manager ID as NULL. Their experience must be greater than 3 years.
+select * from employees where joining_date between '2022-01-01' and '2025-12-31' and (skills like '%java%' or skills like '%python%' )and salary>45000 and (email is Null or manager_id is null) and experience>3;
+
+empty set
+
+Q6. (0.5 Marks)
+
+Display employees whose names start with 'S' or contain the letter 'a', belong to IT or Finance, earn between ₹40,000 and ₹1,00,000, have more than 2 years of experience, and have both email and manager ID NOT NULL. They must have JAVA or PYTHON skills. Display the results ordered by department in ascending order and salary in descending order.
+mysql> select * from employees where (employee_name like's%' or  employee_name like '%a%' )and department in ('IT','Finance') and salary between 40000 and 100000 and experience>2 and email is not null and manager_id is not Null and skills like  '%java%' or skills like '%python%'  order by department asc ,salary desc;
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+--------------------+------------+
+| employee_id | employee_name | department  | city   | salary   | joining_date | experience | age  | gender | employment_type | skills           | email              | manager_id |
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+--------------------+------------+
+|         106 | Priya Singh   | Development | Indore | 95000.00 | 2025-01-10   |          4 |   29 | female | FULL_TIME       | sql,python,react | priya@company.com  |        501 |
+|         102 | Sneha Patel   | Finance     | Pune   | 65000.00 | 2024-02-15   |          4 |   28 | female | FULL_TIME       | sql,python       | sneha@company.com  |        502 |
+|         107 | Arjun Mehta   | Finance     | Delhi  | 45000.00 | 2022-03-25   |          3 |   26 | male   | PART_TIME       | sql,python       | arjun@company.com  |       NULL |
+|         101 | Amit Sharma   | IT          | Indore | 75000.00 | 2023-05-10   |          5 |   30 | male   | FULL_TIME       | java,sql,spring  | amit@company.com   |        501 |
+|         108 | Simran Kaur   | IT          | Pune   | 55000.00 | 2024-07-18   |          5 |   31 | female | FULL_TIME       | java,sql,react   | simran@company.com |        504 |
++-------------+---------------+-------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+--------------------+------------+
+5 rows in set (0.00 sec)
+
+NOTE: Table creation and insertion will be .5 marks
+
+=====================================
+
+
+insert into employees(employee_id,employee_name, department, city, salary, joining_date, experience, age, gender,employment_type, skills, email, manager_id)
+
+VALUES (101, 'Amit Sharma', 'IT', 'Indore', 75000, '2023-05-10', 5, 30, 'MALE', 'FULL_TIME', 'JAVA,SQL,SPRING', 'amit@company.com', 501),
+
+(102, 'Sneha Patel', 'Finance', 'Pune', 65000, '2024-02-15', 4, 28, 'FEMALE', 'FULL_TIME', 'SQL,PYTHON', 'sneha@company.com', 502),
+
+(103, 'Rahul Verma', 'Development', 'Delhi', 85000, '2022-08-20', 7, 32, 'MALE', 'FULL_TIME', 'JAVA,SQL,REACT', 'rahul@company.com', 501),
+
+(104, 'Anjali Gupta', 'HR', 'Mumbai', 35000, '2023-11-01', 3, 27, 'FEMALE', 'CONTRACT', 'SQL', NULL, 503),
+
+(105, 'Suresh Kumar', 'IT', 'Bhopal', 28000, '2021-06-12', 6, 35, 'MALE', 'FULL_TIME', 'JAVA,SPRING', NULL, NULL),
+
+(106, 'Priya Singh', 'Development', 'Indore', 95000, '2025-01-10', 4, 29, 'FEMALE', 'FULL_TIME', 'PYTHON,REACT,SQL', 'priya@company.com', 501),
+
+(107, 'Arjun Mehta', 'Finance', 'Delhi', 45000, '2022-03-25', 3, 26, 'MALE', 'PART_TIME', 'SQL,PYTHON', 'arjun@company.com', NULL),
+
+(108, 'Simran Kaur', 'IT', 'Pune', 55000, '2024-07-18', 5, 31, 'FEMALE', 'FULL_TIME', 'JAVA,SQL,REACT', 'simran@company.com', 504);
