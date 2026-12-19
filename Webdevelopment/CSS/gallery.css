@@ -1,0 +1,30 @@
+ body {
+    background-color: lightgray;
+    text-align: center;
+}
+
+h1 {
+    color: darkblue;
+}
+/* .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+/*
+.card {
+    background-color: white;
+    padding: 10px;
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0 0 5px gray;
+}
+
+/*
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}

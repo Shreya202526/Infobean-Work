@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    table {
+      border: 2px solid black;
+      border-collapse: collapse;
+      text-align: center;
+    }
+    th,
+    td {
+      padding: 0px 15px 0px 15px;
+      border: 2px solid black;
+    }
+    caption {
+      border: 2px solid black;
+    }
+    th{
+        background-color: burlywood;
+    }
+    #foot{
+        color: red;
+        font-weight: bold;
+    }
+    .day{
+        background-color: rgb(255, 119, 178);
+        font-weight: bold;
+        color: black;
+    }
+
+  </style>
+  <body>
+    <table>
+      <caption>
+        Weekly Activity Schedule
+      </caption>
+      <tr>
+        <th>Day</th>
+        <th>Time</th>
+        <th>Activity</th>
+        <th>Location</th>
+      </tr>
+
+      <tr>
+        <td rowspan="2" class="day">Monday</td>
+        <td>8:00 AM - 9:00AM</td>
+        <td>Yoga</td>
+        <td>Room</td>
+      </tr>
+      <tr>
+        <td>8:00 AM - 9:00AM</td>
+        <td>Yoga</td>
+        <td>Room</td>
+      </tr>
+      <tr>
+        <td class="day">Tuesday</td>
+        <td>10:00 AM – 12:00 PM</td>
+        <td>Cooking Class</td>
+        <td>Kitchen</td>
+      </tr>
+      <tr>
+        <td class="day">Wednesday</td>
+        <td>8:00 AM – 9:00 AM</td>
+        <td>Meditation</td>
+        <td>Room C</td>
+      </tr>
+      <tr>
+        <td class="day">Thursday</td>
+        <td>1:00 PM – 3:00 PM</td>
+        <td>Dance Class</td>
+        <td>Studio</td>
+      </tr>
+      <tr>
+        <td class="day">Friday</td>
+        <td>9:00 AM – 12:00 PM</td>
+        <td>Photography Basics</td>
+        <td>Room D</td>
+      </tr>
+      <tr>
+        <td class="day">Saturday</td>
+        <td>10:00 AM – 11:00 AM</td>
+        <td>Music Class</td>
+        <td>Music Room</td>
+      </tr>
+     <tr>
+         <td class="day">Sunday</td>
+                <td>9:00 AM – 10:00 AM</td>
+                <td>Yoga</td>
+                <td>Room A</td>
+     </tr>
+      <tr>
+        <td colspan="4" id="foot">
+            Schedule is subject to change.
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

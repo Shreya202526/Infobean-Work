@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Feedback Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+        }
+        form {
+            background-color: #ffffff;
+            width: fit-content;
+            margin: 30px auto;
+            padding: 20px 30px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+        }
+        h2 {
+            text-align: center;
+            color: #0a3afc;
+            margin-top: 0;
+        }
+        td {
+            padding: 8px 10px;
+            font-size: 15px;
+            vertical-align: top;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <form action="#" method="post">
+        <h2>Event Feedback Form</h2>
+        <table>
+            <tr>
+                <td><label for="eventname">Event Name</label></td>
+                <td>:</td>
+                <td><input type="text" id="eventname" name="eventname" required></td>
+            </tr>
+            <tr>
+                <td><label for="yourname">Your Name:</label></td>
+                 <td>:</td>
+                <td><input type="text" id="yourname" name="yourname" required></td>
+            </tr>
+            <tr>
+                <td><label for="rating">Rating:</label></td>
+                 <td>:</td>
+                <td>
+                    <select id="rating" name="rating" required>
+                        <option value="">-- Select Rating --</option>
+                        <option value="Excellent">Excellent</option>
+                        <option value="Good">Good</option>
+                        <option value="Average">Average</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="feedback">Feedback:</label></td>
+                 <td>:</td>
+                <td><textarea id="feedback" name="feedback" placeholder="Share your experience and suggestions..." required></textarea></td>
+            </tr>
+            <tr>
+                <td>Would you recommend<br>this event to others?</td>
+                 <td>:</td>
+                <td>
+                    <input type="radio" id="yes" name="recommend" value="Yes" required>
+                    <label for="yes">Yes</label>
+                    <input type="radio" id="no" name="recommend" value="No">
+                    <label for="no">No</label>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" align="center" style="padding-top: 15px;">
+                    <input type="submit" value="Submit">
+                    <input type="reset" value="Reset">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+</body>
+</html>

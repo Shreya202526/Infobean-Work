@@ -1,0 +1,41 @@
+        body{
+            background-image:url(img.jpg);
+            background-size: cover;
+            background-position: center;
+        }
+        div{
+            background-color: rgba(0, 0, 0, 0.554);
+            height: fit-content;
+            width: max-content;
+            padding:30px;
+            position: relative;
+            top:200px;
+            left:500px
+        }
+        a{
+            color: white;
+        }
+        #i3{
+            background-color: orange;
+            color: white;
+            padding-right: 40px;
+            padding-left: 40px;
+        }
+        input{
+            text-align: left;
+            margin: 5px;
+
+        }
+        button{
+            height: 25px;
+            width:200px;
+            margin-top:5px ;
+            background-color: orange;
+        }
+        h3{
+            color: white;
+            text-align: center;
+        }
+        label{
+            color: white;
+        }

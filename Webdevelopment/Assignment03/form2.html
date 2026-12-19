@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form1 Example</title>
+</head>
+<body>
+    <form action="registration.php">
+    <table>
+        <tr>
+            <td><label for="firstname">First name:</label></td>
+            <td><input type="text" id="firstname" name="firstname"></td>
+        </tr>
+
+        <tr>
+            <td><label for="lastname">Last name:</label></td>
+            <td><input type="text" id="lastname" name="lastname"></td>
+        </tr>
+
+        <tr>
+            <td><label for="email">Email ID:</label></td>
+            <td><input type="email" id="email" name="email"></td>
+        </tr>
+
+        <tr>
+            <td><label for="mobile">Mobile Number:</label></td>
+            <td><input type="tel" id="mobile" name="mobile"></td>
+        </tr>
+        <tr>
+            <td>Gender:</td>
+            <td>
+            <input type="radio" id="male" name="gender" value="Male">
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+            </td>
+        </tr>
+        <tr>
+            
+    <td><label>Date of Birth:</label></td>
+
+    <td>
+        <select name="day">
+            <option value="">Day</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+
+        <select name="month">
+            <option value="">Month</option>
+            <option value="January">January</option>
+            <option value="February">February</option>
+            <option value="March">March</option>
+            <option value="April">April</option>
+        </select>
+
+        <select name="year">
+            <option value="">Year</option>
+            <option value="2000">2000</option>
+            <option value="2001">2001</option>
+            <option value="2002">2002</option>
+            <option value="2003">2003</option>
+            <option value="2004">2004</option>
+        </select>
+    </td>
+</tr>
+<tr>
+    <td>
+        <label for="address">Address:</label>
+        <td>
+        <textarea id="address" name="address" rows="5" cols="40"></textarea>
+        </td>
+    </td>
+</tr>
+       <tr>
+            <td><label for="city">City:</label></td>
+            <td><input type="text" id="city" name="city"></td>
+        </tr>
+        <tr>
+            <td><label for="pincode">Pincode:</label></td>
+            <td><input type="text" id="pincode" name="pincode"></td>
+        </tr>
+        <tr>
+            <td><label for="state">State:</label></td>
+            <td><input type="text" id="state" name="state"></td>
+        </tr>
+        <tr>
+            <td><label for="country">Country:</label></td>
+            <td><input type="text" id="country" name="country"></td>
+        </tr>
+         <tr>
+            <td>
+                <label for="hobbies">Hobbies</label>
+            <td>
+                <input type="radio" id="drawing" name="hobbies">
+                <label for="drawing">Drawing</label>
+                <input type="radio" id="singing" name="hobbies">
+                <label for="singing">Singing</label>
+                <input type="radio" id="dancing" name="hobbies">
+                <label for="dancing">Dancing</label>
+                <input type="radio" id="sketcing" name="hobbies">
+                <label for="sketching">Sketching</label>
+                <br>
+                <input type="radio" id="other" name="other" placeholder="Ex-teaching">
+                <label for="other">Other</label>
+                <textarea id="address" name="address" rows="1" cols="20"></textarea>
+            </td>
+            </td>
+        </tr><tr>
+    <td></td>
+    <td>
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+    </td>
+</tr>
+    </table>
+</form>
+    
+</body>
+</html>

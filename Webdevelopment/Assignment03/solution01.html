@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>School Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+        }
+        form {
+            background-color: #ffffff;
+            width: fit-content;
+            margin: 30px auto;
+            padding: 20px 30px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+        }
+        h2 {
+            text-align: center;
+            color: #0c89f6;
+            margin-top: 0;
+        }
+        td {
+            padding: 8px 10px;
+            font-size: 15px;
+        }
+     
+    </style>
+</head>
+<body>
+
+    <form action="#" method="post">
+        <h2>Student Registration Form</h2>
+        <table>
+            <tr>
+                <td><label for="fullname">Full Name</label></td>
+                <td>:</td>
+                <td><input type="text" id="fullname" name="fullname" required></td>
+            </tr>
+            <tr>
+                <td><label for="age">Age</label></td>
+                  <td>:</td>
+                <td><input type="number" id="age" name="age" min="4" max="20" required></td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                  <td>:</td>
+                <td>
+                    <input type="radio" id="male" name="gender" value="Male" required>
+                    <label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="Female">
+                    <label for="female">Female</label>
+                    <input type="radio" id="other" name="gender" value="Other">
+                    <label for="other">Other</label>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="class">Class</label></td>
+                  <td>:</td>
+                <td>
+                    <select id="class" name="class" required>
+                        <option value="">-- Select Class --</option>
+                        <option value="1">Class 1</option>
+                        <option value="2">Class 2</option>
+                        <option value="3">Class 3</option>
+                        <option value="4">Class 4</option>
+                        <option value="5">Class 5</option>
+                        <option value="6">Class 6</option>
+                        <option value="7">Class 7</option>
+                        <option value="8">Class 8</option>
+                        <option value="9">Class 9</option>
+                        <option value="10">Class 10</option>
+                        <option value="11">Class 11</option>
+                        <option value="12">Class 12</label></option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="email">Email</label></td>
+                  <td>:</td>
+                <td><input type="email" id="email" name="email" required></td>
+            </tr>
+            <tr>
+                <td><label for="phone">Phone Number</label></td>
+                  <td>:</td>
+                <td><input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required></td>
+            </tr>
+            <tr>
+                <td colspan="3" align="center" style="padding-top: 15px;">
+                    <input type="submit" value="Submit">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+</body>
+</html>

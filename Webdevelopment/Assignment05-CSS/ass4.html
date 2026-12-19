@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>navigation </title>
+    <style>
+        *{
+            padding: 0;
+            margin:0;
+            box-sizing: border-box;
+           
+        }
+    
+        a {
+            display: block;
+            text-decoration: none;
+            padding: 15px;
+            margin: 0;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: nowrap;
+}
+
+         table{
+            background-color: black;
+            margin-left: 200px;
+            height:50px;
+            width:70%;
+            border-bottom: 5px solid orange;
+            box-shadow: 2px;
+         }
+         td{
+           border-right: 2px solid white;
+           text-align: center;
+           position: relative;
+
+         }
+        .dropdown{
+            position: relative;
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: black;
+            width: 150px;
+            z-index: 10;
+        }
+        .dropdown-menu a {
+            
+         display: block;
+         width: 100%;
+         padding: 12px;
+         margin: 0;
+         white-space: nowrap;
+}
+        
+                .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: orange;
+        }
+       .dropdown-menu a {
+    display: block;
+    width: 100%;
+    padding: 30px;
+    padding-left: 10px;
+    white-space: nowrap;
+}
+.dropdown-menu>:hover{
+    background-color: orange;
+}
+
+
+    </style>
+</head>
+<body>
+        <table>
+            <tr>
+            <td><a href="#">Home</a></td>
+            <td><a href="#">About</a></td>
+            <td class="dropdown">
+                <a href="#">Product</a>
+
+                <div class="dropdown-menu">
+                    <a href="#">Product 1</a>
+                    <a href="#">Product 2</a>
+                    <a href="#">Product 3</a>
+                </div>
+            </td>
+            <td><a href="#">Services</a></td>
+            <td><a href="#">Contact</a></td>
+            <td><a href="#">users</a></td>
+            <td><a href="#">Login</a></td>
+            <td><a></a></td>
+            </tr>
+        </table>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!-- Assignment 13: Student Grades Table
+Objective: Create an HTML table to display students' academic grades.
+
+Requirements:
+
+Create a table containing the following four columns:
+1. Student ID
+2. Name
+3. Subject
+4. Marks
+Additional Requirements:
+- Use the <table>, <tr>, <th>, and <td> tags.
+- Add one heading row with appropriate column names.
+- Add at least five rows of student data. -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    table {
+      border: 2px solid black;
+      border-collapse: collapse;
+      text-align: center;
+    }
+    th,
+    td {
+      padding: 0px 10px 0px 10px;
+      border: 2px solid black;
+    }
+  </style>
+  <body>
+    <h1>Student Grades Table</h1>
+    <table>
+      <tr>
+        <th>Student ID</th>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Marks</th>
+      </tr>
+      <tr>
+        <td>101</td>
+        <td>Rahul</td>
+        <td>Mathematics</td>
+        <td>92</td>
+      </tr>
+      <tr>
+        <td>102</td>
+        <td>Priya</td>
+        <td>Science</td>
+        <td>85</td>
+      </tr>
+      <tr>
+        <td>103</td>
+        <td>Amit</td>
+        <td>English</td>
+        <td>78</td>
+      </tr>
+      <tr>
+        <td>104</td>
+        <td>Sneha</td>
+        <td>Computer</td>
+        <td>95</td>
+      </tr>
+      <tr>
+        <td>105</td>
+        <td>Rohan</td>
+        <td>Physics</td>
+        <td>85</td>
+      </tr>
+    </table>
+  </body>
+</html>

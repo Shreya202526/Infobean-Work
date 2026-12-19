@@ -1,0 +1,36 @@
+1. Student Registration Form
+Scenario: You are tasked with creating a simple student registration form for a school. The form should collect the following details:
+
+Full Name
+Age
+Gender (Male, Female, Other)
+Class (Dropdown for classes 1 to 12)
+Email
+Phone Number
+Submit Button
+
+2.
+
+Feedback Form
+Scenario: Create a feedback form for an event that includes:
+
+Event Name (Text input)
+Your Name (Text input)
+Rating (Dropdown with options: Excellent, Good, Average, Poor)
+Feedback (Multiline textarea)
+Would you recommend this event to others? (Yes/No using radio buttons)
+Submit and Reset buttons
+
+3.
+
+Bus Ticket Booking Form
+Scenario: Build a ticket booking form for a bus reservation system. Include:
+
+Passenger Name
+Age
+Gender (Radio buttons)
+Source and Destination (Two dropdowns with at least 5 cities each)
+Date of Travel (Date input)
+Book Ticket button
+Objective: Practice using dropdowns and date inputs effectively.
+IMG-20260929-WA0002.jpg
