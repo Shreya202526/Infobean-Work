@@ -1,0 +1,582 @@
+Assignment 1— Employee Management System
+
+
+You are developing an Employee Management System for a company.
+
+Create an employees table with the following information:
+
+Employee ID
+Employee Name
+Department
+City
+Salary
+Experience in years
+Age
+Joining Date
+Sample Data
+
+Insert at least 15 employees with different values.
+
+Your data must include:
+
+At least 4 different departments — IT, HR, Finance, Sales
+At least 5 different cities — Indore, Bhopal, Pune, Mumbai, Bangalore
+Salaries ranging from ₹30,000 to ₹1,00,000
+Experience ranging from 1 to 10 years
+Age ranging from 22 to 40 years
+Joining dates from 2020 to 2026
+Some employees should have the same department
+Some employees should have the same city
+Some employees should have similar salaries
+Include employees who joined in different years
+
+
+
+
+
+Write SQL queries to find:
+=============================
+
+Employees whose salary is greater than ₹60,000.
+Employees whose salary is less than ₹50,000.
+Employees whose age is greater than 30.
+Employees whose experience is greater than or equal to 5 years.
+Employees working in IT or Finance.
+Employees working in IT, HR, or Sales.
+Employees not working in IT or HR.
+Employees from Indore or Pune.
+Employees who are not from Indore, Mumbai, or Bhopal.
+Employees whose salary is between ₹40,000 and ₹70,000.
+Employees whose age is between 25 and 35.
+Employees whose experience is between 3 and 7 years.
+Employees who joined between 2022 and 2025.
+Employees who joined before 2023.
+Employees who joined after 2024.
+Employees from Indore AND working in IT.
+Employees working in IT AND having salary greater than ₹70,000.
+Employees whose salary is between ₹50,000 and ₹90,000 AND experience is greater than 4 years.
+Employees working in IT or Finance AND salary greater than ₹60,000.
+Employees whose joining date is between 2021 and 2024 AND salary is greater than ₹50,000.
+Employees whose salary is not between ₹40,000 and ₹70,000.
+Employees whose department is not IT, HR, or Sales.
+Employees whose joining date is not between 2022 and 2025.
+Employees from Indore or Pune, whose salary is between ₹45,000 and ₹80,000, and whose experience is more than 3 years.
+Employees who did not join between 2020 and 2023 and whose salary is greater than ₹60,000.
+Find employees who are from Indore, Pune, or Bangalore, whose salary is between ₹50,000 and ₹90,000, and whose experience is at least 4 years.
+Find employees who are not from Bhopal or Mumbai, are not working in HR, and joined between 2021 and 2025.
+Find employees working in IT or Finance, whose salary is greater than ₹60,000, whose age is between 25 and 35, and who joined after 2022.
+Find employees whose salary is NOT between ₹40,000 and ₹75,000, whose experience is between 2 and 8 years, and who are not working in Sales.
+Find employees who are from Indore or Pune, working in IT, Finance, or HR, with salary between ₹45,000 and ₹85,000, and who joined between 2020 and 2024.
+
+
+
+
+
+create table employee(
+    -> employee_id INT PRIMARY KEY AUTO_INCREMENT,
+    -> employee_name VARCHAR(20),
+    -> department VARCHAR(20),
+    -> city VARCHAR(20),
+    -> salary decimal(10,2),
+    ->  experience INT,
+    -> age INT,
+    -> joining_date DATE,
+    -> );
+
+
+mysql> desc employee;
++---------------+---------------+------+-----+---------+----------------+
+| Field         | Type          | Null | Key | Default | Extra          |
++---------------+---------------+------+-----+---------+----------------+
+| employee_id   | int           | NO   | PRI | NULL    | auto_increment |
+| employee_name | varchar(20)   | YES  |     | NULL    |                |
+| department    | varchar(20)   | YES  |     | NULL    |                |
+| city          | varchar(20)   | YES  |     | NULL    |                |
+| salary        | decimal(10,2) | YES  |     | NULL    |                |
+| experience    | int           | YES  |     | NULL    |                |
+| age           | int           | YES  |     | NULL    |                |
+| joining_date  | date          | YES  |     | NULL    |                | 
++---------------+---------------+------+-----+---------+----------------+
+8 rows in set (0.06 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Shreya Srivastav","IT","Indore",70000,2,22,'2024-08-27');
+Query OK, 1 row affected (0.05 sec)
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Pradeep Sawaraya","HR","Bhopal",60000,5,24,'2021-10-17');
+Query OK, 1 row affected (0.04 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Prince Panwar","Sales","Pune",65000,7,35,'2022-07-25');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Khushi","Sales","Mumbai",55000,9,39,'2023-05-17');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Kirti Asatkar","IT","Bangalore",45000,7,31,'2024-10-09');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Chhavi jaiswal ","Sales","Indore",32000,3,27,'2022-12-19');
+Query OK, 1 row affected (0.01 sec)
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Mohit Gole ","HR","Bhopal",62000,8,32,'2025-02-09');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Anshika Sahu ","Finance","Mumbai",32000,4,33,'2022-08-12');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Riya Srivastav ","IT","Pune",52800,6,31,'2024-12-12');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Samridhi gaydhane","HR","bangalore",65800,4,29,'2022-11-26');
+Query OK, 1 row affected (0.04 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Ankita ","Sales","Indore",35800,6,26,'2024-11-26');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("vaibhav ","IT","Pune",85800,3,31,'2022-1-26');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Anjali panwar ","Finance","Bangalore",90800,2,24,'2023-11-17');
+Query OK, 1 row affected (0.03 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Mansi Dubey ","Finance","pune",35800,5,29,'2023-01-29');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employees(employee_name,department,city,salary,experience,age,joining_date)values("Khushi Dange ","HR","Bhopal",45800,2,32,'2022-01-19');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from employees;
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav  | IT         | Indore    | 70000.00 |          2 |   22 | 2024-08-27   |
+|           2 | Pradeep Sawaraya  | HR         | Bhopal    | 60000.00 |          5 |   24 | 2021-10-17   |
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           4 | Khushi            | Sales      | Mumbai    | 55000.00 |          9 |   39 | 2023-05-17   |
+|           5 | Kirti Asatkar     | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           6 | Chhavi jaiswal    | Sales      | Indore    | 32000.00 |          3 |   27 | 2022-12-19   |
+|           7 | Mohit Gole        | HR         | Bhopal    | 62000.00 |          8 |   32 | 2025-02-09   |
+|           8 | Anshika Sahu      | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|           9 | Riya Srivastav    | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
+|          11 | Ankita            | Sales      | Indore    | 35800.00 |          6 |   26 | 2024-11-26   |
+|          12 | vaibhav           | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          13 | Anjali panwar     | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
+|          14 | Mansi Dubey       | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
+|          15 | Khushi Dange      | HR         | Bhopal    | 45800.00 |          2 |   32 | 2022-01-19   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+15 rows in set (0.00 sec)
+
+
+mysql> select * from employees where salary>=60000;
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav  | IT         | Indore    | 70000.00 |          2 |   22 | 2024-08-27   |
+|           2 | Pradeep Sawaraya  | HR         | Bhopal    | 60000.00 |          5 |   24 | 2021-10-17   |
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           7 | Mohit Gole        | HR         | Bhopal    | 62000.00 |          8 |   32 | 2025-02-09   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
+|          12 | vaibhav           | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          13 | Anjali panwar     | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+7 rows in set (0.04 sec)
+
+mysql> select * from employees where salary<=50000;
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name   | department | city      | salary   | experience | age  | joining_date |
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+|           5 | Kirti Asatkar   | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           6 | Chhavi jaiswal  | Sales      | Indore    | 32000.00 |          3 |   27 | 2022-12-19   |
+|           8 | Anshika Sahu    | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|          11 | Ankita          | Sales      | Indore    | 35800.00 |          6 |   26 | 2024-11-26   |
+|          14 | Mansi Dubey     | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
+|          15 | Khushi Dange    | HR         | Bhopal    | 45800.00 |          2 |   32 | 2022-01-19   |
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+6 rows in set (0.03 sec)
+
+
+
+mysql> select * from employees where age>=30;
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name   | department | city      | salary   | experience | age  | joining_date |
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+|           3 | Prince Panwar   | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           4 | Khushi          | Sales      | Mumbai    | 55000.00 |          9 |   39 | 2023-05-17   |
+|           5 | Kirti Asatkar   | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           7 | Mohit Gole      | HR         | Bhopal    | 62000.00 |          8 |   32 | 2025-02-09   |
+|           8 | Anshika Sahu    | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|           9 | Riya Srivastav  | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          12 | vaibhav         | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          15 | Khushi Dange    | HR         | Bhopal    | 45800.00 |          2 |   32 | 2022-01-19   |
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+8 rows in set (0.00 sec)
+
+
+
+mysql> select * from employees where experience>=5;
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name    | department | city      | salary   | experience | age  | joining_date |
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+|           2 | Pradeep Sawaraya | HR         | Bhopal    | 60000.00 |          5 |   24 | 2021-10-17   |
+|           3 | Prince Panwar    | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           4 | Khushi           | Sales      | Mumbai    | 55000.00 |          9 |   39 | 2023-05-17   |
+|           5 | Kirti Asatkar    | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           7 | Mohit Gole       | HR         | Bhopal    | 62000.00 |          8 |   32 | 2025-02-09   |
+|           9 | Riya Srivastav   | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          11 | Ankita           | Sales      | Indore    | 35800.00 |          6 |   26 | 2024-11-26   |
+|          14 | Mansi Dubey      | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+8 rows in set (0.00 sec)
+
+mysql> select * from employees where department="IT" or department="Finance";
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name    | department | city      | salary   | experience | age  | joining_date |
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav | IT         | Indore    | 70000.00 |          2 |   22 | 2024-08-27   |
+|           5 | Kirti Asatkar    | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           8 | Anshika Sahu     | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|           9 | Riya Srivastav   | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          12 | vaibhav          | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          13 | Anjali panwar    | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
+|          14 | Mansi Dubey      | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+7 rows in set (0.01 sec)
+
+
+
+mysql> select * from employees where department="IT" or department="HR" or department="Sales";
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav  | IT         | Indore    | 70000.00 |          2 |   22 | 2024-08-27   |
+|           2 | Pradeep Sawaraya  | HR         | Bhopal    | 60000.00 |          5 |   24 | 2021-10-17   |
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           4 | Khushi            | Sales      | Mumbai    | 55000.00 |          9 |   39 | 2023-05-17   |
+|           5 | Kirti Asatkar     | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           6 | Chhavi jaiswal    | Sales      | Indore    | 32000.00 |          3 |   27 | 2022-12-19   |
+|           7 | Mohit Gole        | HR         | Bhopal    | 62000.00 |          8 |   32 | 2025-02-09   |
+|           9 | Riya Srivastav    | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
+|          11 | Ankita            | Sales      | Indore    | 35800.00 |          6 |   26 | 2024-11-26   |
+|          12 | vaibhav           | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          15 | Khushi Dange      | HR         | Bhopal    | 45800.00 |          2 |   32 | 2022-01-19   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+12 rows in set (0.00 sec)
+
+
+ysql> select * from employees where  department!="IT" and department!="HR";
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name   | department | city      | salary   | experience | age  | joining_date |
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+|           3 | Prince Panwar   | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           4 | Khushi          | Sales      | Mumbai    | 55000.00 |          9 |   39 | 2023-05-17   |
+|           6 | Chhavi jaiswal  | Sales      | Indore    | 32000.00 |          3 |   27 | 2022-12-19   |
+|           8 | Anshika Sahu    | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|          11 | Ankita          | Sales      | Indore    | 35800.00 |          6 |   26 | 2024-11-26   |
+|          13 | Anjali panwar   | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
+|          14 | Mansi Dubey     | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+7 rows in set (0.00 sec)
+
+mysql> select * from employees where  city="pune" or city="indore";
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+| employee_id | employee_name    | department | city   | salary   | experience | age  | joining_date |
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav | IT         | Indore | 70000.00 |          2 |   22 | 2024-08-27   |
+|           3 | Prince Panwar    | Sales      | Pune   | 65000.00 |          7 |   35 | 2022-07-25   |
+|           6 | Chhavi jaiswal   | Sales      | Indore | 32000.00 |          3 |   27 | 2022-12-19   |
+|           9 | Riya Srivastav   | IT         | Pune   | 52800.00 |          6 |   31 | 2024-12-12   |
+|          11 | Ankita           | Sales      | Indore | 35800.00 |          6 |   26 | 2024-11-26   |
+|          12 | vaibhav          | IT         | Pune   | 85800.00 |          3 |   31 | 2022-01-26   |
+|          14 | Mansi Dubey      | Finance    | pune   | 35800.00 |          5 |   29 | 2023-01-29   |
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+7 rows in set (0.00 sec)
+
+
+
+mysql> select * from employees where city not in ("Indore","Mumbai","Bhopal");
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           5 | Kirti Asatkar     | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           9 | Riya Srivastav    | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
+|          12 | vaibhav           | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          13 | Anjali panwar     | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
+|          14 | Mansi Dubey       | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+7 rows in set (0.00 sec)
+mysql> select * from employees where salary between 40000 and 70000;
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav  | IT         | Indore    | 70000.00 |          2 |   22 | 2024-08-27   |
+|           2 | Pradeep Sawaraya  | HR         | Bhopal    | 60000.00 |          5 |   24 | 2021-10-17   |
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           4 | Khushi            | Sales      | Mumbai    | 55000.00 |          9 |   39 | 2023-05-17   |
+|           5 | Kirti Asatkar     | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           7 | Mohit Gole        | HR         | Bhopal    | 62000.00 |          8 |   32 | 2025-02-09   |
+|           9 | Riya Srivastav    | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
+|          15 | Khushi Dange      | HR         | Bhopal    | 45800.00 |          2 |   32 | 2022-01-19   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+9 rows in set (0.01 sec)
+
+
+mysql> select * from employees where age between 25 and 35;
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           5 | Kirti Asatkar     | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           6 | Chhavi jaiswal    | Sales      | Indore    | 32000.00 |          3 |   27 | 2022-12-19   |
+|           7 | Mohit Gole        | HR         | Bhopal    | 62000.00 |          8 |   32 | 2025-02-09   |
+|           8 | Anshika Sahu      | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|           9 | Riya Srivastav    | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
+|          11 | Ankita            | Sales      | Indore    | 35800.00 |          6 |   26 | 2024-11-26   |
+|          12 | vaibhav           | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          14 | Mansi Dubey       | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
+|          15 | Khushi Dange      | HR         | Bhopal    | 45800.00 |          2 |   32 | 2022-01-19   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+11 rows in set (0.00 sec)
+
+
+mysql> select * from employees where experience between 3 and 7;
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           2 | Pradeep Sawaraya  | HR         | Bhopal    | 60000.00 |          5 |   24 | 2021-10-17   |
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           5 | Kirti Asatkar     | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           6 | Chhavi jaiswal    | Sales      | Indore    | 32000.00 |          3 |   27 | 2022-12-19   |
+|           8 | Anshika Sahu      | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|           9 | Riya Srivastav    | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
+|          11 | Ankita            | Sales      | Indore    | 35800.00 |          6 |   26 | 2024-11-26   |
+|          12 | vaibhav           | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          14 | Mansi Dubey       | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> select * from employees where YEAR(joining_date) between 2022 and 2025;
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav  | IT         | Indore    | 70000.00 |          2 |   22 | 2024-08-27   |
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           4 | Khushi            | Sales      | Mumbai    | 55000.00 |          9 |   39 | 2023-05-17   |
+|           5 | Kirti Asatkar     | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           6 | Chhavi jaiswal    | Sales      | Indore    | 32000.00 |          3 |   27 | 2022-12-19   |
+|           7 | Mohit Gole        | HR         | Bhopal    | 62000.00 |          8 |   32 | 2025-02-09   |
+|           8 | Anshika Sahu      | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|           9 | Riya Srivastav    | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
+|          11 | Ankita            | Sales      | Indore    | 35800.00 |          6 |   26 | 2024-11-26   |
+|          12 | vaibhav           | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          13 | Anjali panwar     | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
+|          14 | Mansi Dubey       | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
+|          15 | Khushi Dange      | HR         | Bhopal    | 45800.00 |          2 |   32 | 2022-01-19   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+14 rows in set (0.03 sec)
+mysql> select * from employees where YEAR(joining_date) <2023;
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           2 | Pradeep Sawaraya  | HR         | Bhopal    | 60000.00 |          5 |   24 | 2021-10-17   |
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           6 | Chhavi jaiswal    | Sales      | Indore    | 32000.00 |          3 |   27 | 2022-12-19   |
+|           8 | Anshika Sahu      | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
+|          12 | vaibhav           | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          15 | Khushi Dange      | HR         | Bhopal    | 45800.00 |          2 |   32 | 2022-01-19   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+7 rows in set (0.01 sec)
+mysql> select * from employees where YEAR(joining_date) >2024;
++-------------+---------------+------------+--------+----------+------------+------+--------------+
+| employee_id | employee_name | department | city   | salary   | experience | age  | joining_date |
++-------------+---------------+------------+--------+----------+------------+------+--------------+
+|           7 | Mohit Gole    | HR         | Bhopal | 62000.00 |          8 |   32 | 2025-02-09   |
++-------------+---------------+------------+--------+----------+------------+------+--------------+
+1 row in set (0.00 sec)
+
+mysql> select * from employees where city='Indore' and department='IT';
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+| employee_id | employee_name    | department | city   | salary   | experience | age  | joining_date |
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav | IT         | Indore | 70000.00 |          2 |   22 | 2024-08-27   |
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+1 row in set (0.01 sec)
+
+mysql> select * from employees where department='IT' and salary>70000;
++-------------+---------------+------------+------+----------+------------+------+--------------+
+| employee_id | employee_name | department | city | salary   | experience | age  | joining_date |
++-------------+---------------+------------+------+----------+------------+------+--------------+
+|          12 | vaibhav       | IT         | Pune | 85800.00 |          3 |   31 | 2022-01-26   |
++-------------+---------------+------------+------+----------+------------+------+--------------+
+1 row in set (0.00 sec)
+
+
+mysql> select * from employees where salary between 50000 and 90000 and experience>5;
++-------------+-----------------+------------+--------+----------+------------+------+--------------+
+| employee_id | employee_name   | department | city   | salary   | experience | age  | joining_date |
++-------------+-----------------+------------+--------+----------+------------+------+--------------+
+|           3 | Prince Panwar   | Sales      | Pune   | 65000.00 |          7 |   35 | 2022-07-25   |
+|           4 | Khushi          | Sales      | Mumbai | 55000.00 |          9 |   39 | 2023-05-17   |
+|           7 | Mohit Gole      | HR         | Bhopal | 62000.00 |          8 |   32 | 2025-02-09   |
+|           9 | Riya Srivastav  | IT         | Pune   | 52800.00 |          6 |   31 | 2024-12-12   |
++-------------+-----------------+------------+--------+----------+------------+------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from employees where (department='IT' or department='Finance') and salary>60000;
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name    | department | city      | salary   | experience | age  | joining_date |
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav | IT         | Indore    | 70000.00 |          2 |   22 | 2024-08-27   |
+|          12 | vaibhav          | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          13 | Anjali panwar    | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+3 rows in set (0.01 sec)
+
+Employees whose joining date is between 2021 and 2024 AND salary is greater than ₹50,000.
+
+mysql> select * from employees where year(joining_date) between 2021 and 2024 and salary>50000;
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav  | IT         | Indore    | 70000.00 |          2 |   22 | 2024-08-27   |
+|           2 | Pradeep Sawaraya  | HR         | Bhopal    | 60000.00 |          5 |   24 | 2021-10-17   |
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           4 | Khushi            | Sales      | Mumbai    | 55000.00 |          9 |   39 | 2023-05-17   |
+|           9 | Riya Srivastav    | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
+|          12 | vaibhav           | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          13 | Anjali panwar     | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+8 rows in set (0.00 sec)
+mysql> select * from employees where salary not between 40000 and 70000;
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name   | department | city      | salary   | experience | age  | joining_date |
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+|           6 | Chhavi jaiswal  | Sales      | Indore    | 32000.00 |          3 |   27 | 2022-12-19   |
+|           8 | Anshika Sahu    | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|          11 | Ankita          | Sales      | Indore    | 35800.00 |          6 |   26 | 2024-11-26   |
+|          12 | vaibhav         | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          13 | Anjali panwar   | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
+|          14 | Mansi Dubey     | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
++-------------+-----------------+------------+-----------+----------+------------+------+--------------+
+
+
+
+
+mysql> select * from employees where department not in('IT','HR','Sales');
++-------------+----------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name  | department | city      | salary   | experience | age  | joining_date |
++-------------+----------------+------------+-----------+----------+------------+------+--------------+
+|           8 | Anshika Sahu   | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|          13 | Anjali panwar  | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
+|          14 | Mansi Dubey    | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
++-------------+----------------+------------+-----------+----------+------------+------+--------------+
+3 rows in set (0.00 sec)
+
+
+
+mysql> select * from employees where YEAR(joining_date) not between 2022 and 2025;
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+| employee_id | employee_name    | department | city   | salary   | experience | age  | joining_date |
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+|           2 | Pradeep Sawaraya | HR         | Bhopal | 60000.00 |          5 |   24 | 2021-10-17   |
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+1 row in set (0.00 sec)
+
+
+Employees from Indore or Pune, whose salary is between ₹45,000 and ₹80,000, and whose experience is more than 3 years.
+
+mysql> select * from employees where (salary between 45000 and 80000 ) and experience>3;
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           2 | Pradeep Sawaraya  | HR         | Bhopal    | 60000.00 |          5 |   24 | 2021-10-17   |
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           4 | Khushi            | Sales      | Mumbai    | 55000.00 |          9 |   39 | 2023-05-17   |
+|           5 | Kirti Asatkar     | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           7 | Mohit Gole        | HR         | Bhopal    | 62000.00 |          8 |   32 | 2025-02-09   |
+|           9 | Riya Srivastav    | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+7 rows in set (0.01 sec)
+
+Employees who did not join between 2020 and 2023 and whose salary is greater than ₹60,000.
+
+mysql> select * from employees where YEAR(joining_date) not between 2020 and 2023 and salary>60000;
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+| employee_id | employee_name    | department | city   | salary   | experience | age  | joining_date |
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav | IT         | Indore | 70000.00 |          2 |   22 | 2024-08-27   |
+|           7 | Mohit Gole       | HR         | Bhopal | 62000.00 |          8 |   32 | 2025-02-09   |
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+2 rows in set (0.00 sec)
+
+
+
+
+Find employees who are from Indore, Pune, or Bangalore, whose salary is between ₹50,000 and ₹90,000, and whose experience is at least 4 years.
+
+
+mysql>select * from Employees where city in ('Indore','Pune','Bangalore') and salary between 50000 and 90000 and experience >=4;
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name     | department | city      | salary   | experience | age  | joining_date |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+|           3 | Prince Panwar     | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           9 | Riya Srivastav    | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          10 | Samridhi gaydhane | HR         | bangalore | 65800.00 |          4 |   29 | 2022-11-26   |
++-------------+-------------------+------------+-----------+----------+------------+------+--------------+
+3 rows in set (0.01 sec)
+
+
+Find employees who are not from Bhopal or Mumbai, are not working in HR, and joined between 2021 and 2025.
+mysql> select * from employees where city not in ('Bhopal' ,'Mumbai') and not department='HR' and Year(joining_date) between 2021 and 2025;
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name    | department | city      | salary   | experience | age  | joining_date |
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav | IT         | Indore    | 70000.00 |          2 |   22 | 2024-08-27   |
+|           3 | Prince Panwar    | Sales      | Pune      | 65000.00 |          7 |   35 | 2022-07-25   |
+|           5 | Kirti Asatkar    | IT         | Bangalore | 45000.00 |          7 |   31 | 2024-10-09   |
+|           6 | Chhavi jaiswal   | Sales      | Indore    | 32000.00 |          3 |   27 | 2022-12-19   |
+|           9 | Riya Srivastav   | IT         | Pune      | 52800.00 |          6 |   31 | 2024-12-12   |
+|          11 | Ankita           | Sales      | Indore    | 35800.00 |          6 |   26 | 2024-11-26   |
+|          12 | vaibhav          | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          13 | Anjali panwar    | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
+|          14 | Mansi Dubey      | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
++-------------+------------------+------------+-----------+----------+------------+------+--------------+
+9 rows in set (0.00 sec)
+
+Find employees working in IT or Finance, whose salary is greater than ₹60,000, whose age is between 25 and 35, and who joined after 2022.
+
+mysql> select * from employees where department in ('IT','Finance') and salary>60000 and age between 25 and 35 and YEAR(joining_date)>2022;
+Empty set (0.01 sec)
+
+Find employees whose salary is NOT between ₹40,000 and ₹75,000, whose experience is between 2 and 8 years, and who are not working in Sales.
+
+
+mysql> select * from employees where salary not between 40000 and 75000 and experience between 2 and 8 and department !='Sales';
++-------------+----------------+------------+-----------+----------+------------+------+--------------+
+| employee_id | employee_name  | department | city      | salary   | experience | age  | joining_date |
++-------------+----------------+------------+-----------+----------+------------+------+--------------+
+|           8 | Anshika Sahu   | Finance    | Mumbai    | 32000.00 |          4 |   33 | 2022-08-12   |
+|          12 | vaibhav        | IT         | Pune      | 85800.00 |          3 |   31 | 2022-01-26   |
+|          13 | Anjali panwar  | Finance    | Bangalore | 90800.00 |          2 |   24 | 2023-11-17   |
+|          14 | Mansi Dubey    | Finance    | pune      | 35800.00 |          5 |   29 | 2023-01-29   |
++-------------+----------------+------------+-----------+----------+------------+------+--------------+
+
+Find employees who are from Indore or Pune, working in IT, Finance, or HR, with salary between ₹45,000 and ₹85,000, and who joined between 2020 and 2024.
+
+
+mysql> select * from employees where city in ('Indore','Pune') and department in ('IT','Finance','HR') and salary between 45000 and 85000 and YEAR(joining_date) between 2020 and 2024;
+
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+| employee_id | employee_name    | department | city   | salary   | experience | age  | joining_date |
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+|           1 | Shreya Srivastav | IT         | Indore | 70000.00 |          2 |   22 | 2024-08-27   |
+|           9 | Riya Srivastav   | IT         | Pune   | 52800.00 |          6 |   31 | 2024-12-12   |
++-------------+------------------+------------+--------+----------+------------+------+--------------+
+2 rows in set (0.01 sec)

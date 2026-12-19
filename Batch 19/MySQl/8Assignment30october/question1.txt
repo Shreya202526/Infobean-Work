@@ -1,0 +1,704 @@
+QNO 1:
+table sales
+=========================================================
+| Column         | Data Type                               |
+| -------------- | --------------------------------------- |
+| sale_id        | INT                                     |
+| customer_name  | VARCHAR(50)                             |
+| city           | VARCHAR(30)                             |
+| category       | VARCHAR(30)                             |
+| product        | VARCHAR(50)                             |
+| quantity       | INT                                     |
+| price          | DECIMAL(10,2)                           |
+| discount       | DECIMAL(10,2)                           |
+| sale_date      | DATE                                    |
+| payment_method | ENUM('UPI','Card','Cash','Net Banking') |
+| status         | ENUM('Completed','Pending','Cancelled') |
+| customer_type  | ENUM('New','Regular','Premium')         |
+=========================================================
+
+create table sales (sale_id INT PRIMARY KEY AUTO_INCREMENT,
+customer_name VARCHAR(50),
+city VARCHAR(30),
+category VARCHAR(30),
+product VARCHAR(50),
+quantity INT,
+price DECIMAL(10,2),
+discount DECIMAL(10,2),
+sale_date DATE ,
+payment_method ENUM('UPI','Card','Cash','Net Banking'),
+status ENUM('Completed','Pending','Cancelled'),
+ customer_type ENUM('New','Regular','Premium'));
+
+
+INSERT INTO sales
+(customer_name, city, category, product, quantity, price, discount, sale_date, payment_method, status, customer_type)
+VALUES
+('Rahul','Indore','Electronics','Laptop',2,60000,5000,'2026-01-05','Card','Completed','Premium'),
+('Priya','Bhopal','Electronics','Mobile',3,25000,3000,'2026-01-07','UPI','Completed','Regular'),
+('Amit','Indore','Clothing','Jeans',5,2000,500,'2026-01-10','Cash','Completed','New'),
+('Sneha','Mumbai','Beauty','Cream',8,800,400,'2026-01-12','UPI','Completed','Premium'),
+('Rohit','Pune','Electronics','Laptop',1,55000,4000,'2026-01-15','Card','Completed','Regular'),
+('Neha','Delhi','Clothing','Kurti',6,1800,600,'2026-01-17','UPI','Completed','Premium'),
+('Karan','Indore','Sports','Bat',4,3500,700,'2026-01-20','Cash','Completed','Regular'),
+('Pooja','Bhopal','Beauty','Lipstick',10,600,300,'2026-01-22','UPI','Completed','New'),
+('Vikas','Delhi','Books','SQL Book',7,900,200,'2026-01-25','Net Banking','Completed','Regular'),
+('Anjali','Mumbai','Electronics','Watch',3,7000,800,'2026-01-27','Card','Completed','Premium'),
+('Saurabh','Pune','Grocery','Rice',12,900,500,'2026-02-01','UPI','Completed','Regular'),
+('Riya','Delhi','Electronics','AC',2,45000,5000,'2026-02-03','Card','Completed','Premium'),
+('Manish','Indore','Clothing','Shirt',6,1500,300,'2026-02-05','UPI','Completed','New'),
+('Komal','Bhopal','Furniture','Chair',3,8000,1000,'2026-02-07','Cash','Completed','Premium'),
+('Deepak','Mumbai','Electronics','Speaker',5,3000,500,'2026-02-12','Card','Cancelled','Regular');
+
+
+
+mysql> select * from sales;
++---------+---------------+--------+-------------+----------+----------+----------+----------+------------+----------------+-----------+---------------+
+| sale_id | customer_name | city   | category    | product  | quantity | price    | discount | sale_date  | payment_method | status    | customer_type |
++---------+---------------+--------+-------------+----------+----------+----------+----------+------------+----------------+-----------+---------------+
+|       1 | Rahul         | Indore | Electronics | Laptop   |        2 | 60000.00 |  5000.00 | 2026-01-05 | Card           | Completed | Premium       |
+|       2 | Priya         | Bhopal | Electronics | Mobile   |        3 | 25000.00 |  3000.00 | 2026-01-07 | UPI            | Completed | Regular       |
+|       3 | Amit          | Indore | Clothing    | Jeans    |        5 |  2000.00 |   500.00 | 2026-01-10 | Cash           | Completed | New           |
+|       4 | Sneha         | Mumbai | Beauty      | Cream    |        8 |   800.00 |   400.00 | 2026-01-12 | UPI            | Completed | Premium       |
+|       5 | Rohit         | Pune   | Electronics | Laptop   |        1 | 55000.00 |  4000.00 | 2026-01-15 | Card           | Completed | Regular       |
+|       6 | Neha          | Delhi  | Clothing    | Kurti    |        6 |  1800.00 |   600.00 | 2026-01-17 | UPI            | Completed | Premium       |
+|       7 | Karan         | Indore | Sports      | Bat      |        4 |  3500.00 |   700.00 | 2026-01-20 | Cash           | Completed | Regular       |
+|       8 | Pooja         | Bhopal | Beauty      | Lipstick |       10 |   600.00 |   300.00 | 2026-01-22 | UPI            | Completed | New           |
+|       9 | Vikas         | Delhi  | Books       | SQL Book |        7 |   900.00 |   200.00 | 2026-01-25 | Net Banking    | Completed | Regular       |
+|      10 | Anjali        | Mumbai | Electronics | Watch    |        3 |  7000.00 |   800.00 | 2026-01-27 | Card           | Completed | Premium       |
+|      11 | Saurabh       | Pune   | Grocery     | Rice     |       12 |   900.00 |   500.00 | 2026-02-01 | UPI            | Completed | Regular       |
+|      12 | Riya          | Delhi  | Electronics | AC       |        2 | 45000.00 |  5000.00 | 2026-02-03 | Card           | Completed | Premium       |
+|      13 | Manish        | Indore | Clothing    | Shirt    |        6 |  1500.00 |   300.00 | 2026-02-05 | UPI            | Completed | New           |
+|      14 | Komal         | Bhopal | Furniture   | Chair    |        3 |  8000.00 |  1000.00 | 2026-02-07 | Cash           | Completed | Premium       |
+|      15 | Deepak        | Mumbai | Electronics | Speaker  |        5 |  3000.00 |   500.00 | 2026-02-12 | Card           | Cancelled | Regular       |
++---------+---------------+--------+-------------+----------+----------+----------+----------+------------+----------------+-----------+---------------+
+15 rows in set (0.05 sec)
+Questions===>
+Find the total number of completed sales for each city where quantity is greater than 2. Display cities in descending order of sales count.
+mysql> SELECT city, COUNT(*) AS sales_count
+    -> FROM sales
+    -> WHERE quantity > 2 AND status = 'Completed'
+    -> GROUP BY city
+    -> ORDER BY sales_count DESC;
++--------+-------------+
+| city   | sales_count |
++--------+-------------+
+| Bhopal |           3 |
+| Indore |           3 |
+| Mumbai |           2 |
+| Delhi  |           2 |
+| Pune   |           1 |
++--------+-------------+
+5 rows in set (0.01 sec)
+
+
+
+Find the total quantity sold for each category where discount is greater than 300. Display highest quantity first.
+mysql> SELECT category, SUM(quantity) AS total_quantity
+    -> FROM sales
+    -> WHERE discount > 300
+    -> GROUP BY category
+    -> ORDER BY total_quantity DESC;
++-------------+----------------+
+| category    | total_quantity |
++-------------+----------------+
+| Electronics |             16 |
+| Grocery     |             12 |
+| Clothing    |             11 |
+| Beauty      |              8 |
+| Sports      |              4 |
+| Furniture   |              3 |
++-------------+----------------+
+6 rows in set (0.03 sec)
+
+
+Find the total sales amount for each city for completed sales only. Display highest-selling city first.
+mysql> select city,sum(price) as total_sales_amount from sales where status='completed' group by city order by total_sales_amount desc;
++--------+--------------------+
+| city   | total_sales_amount |
++--------+--------------------+
+| Indore |           67000.00 |
+| Pune   |           55900.00 |
+| Delhi  |           47700.00 |
+| Bhopal |           33600.00 |
+| Mumbai |            7800.00 |
++--------+--------------------+
+5 rows in set (0.00 sec)
+
+
+Find the average product price for each category where quantity is at least 3. Display categories by average price descending.
+mysql> select category ,avg(price) as average_product_price from sales where quantity>=3 group by category order by average_product_price desc;
++-------------+-----------------------+
+| category    | average_product_price |
++-------------+-----------------------+
+| Electronics |          11666.666667 |
+| Furniture   |           8000.000000 |
+| Sports      |           3500.000000 |
+| Clothing    |           1766.666667 |
+| Books       |            900.000000 |
+| Grocery     |            900.000000 |
+| Beauty      |            700.000000 |
++-------------+-----------------------+
+7 rows in set (0.00 sec)
+Find the number of sales for each customer type where the order amount (quantity * price) is greater than 5000. Sort by number of sales descending.
+mysql> select customer_type ,count(*) as number_of_sales from sales where (quantity*price)>5000 group by customer_type order by number_of_sales desc;
++---------------+-----------------+
+| customer_type | number_of_sales |
++---------------+-----------------+
+| Premium       |               6 |
+| Regular       |               6 |
+| New           |               3 |
++---------------+-----------------+
+3 rows in set (0.04 sec)
+
+Find the total discount given for each city for UPI transactions. Display highest discount first.
+mysql> select city ,sum(discount) as total_discount from sales where payment_method='UPI' group by city order by total_discount limit 1;
++--------+----------------+
+| city   | total_discount |
++--------+----------------+
+| Indore |         300.00 |
++--------+----------------+
+1 row in set (0.01 sec)
+
+Find the total quantity sold through each payment method for completed transactions. Sort by total quantity descending.
+mysql> select payment_method ,sum(quantity) as total_quantity_sold from sales where status='Completed'group by payment_method order by total_quantity_sold desc;
++----------------+---------------------+
+| payment_method | total_quantity_sold |
++----------------+---------------------+
+| UPI            |                  45 |
+| Cash           |                  12 |
+| Card           |                   8 |
+| Net Banking    |                   7 |
++----------------+---------------------+
+4 rows in set (0.00 sec)
+
+
+
+Find the average discount for each category where quantity is greater than 4. Display highest average discount first.
+mysql> select category ,avg(discount) as average_discount  from sales where quantity>4 group by category order by average_discount desc ;
++-------------+------------------+
+| category    | average_discount |
++-------------+------------------+
+| Grocery     |       500.000000 |
+| Electronics |       500.000000 |
+| Clothing    |       466.666667 |
+| Beauty      |       350.000000 |
+| Books       |       200.000000 |
++-------------+------------------+
+5 rows in set (0.00 sec)
+
+
+Find the maximum product price for each city where the status is Completed. Sort by maximum price descending.
+mysql> select city, max(price) as maximum_product from sales where status='completed'  group by city order by  maximum_product desc;
++--------+-----------------+
+| city   | maximum_product |
++--------+-----------------+
+| Indore |        60000.00 |
+| Pune   |        55000.00 |
+| Delhi  |        45000.00 |
+| Bhopal |        25000.00 |
+| Mumbai |         7000.00 |
++--------+-----------------+
+5 rows in set (0.03 sec)
+
+
+
+Find the minimum product price for each category where discount is greater than 300. Sort by minimum price ascending.
+mysql> select category, min(price) as minimum_prod from sales where discount>300  group by category order by  minimum_prod asc;
++-------------+--------------+
+| category    | minimum_prod |
++-------------+--------------+
+| Beauty      |       800.00 |
+| Grocery     |       900.00 |
+| Clothing    |      1800.00 |
+| Electronics |      3000.00 |
+| Sports      |      3500.00 |
+| Furniture   |      8000.00 |
++-------------+--------------+
+6 rows in set (0.03 sec)
+
+Find cities having more than 2 completed sales. Sort cities by completed sales count descending.
+mysql> select city ,sum(status) from sales where status='completed' group by city order by sum(status) desc;
++--------+-------------+
+| city   | sum(status) |
++--------+-------------+
+| Indore |           4 |
+| Bhopal |           3 |
+| Delhi  |           3 |
+| Mumbai |           2 |
+| Pune   |           2 |
++--------+-------------+
+5 rows in set (0.04 sec)
+
+
+
+Find categories having total quantity greater than 10. Sort by total quantity descending.
+
+select category mysql> select category ,sum(quantity) as total_quantity from sales  group by category having total_quantity>10 order by total_quantity desc;
++-------------+----------------+
+| category    | total_quantity |
++-------------+----------------+
+| Beauty      |             18 |
+| Clothing    |             17 |
+| Electronics |             16 |
+| Grocery     |             12 |
++-------------+----------------+
+4 rows in set (0.00 sec)
+
+
+
+Find cities having total sales greater than 50,000. Sort by total sales descending.
+mysql> select city,sum(price) as total_sales from sales group by city having total_sales>50000 order by total_sales desc;
++--------+-------------+
+| city   | total_sales |
++--------+-------------+
+| Indore |    67000.00 |
+| Pune   |    55900.00 |
++--------+-------------+
+2 rows in set (0.00 sec)
+
+
+Find customer types having average product price greater than 10,000. Sort by average price descending.
+mysql> select customer_type,avg(price) average_product_price from sales group by customer_type having average_product_price>10000 order by average_product_price desc;
++---------------+-----------------------+
+| customer_type | average_product_price |
++---------------+-----------------------+
+| Premium       |          20433.333333 |
+| Regular       |          14716.666667 |
++---------------+-----------------------+
+2 rows in set (0.01 sec)
+
+Find categories having average discount greater than 400. Sort by average discount descending.
+mysql> select category ,avg(discount) from sales group by category having avg(discount)>400 order by avg(discount) desc;
++-------------+---------------+
+| category    | avg(discount) |
++-------------+---------------+
+| Electronics |   3050.000000 |
+| Furniture   |   1000.000000 |
+| Sports      |    700.000000 |
+| Grocery     |    500.000000 |
+| Clothing    |    466.666667 |
++-------------+---------------+
+5 rows in set (0.01 sec)
+
+Find payment methods having more than 2 completed transactions. Sort by transaction count descending.
+mysql> select payment_method ,count(*) from sales where status='completed' group by payment_method  having count(*)>2 order by count(*) desc;
++----------------+----------+
+| payment_method | count(*) |
++----------------+----------+
+| UPI            |        6 |
+| Card           |        4 |
+| Cash           |        3 |
++----------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select city ,max(price) as maximum_product from sales group by city having maximum_product>20000 order by maximum_product desc;
++--------+-----------------+
+| city   | maximum_product |
++--------+-----------------+
+| Indore |        60000.00 |
+| Pune   |        55000.00 |
+| Delhi  |        45000.00 |
+| Bhopal |        25000.00 |
++--------+-----------------+
+4 rows in set (0.03 sec)
+
+Find categories where the minimum product price is less than 2,000. Sort by minimum price ascending.
+mysql> select category,min(price) as minimum_prod from sales group by category having minimum_prod<2000 order by minimum_prod;
++----------+--------------+
+| category | minimum_prod |
++----------+--------------+
+| Beauty   |       600.00 |
+| Books    |       900.00 |
+| Grocery  |       900.00 |
+| Clothing |      1500.00 |
++----------+--------------+
+4 rows in set (0.00 sec)
+
+
+Find customer types where total discount is greater than 2,000. Sort by total discount descending.
+mysql> select customer_type,sum(discount) from sales group by customer_type having sum(discount)>2000 order by sum(discount) desc;
++---------------+---------------+
+| customer_type | sum(discount) |
++---------------+---------------+
+| Premium       |      12800.00 |
+| Regular       |       8900.00 |
++---------------+---------------+
+2 rows in set (0.00 sec)
+
+
+
+Find cities where average quantity per transaction is greater than 4. Sort by average quantity descending.
+
+
+mysql> select city,avg(quantity) from sales group by city having avg(quantity)>4 order by avg(quantity) desc;
++--------+---------------+
+| city   | avg(quantity) |
++--------+---------------+
+| Pune   |        6.5000 |
+| Bhopal |        5.3333 |
+| Mumbai |        5.3333 |
+| Delhi  |        5.0000 |
+| Indore |        4.2500 |
++--------+---------------+
+5 rows in set (0.00 sec)
+
+Find each city’s total sales for completed UPI transactions where quantity is greater than 2. Display only cities having total sales greater than 10,000.
+
+mysql> select city,sum(price*quantity) as total_sales from sales where status='completed' and payment_method='UPI' and quantity>2 group by city having total_sales>10000 order by total_sales desc limit 2;
++--------+-------------+
+| city   | total_sales |
++--------+-------------+
+| Bhopal |    81000.00 |
+| Delhi  |    10800.00 |
++--------+-------------+
+2 rows in set (0.00 sec)
+
+
+Find each category’s total quantity for completed transactions where discount is greater than 300. Display only categories having total quantity greater than 5.
+mysql> select category,sum(quantity) from sales where status='completed' and discount>300 group by category having sum(quantity)>5;
++-------------+---------------+
+| category    | sum(quantity) |
++-------------+---------------+
+| Electronics |            11 |
+| Clothing    |            11 |
+| Beauty      |             8 |
+| Grocery     |            12 |
++-------------+---------------+
+
+Find each customer type’s average price for completed transactions where quantity >= 2. Display only customer types whose average price exceeds 10,000.
+mysql> select customer_type,avg(price) from sales where status='completed' and quantity>=2 group by customer_type having avg(price)>10000;
++---------------+--------------+
+| customer_type | avg(price)   |
++---------------+--------------+
+| Premium       | 20433.333333 |
++---------------+--------------+
+1 row in set (0.00 sec)
+
+
+
+
+Find each city’s total discount for UPI transactions where quantity > 3. Display cities having total discount greater than 500.
+mysql> select city,sum(discount) from sales where payment_method='UPI' and quantity>3 group by city having sum(discount)>500;
++-------+---------------+
+| city  | sum(discount) |
++-------+---------------+
+| Delhi |        600.00 |
++-------+---------------+
+1 row in set (0.00 sec)
+
+
+Find each category’s total sales where payment method is UPI or Card and status is Completed. Display categories having total sales greater than 10,000.
+
+mysql> select category,sum(price*quantity) from sales where (payment_method='UPI' or payment_method='CARD') and status='completed' group by category having sum(price*quantity)>10000;
++-------------+---------------------+
+| category    | sum(price*quantity) |
++-------------+---------------------+
+| Electronics |           361000.00 |
+| Beauty      |            12400.00 |
+| Clothing    |            19800.00 |
+| Grocery     |            10800.00 |
++-------------+---------------------+
+4 rows in set (0.04 sec)
+
+
+Find each city’s transaction count for January 2026 completed transactions. Display cities having at least 2 transactions.
+mysql> select city ,count(*) as transaction_count from sales where status = 'Completed'
+    ->   AND sale_date >= '2026-01-01'
+    ->   AND sale_date < '2026-02-01' group by city having count(*)>=2;
++--------+-------------------+
+| city   | transaction_count |
++--------+-------------------+
+| Indore |                 3 |
+| Bhopal |                 2 |
+| Mumbai |                 2 |
+| Delhi  |                 2 |
++--------+-------------------+
+4 rows in set (0.03 sec)
+
+Find each category’s average sales amount where quantity >= 3 and status = Completed. Display categories whose average sales amount is greater than 5,000.
+mysql> select category ,avg(price* quantity) from sales where quantity>=3 and status='completed' group by category having avg(price*quantity)>5000;
++-------------+----------------------+
+| category    | avg(price* quantity) |
++-------------+----------------------+
+| Electronics |         48000.000000 |
+| Clothing    |          9933.333333 |
+| Beauty      |          6200.000000 |
+| Sports      |         14000.000000 |
+| Books       |          6300.000000 |
+| Grocery     |         10800.000000 |
+| Furniture   |         24000.000000 |
++-------------+----------------------+
+7 rows in set (0.00 sec)
+
+Find each customer type’s maximum price where payment method is Card and status is Completed. Display only customer types whose maximum price exceeds 20,000.
+mysql> select customer_type,max(price) from sales where payment_method='card' and status='completed' group by customer_type having max(price)>20000;
++---------------+------------+
+| customer_type | max(price) |
++---------------+------------+
+| Premium       |   60000.00 |
+| Regular       |   55000.00 |
++---------------+------------+
+2 rows in set (0.01 sec)
+
+
+
+
+Find each city’s total quantity for Electronics and Clothing products where status is Completed. Display cities having total quantity greater than 5.
+mysql> select city,sum(quantity) from sales where category in ('Electronics','Clothing') and Status='completed' group by city having sum(quantity)>5;
++--------+---------------+
+| city   | sum(quantity) |
++--------+---------------+
+| Indore |            13 |
+| Delhi  |             8 |
++--------+---------------+
+2 rows in set (0.03 sec)
+
+
+Find each payment method’s total sales where status is Completed and discount is greater than 400. Display payment methods having total sales greater than 20,000.
+mysql> select payment_method,sum(price*quantity) from sales where status='completed' and discount>400 group by payment_method  having  sum(price*quantity)>20000;
++----------------+---------------------+
+| payment_method | sum(price*quantity) |
++----------------+---------------------+
+| Card           |           286000.00 |
+| UPI            |            96600.00 |
+| Cash           |            48000.00 |
++----------------+---------------------+
+3 rows in set (0.04 sec)
+Find cities having more than 2 completed transactions and total sales greater than 50,000. Sort by total sales descending.
+
+mysql> select city ,count(*) as transaction_count,sum(price*quantity ) as total_sales from sales  group by city having count(*)>2 and total_sales>50000 order by total_sales desc;
++--------+-------------------+-------------+
+| city   | transaction_count | total_sales |
++--------+-------------------+-------------+
+| Indore |                 4 |   153000.00 |
+| Delhi  |                 3 |   107100.00 |
+| Bhopal |                 3 |   105000.00 |
++--------+-------------------+-------------+
+3 rows in set (0.00 sec)
+
+
+Find categories having total quantity greater than 8 and average price greater than 2,000. Sort by total quantity descending.
+mysql> select category ,sum(quantity),avg(price) from sales group by category having sum(quantity)>8 and avg(price)>2000 order by sum(quantity) desc;
++-------------+---------------+--------------+
+| category    | sum(quantity) | avg(price)   |
++-------------+---------------+--------------+
+| Electronics |            16 | 32500.000000 |
++-------------+---------------+--------------+
+1 row in set (0.01 sec)
+
+Find customer types having more than 2 transactions and total discount greater than 2,000. Sort by total discount descending.
+mysql> select customer_type ,count(*),sum(discount) from sales group by customer_type having count(*)>2 and sum(discount)>2000 order by sum(discount) desc;
++---------------+----------+---------------+
+| customer_type | count(*) | sum(discount) |
++---------------+----------+---------------+
+| Premium       |        6 |      12800.00 |
+| Regular       |        6 |       8900.00 |
++---------------+----------+---------------+
+2 rows in set (0.00 sec)
+
+Find cities having average quantity greater than 3 and maximum product price greater than 20,000. Sort by average quantity descending.
+mysql> select city ,avg(quantity) ,max(price) from sales group by city having avg(quantity)>3 and max(price)>20000 order by avg(quantity) desc;
++--------+---------------+------------+
+| city   | avg(quantity) | max(price) |
++--------+---------------+------------+
+| Pune   |        6.5000 |   55000.00 |
+| Bhopal |        5.3333 |   25000.00 |
+| Delhi  |        5.0000 |   45000.00 |
+| Indore |        4.2500 |   60000.00 |
++--------+---------------+------------+
+4 rows in set (0.00 sec)
+
+
+Find categories having more than 2 completed transactions and total sales greater than 20,000. Sort by total sales descending.
+mysql> select category ,count(*) as transaction,sum(price*quantity) as total_sales from sales where status='completed' group by category having transaction>2 and total_sales>20000 order by total_sales desc;
++-------------+-------------+-------------+
+| category    | transaction | total_sales |
++-------------+-------------+-------------+
+| Electronics |           5 |   361000.00 |
+| Clothing    |           3 |    29800.00 |
++-------------+-------------+-------------+
+2 rows in set (0.01 sec)
+
+Find payment methods having more than 2 completed transactions and average price greater than 10,000. Sort by average price descending.
+mysql> select payment_method ,count(*) as transaction ,avg(price) as average_price from sales where Status='completed' group by payment_method having transaction>2 and average_price>10000 order by average_price desc;
++----------------+-------------+---------------+
+| payment_method | transaction | average_price |
++----------------+-------------+---------------+
+| Card           |           4 |  41750.000000 |
++----------------+-------------+---------------+
+1 row in set (0.00 sec)
+
+Find cities having total quantity greater than 8 and average discount greater than 300. Sort by total quantity descending.
+mysql> select city ,sum(quantity),avg(discount) from sales  group by city having sum(quantity)>8 and avg(discount)>300 order by sum(quantity) desc;
++--------+---------------+---------------+
+| city   | sum(quantity) | avg(discount) |
++--------+---------------+---------------+
+| Indore |            17 |   1625.000000 |
+| Bhopal |            16 |   1433.333333 |
+| Mumbai |            16 |    566.666667 |
+| Delhi  |            15 |   1933.333333 |
+| Pune   |            13 |   2250.000000 |
++--------+---------------+---------------+
+5 rows in set (0.01 sec)
+Find customer types having average price greater than 5,000 and total quantity greater than 8. Sort by total quantity descending.
+mysql> select customer_type ,avg(price) ,sum(quantity) from sales group by customer_type having avg(price)>5000 and sum(quantity)>8 order by sum(quantity) desc;
++---------------+--------------+---------------+
+| customer_type | avg(price)   | sum(quantity) |
++---------------+--------------+---------------+
+| Regular       | 14716.666667 |            32 |
+| Premium       | 20433.333333 |            24 |
++---------------+--------------+---------------+
+2 rows in set (0.00 sec)
+
+Find categories having minimum price below 2,000 and maximum price above 20,000. Sort by maximum price descending.
+mysql> select category ,min(price) ,max(price) from sales group by category having min(price)<2;
+Empty set (0.00 sec)
+
+
+Find cities having total discount greater than 1,000 and total sales greater than 30,000. Sort by total sales descending.
+mysql> select city ,sum(price*quantity) as total_sales,count(*) from sales group by city having sum(discount)>1000 and total_sales>30000 order by total_sales desc;
++--------+-------------+----------+
+| city   | total_sales | count(*) |
++--------+-------------+----------+
+| Indore |   153000.00 |        4 |
+| Delhi  |   107100.00 |        3 |
+| Bhopal |   105000.00 |        3 |
+| Pune   |    65800.00 |        2 |
+| Mumbai |    42400.00 |        3 |
++--------+-------------+----------+
+5 rows in set (0.00 sec)
+
+Find the top 3 cities based on total sales, considering only completed transactions with quantity greater than 1 and displaying only cities having more than 1 transaction.mysql> select city ,sum(price*quantity) as total_sales  ,count(*) as transaction from sales where status='completed'  and quantity>1  group by city having count(*)>1 order by total_sales desc limit 3;
++--------+-------------+-------------+
+| city   | total_sales | transaction |
++--------+-------------+-------------+
+| Indore |   153000.00 |           4 |
+| Delhi  |   107100.00 |           3 |
+| Bhopal |   105000.00 |           3 |
++--------+-------------+-------------+
+3 rows in set (0.01 sec)
+
+
+
+Find the top 3 categories based on total quantity where discount is greater than 300 and total quantity is greater than 5.
+
+mysql> select category ,sum(quantity) from sales where discount>300 group by category having sum(quantity)>5 order by sum(quantity) desc limit 3;
++-------------+---------------+
+| category    | sum(quantity) |
++-------------+---------------+
+| Electronics |            16 |
+| Grocery     |            12 |
+| Clothing    |            11 |
++-------------+---------------+
+3 rows in set (0.00 sec)
+
+
+Find the top 3 customer types based on average sales amount where status is Completed and transaction count is greater than 1.
+mysql> select customer_type ,avg(price*quantity) AS average_sales,count(*) AS transaction_count  from sales where status='completed' group by customer_type having count(*)>1 order by average_sales limit 3;
++---------------+---------------+-------------------+
+| customer_type | average_sales | transaction_count |
++---------------+---------------+-------------------+
+| New           |   8333.333333 |                 3 |
+| Regular       |  32220.000000 |                 5 |
+| Premium       |  45366.666667 |                 6 |
++---------------+---------------+-------------------+
+3 rows in set (0.00 sec)
+
+
+
+Find the top 3 cities based on total discount for UPI transactions where status is Completed and total discount is greater than 500.
+mysql> select city ,sum(discount) from sales where payment_method='UPI'  and status='completed' group by city having sum(discount)>500 order by sum(discount) desc limit 3;
++--------+---------------+
+| city   | sum(discount) |
++--------+---------------+
+| Bhopal |       3300.00 |
+| Delhi  |        600.00 |
++--------+---------------+
+2 rows in set (0.00 sec)
+
+Find the top 3 categories based on total sales where quantity is greater than 2, average price is greater than 1,000, and total sales exceeds 10,000.
+mysql> select category ,sum(price*quantity) as total_sales ,avg(price) as avg_sales from sales where quantity>2 group by category having avg(price)>1000 and total_sales>10000 order by total_sales desc limit 3;
++-------------+-------------+--------------+
+| category    | total_sales | avg_sales    |
++-------------+-------------+--------------+
+| Electronics |   111000.00 | 11666.666667 |
+| Clothing    |    29800.00 |  1766.666667 |
+| Furniture   |    24000.00 |  8000.000000 |
++-------------+-------------+--------------+
+3 rows in set (0.01 sec)
+
+
+
+Find the top 3 cities based on average order value where status is Completed, total quantity is greater than 5, and transaction count is greater than 1.
+mysql> SELECT city,
+    ->        AVG(price * quantity) AS average_order_value,
+    ->        SUM(quantity) AS total_quantity,
+    ->        COUNT(*) AS transaction_count
+    -> FROM sales
+    -> WHERE status = 'Completed'
+    -> GROUP BY city
+    -> HAVING SUM(quantity) > 5
+    ->    AND COUNT(*) > 1
+    -> ORDER BY average_order_value DESC
+    -> LIMIT 3;
++--------+---------------------+----------------+-------------------+
+| city   | average_order_value | total_quantity | transaction_count |
++--------+---------------------+----------------+-------------------+
+| Indore |        38250.000000 |             17 |                 4 |
+| Delhi  |        35700.000000 |             15 |                 3 |
+| Bhopal |        35000.000000 |             16 |                 3 |
++--------+---------------------+----------------+-------------------+
+3 rows in set (0.01 sec)
+
+Find the second-highest city based on total sales after considering only completed transactions and cities having at least 2 transactions.
+mysql> select city,sum(price*quantity) as total_sales ,count(*) from sales where status='completed' group by city  having count(*)>=2 order by total_sales desc limit 1,1;
++-------+-------------+----------+
+| city  | total_sales | count(*) |
++-------+-------------+----------+
+| Delhi |   107100.00 |        3 |
++-------+-------------+----------+
+1 row in set (0.01 sec)
+
+
+
+Find the third-highest category based on total quantity where quantity is greater than 2 and total discount exceeds 500.
+mysql> select category ,sum(quantity) ,sum(discount)from sales  where quantity>2 group by category having sum(discount)>500 order by sum(quantity) desc limit 2,1;
++-------------+---------------+---------------+
+| category    | sum(quantity) | sum(discount) |
++-------------+---------------+---------------+
+| Electronics |            11 |       4300.00 |
++-------------+---------------+---------------+
+1 row in set (0.01 sec)
+
+Find the 2nd and 3rd highest customer types based on total sales where status is Completed and average price is greater than 5,000.
+mysql> select customer_type ,sum(price*quantity) as total_sales,avg(price) from sales where status='completed'  group by customer_type having avg(price)>5000 order by total_sales desc limit 1,2;
++---------------+-------------+--------------+
+| customer_type | total_sales | avg(price)   |
++---------------+-------------+--------------+
+| Regular       |   161100.00 | 17060.000000 |
++---------------+-------------+--------------+
+1 row in set (0.00 sec)
+
+
+Find the top 3 cities where:
+status is Completed
+payment method is UPI or Card
+quantity is greater than 1
+number of transactions is greater than 1
+total quantity is greater than 5
+total sales is greater than 20,000
+
+mysql> select city,sum(quantity) as total_quantity,sum(price*quantity) as total_sales,count(*)
+    -> from sales where status='completed'
+    ->  and (payment_method ='UPI' or payment_method='card')
+    -> and quantity>1 group by city having count(*)>1 and total_quantity>5 and total_sales>20000 order by total_sales DESC
+    -> LIMIT 3;
++--------+----------------+-------------+----------+
+| city   | total_quantity | total_sales | count(*) |
++--------+----------------+-------------+----------+
+| Indore |              8 |   129000.00 |        2 |
+| Delhi  |              8 |   100800.00 |        2 |
+| Bhopal |             13 |    81000.00 |        2 |
++--------+----------------+-------------+----------+
+3 rows in set (0.00 sec)

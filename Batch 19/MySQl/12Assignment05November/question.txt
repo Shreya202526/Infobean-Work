@@ -1,0 +1,1267 @@
+============================================================
+          MYSQL SUBQUERY –  ASSIGNMENT
+============================================================
+
+CASE STUDY: EMPLOYEE MANAGEMENT SYSTEM
+
+ABC Technologies wants to develop an Employee Management System.
+The company wants to perform different salary, department and
+employee analysis using MySQL Subqueries.
+
+You are given the following tables and data.
+
+
+============================================================
+TABLE 1: DEPARTMENT
+============================================================
+
+Table Name: department
+
+Structure:
+
+Column Name     Data Type          Description
+------------------------------------------------------------
+dept_id         INT                Department ID
+dept_name       VARCHAR(30)        Department Name
+location        VARCHAR(30)        Department Location
+
+
+create table department(dept_id INT PRIMARY KEY AUTO_INCREMENT,dept_name VARCHAR(20) NOT NULL,location VARCHAR(20));
+insert into department(dept_name,location) values('HR','Indore'),('IT','Pune'),('Finance','Mumbai'),('Sales','Indore'),('Admin','Delhi'),('Research','Bangalore');
+Query OK, 6 rows affected (0.02 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> select * from department;
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|       1 | HR        | Indore    |
+|       2 | IT        | Pune      |
+|       3 | Finance   | Mumbai    |
+|       4 | Sales     | Indore    |
+|       5 | Admin     | Delhi     |
+|       6 | Research  | Bangalore |
++---------+-----------+-----------+
+6 rows in set (0.00 sec)
+Data:
+
+dept_id    dept_name       location
+------------------------------------------------
+1          HR              Indore
+2          IT              Pune
+3          Finance         Mumbai
+4          Sales           Indore
+5          Admin           Delhi
+6          Research        Bangalore
+
+
+============================================================
+TABLE 2: EMPLOYEE
+============================================================
+
+Table Name: employee
+
+Structure:
+
+Column Name     Data Type          Description
+------------------------------------------------------------
+emp_id          INT                Employee ID
+emp_name        VARCHAR(30)        Employee Name
+salary          DECIMAL(10,2)      Employee Salary
+dept_id         INT                Department ID
+
+
+Data:
+
+emp_id    emp_name     salary       dept_id
+------------------------------------------------
+101       Amit         30000        1
+102       Rahul        50000        2
+103       Priya        40000        2
+104       Neha         60000        3
+105       Rohit        35000        3
+106       Sneha        45000        4
+107       Karan        55000        4
+108       Pooja        28000        1
+109       Vijay        70000        2
+110       Ankit        32000        5
+111       Meena        65000        3
+112       Arjun        25000        5
+
+
+NOTE:
+Department 6 currently has no employees.
+
+create table employee(emp_id INT PRIMARY KEY AUTO_INCREMENT,emp_name VARCHAR(20) NOT NULL,Salary DECIMAL(10,2),dept_id INT ,FOREIGN KEY(dept_id) references department(dept_id));
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> desc employee;
++----------+---------------+------+-----+---------+----------------+
+| Field    | Type          | Null | Key | Default | Extra          |
++----------+---------------+------+-----+---------+----------------+
+| emp_id   | int           | NO   | PRI | NULL    | auto_increment |
+| emp_name | varchar(20)   | NO   |     | NULL    |                |
+| Salary   | decimal(10,2) | YES  |     | NULL    |                |
+| dept_id  | int           | YES  | MUL | NULL    |                |
++----------+---------------+------+-----+---------+----------------+
+4 rows in set (0.01 sec)
+mysql> insert into employee(emp_id,emp_name,salary,dept_id) values(101,'Amit',30000,1),(102,'Rahul',50000,2),(103,'Priya',40000,2),(104,'Neha',60000,3),(105,'Rohit',35000,3),(106,'Sneha',45000,4),(107,'Karan',55000,1),(108,'Pooja',28000,1),(109,'Vijay',70000,2),(110,'Ankit',32000,5),(111,'Meena',65000,3),(112,'Arjun',250000,5);
+Query OK, 12 rows affected (0.01 sec)
+Records: 12  Duplicates: 0  Warnings: 0
+
+mysql> select * from employee;
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    101 | Amit     |  30000.00 |       1 |
+|    102 | Rahul    |  50000.00 |       2 |
+|    103 | Priya    |  40000.00 |       2 |
+|    104 | Neha     |  60000.00 |       3 |
+|    105 | Rohit    |  35000.00 |       3 |
+|    106 | Sneha    |  45000.00 |       4 |
+|    107 | Karan    |  55000.00 |       1 |
+|    108 | Pooja    |  28000.00 |       1 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    110 | Ankit    |  32000.00 |       5 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+12 rows in set (0.00 sec)
+
+============================================================
+QUESTIONS
+============================================================
+
+
+Q1.
+Display all employees whose salary is greater than the average
+salary of all employees.
+select * from employee where salary>(select avg(salary) from employee);
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    109 | Vijay    |  70000.00 |       2 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+3 rows in set (0.02 sec)
+
+Q2.
+Display the employee or employees who receive the highest salary
+in the company.
+mysql> select * from employee where salary=(select max(salary) from employee);
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+1 row in set (0.01 sec)
+
+Q3.
+Display the employee or employees who receive the lowest salary
+in the company.
+mysql> select * from employee where salary=(select min(salary) from employee);
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    108 | Pooja    | 28000.00 |       1 |
++--------+----------+----------+---------+
+1 row in set (0.00 sec)
+
+
+Q4.
+Display all employees whose salary is greater than the salary
+of Amit.
+mysql> select * from employee where salary>(select salary from employee where emp_name='Amit');
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    102 | Rahul    |  50000.00 |       2 |
+|    103 | Priya    |  40000.00 |       2 |
+|    104 | Neha     |  60000.00 |       3 |
+|    105 | Rohit    |  35000.00 |       3 |
+|    106 | Sneha    |  45000.00 |       4 |
+|    107 | Karan    |  55000.00 |       1 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    110 | Ankit    |  32000.00 |       5 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+10 rows in set (0.00 sec)
+
+Q5.
+Display all employees whose salary is less than the salary
+of Rahul.
+mysql> select * from employee where salary<(select salary from employee where emp_name='Rahul');
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
++--------+----------+----------+---------+
+6 rows in set (0.00 sec)x
+
+Q6.
+Display employees who work in departments located in Indore.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_id
+mysql> select emp_id,emp_name,salary,dept_id from employee where dept_id in (select dept_id from  department where location='Indore');
++--------+----------+----------+---------+
+| emp_id | emp_name | salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    107 | Karan    | 55000.00 |       1 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    106 | Sneha    | 45000.00 |       4 |
++--------+----------+----------+---------+
+4 rows in set (0.00 sec)
+
+Q7.
+Display employees who work in the IT or Finance departments.
+
+Do not directly specify department IDs such as 2,3.
+Obtain the department IDs using a subquery.
+mysql> select * from employee where dept_id in (select dept_id from department where dept_name in ('IT','Finance'));
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    109 | Vijay    | 70000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+6 rows in set (0.01 sec)
+
+Q8.
+Display employees who do not work in departments located in
+Indore.
+mysql> select * from employee where dept_id in (select dept_id from department where location  in ('Indore'));
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    107 | Karan    | 55000.00 |       1 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    106 | Sneha    | 45000.00 |       4 |
++--------+----------+----------+---------+
+4 rows in set (0.00 sec)
+
+Q9.
+Display departments that currently have no employees.
+mysql> select * from department where dept_id not in (select dept_id from employee);
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|       6 | Research  | Bangalore |
++---------+-----------+-----------+
+1 row in set (0.03 sec)
+
+Q10.
+Display employees whose salary is greater than the average salary
+of the IT department.
+mysql> select * from employee
+    where salary>(select avg(salary) from employee where dept_id in (select dept_id from department where dept_name='IT'));
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    104 | Neha     |  60000.00 |       3 |
+|    107 | Karan    |  55000.00 |       1 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+5 rows in set (0.03 sec)
+
+Q11.
+Display employees whose salary is greater than the average salary
+of the Finance department.
+mysql> select * from employee
+    ->     where salary>(select avg(salary) from employee where dept_id in (select dept_id from department where dept_name='Finance'));
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    104 | Neha     |  60000.00 |       3 |
+|    107 | Karan    |  55000.00 |       1 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+5 rows in set (0.00 sec)
+
+
+Q12.
+Display employees whose salary is equal to the highest salary
+in the IT department.
+
+select * from employee
+where salary=(select max(salary) from employee where dept_id in(select dept_id from department where dept_name='IT'));
+
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    109 | Vijay    | 70000.00 |       2 |
++--------+----------+----------+---------+
+1 row in set (0.03 sec)
+
+
+
+
+Q13.
+Display employees whose salary is less than the lowest salary
+in the Sales department.
+
+mysql> select * from employee
+    -> where salary<(select min(salary) from employee where dept_id in(select dept_id from department where dept_name='Sales'));
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
++--------+----------+----------+---------+
+5 rows in set (0.03 sec)
+
+Q14.
+Display employees whose salary is greater than at least one
+employee working in the HR department.
+
+select * from employee where salary>any(select salary from employee where dept_id in (select dept_id from department where dept_name='HR'));
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    101 | Amit     |  30000.00 |       1 |
+|    102 | Rahul    |  50000.00 |       2 |
+|    103 | Priya    |  40000.00 |       2 |
+|    104 | Neha     |  60000.00 |       3 |
+|    105 | Rohit    |  35000.00 |       3 |
+|    106 | Sneha    |  45000.00 |       4 |
+|    107 | Karan    |  55000.00 |       1 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    110 | Ankit    |  32000.00 |       5 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+11 rows in set (0.00 sec)
+Q15.
+Display employees whose salary is greater than every employee
+working in the HR department.
+
+mysql> select * from employee where salary> all(select salary from employee where dept_id in (select dept_id from department where dept_name='HR'));
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    104 | Neha     |  60000.00 |       3 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+4 rows in set (0.00 sec)
+Q16.
+Display employees whose salary is less than at least one
+employee working in the IT department.
+mysql> select * from employee where salary< any(select salary from employee where dept_id in (select dept_id from department where dept_name='IT'));
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    107 | Karan    | 55000.00 |       1 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+10 rows in set (0.00 sec)
+
+Q17.
+Display employees whose salary is greater than every employee
+working in the Finance department.
+
+mysql> select * from employee where salary>all(select salary from employee w ere dept_id in (select dept_id from department where dept_name='Finance'));
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    109 | Vijay    |  70000.00 |       2 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+2 rows in set (0.00 sec)
+Q18.
+Display employees whose salary is below the salary of every
+employee working in the IT department.
+mysql> select * from employee where salary<all(select salary from employee where dept_id in (select dept_id from department where dept_name='IT'));
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
++--------+----------+----------+---------+
+4 rows in set (0.00 sec)
+
+Q19.
+Display employees whose salary is greater than their own
+department's average salary.
+mysql> select * from employee e where salary>(select avg(salary) from employee where dept_id=e.dept_id);
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    104 | Neha     |  60000.00 |       3 |
+|    107 | Karan    |  55000.00 |       1 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+5 rows in set (0.00 sec)
+
+
+Q20.
+Display employees whose salary is less than their own
+department's average salary.
+mysql> select * from employee e where salary<(select avg(salary) from employee where dept_id=e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
++--------+----------+----------+---------+
+6 rows in set (0.00 sec)
+
+Q21.
+Display employees whose salary is exactly equal to their own
+department's average salary.
+mysql> select * from employee e where salary=(select avg(salary) from employee where dept_id=e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    106 | Sneha    | 45000.00 |       4 |
++--------+----------+----------+---------+
+1 row in set (0.00 sec)
+
+Q22.
+Display the employee or employees who receive the highest salary
+in each department.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_id
+
+mysql> select * from employee as e where salary=(select max(salary) from employee where dept_id=e.dept_id);
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    106 | Sneha    |  45000.00 |       4 |
+|    107 | Karan    |  55000.00 |       1 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+5 rows in set (0.01 sec)
+
+
+Q23.
+Display the employee or employees who receive the lowest salary
+in each department.
+
+mysql> select * from employee as e where salary=(select min(salary) from employee where dept_id=e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
++--------+----------+----------+---------+
+5 rows in set (0.00 sec)
+Q24.
+Display employees who are not the highest-paid employees of
+their respective departments.
+mysql> select * from employee as e where salary!=(select max(salary) from employee where dept_id=e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    104 | Neha     | 60000.00 |       3 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
++--------+----------+----------+---------+
+7 rows in set (0.00 sec)
+
+Q25.
+Display employees who are not the lowest-paid employees of
+their respective departments.
+mysql>  select * from employee as e where salary!=(select min(salary) from employee where dept_id=e.dept_id);
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    101 | Amit     |  30000.00 |       1 |
+|    102 | Rahul    |  50000.00 |       2 |
+|    104 | Neha     |  60000.00 |       3 |
+|    107 | Karan    |  55000.00 |       1 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+7 rows in set (0.00 sec)
+
+Q26.
+Display the second-highest salary in the company.
+
+Do not use LIMIT.
+
+mysql> SELECT MAX(salary)
+    -> FROM employee
+    -> WHERE salary < (SELECT MAX(salary) FROM employee);
++-------------+
+| MAX(salary) |
++-------------+
+|    70000.00 |
++-------------+
+1 row in set (0.01 sec)
+
+
+
+
+
+Q27.
+Display the employee or employees having the second-highest
+salary.
+
+Do not use LIMIT.
+
+mysql> select * from employee where salary=(select max(salary) from employee where salary<(select max(salary) from employee));
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    109 | Vijay    | 70000.00 |       2 |
++--------+----------+----------+---------+
+1 row in set (0.00 sec)
+
+
+
+Q28.
+Display the third-highest salary in the company.
+
+Do not use LIMIT.
+
+mysql> select max(salary) from employee where salary<(select max(salary) from employee where salary<(select max(salary) from employee));
++-------------+
+| max(salary) |
++-------------+
+|    65000.00 |
++-------------+
+1 row in set (0.00 sec)
+
+Q29.
+Display the employee or employees having the third-highest
+salary.
+
+mysql> select * from employee where salary=(select max(salary) from employee where salary<(select max(salary) from employee where salary<(select max(salary) from employee)));
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    111 | Meena    | 65000.00 |       3 |
++--------+----------+----------+---------+
+1 row in set (0.01 sec)
+Q30.
+Display all departments for which at least one employee exists.
+
+mysql> select * from  department where dept_id in (select dept_id from employee);
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       1 | HR        | Indore   |
+|       2 | IT        | Pune     |
+|       3 | Finance   | Mumbai   |
+|       4 | Sales     | Indore   |
+|       5 | Admin     | Delhi    |
++---------+-----------+----------+
+5 rows in set (0.04 sec)
+
+
+
+
+Q31.
+Display all departments for which no employee exists.
+mysql> select * from  department where dept_id not in (select dept_id from employee);
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|       6 | Research  | Bangalore |
++---------+-----------+-----------+
+1 row in set (0.04 sec)
+
+
+Q32.
+Display departments where at least one employee earns more
+than 60000.
+mysql> select * from department where dept_id = any(select dept_id from employee where salary>60000);
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       2 | IT        | Pune     |
+|       3 | Finance   | Mumbai   |
+|       5 | Admin     | Delhi    |
++---------+-----------+----------+
+3 rows in set (0.15 sec)
+
+Q33.
+Display departments where no employee earns more than 60000.
+
+mysql> select * from department where dept_id not in(select dept_id from employee where salary>60000);
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|       1 | HR        | Indore    |
+|       4 | Sales     | Indore    |
+|       6 | Research  | Bangalore |
++---------+-----------+-----------+
+3 rows in set (0.00 sec)
+
+Q34.
+Display departments where at least one employee earns less
+than 30000.
+mysql> select * from department where dept_id in(select dept_id from employee where salary<30000);
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       1 | HR        | Indore   |
++---------+-----------+----------+
+1 row in set (0.00 sec)
+
+
+
+Q35.
+Display departments where no employee earns less than 30000.
+mysql> select * from department where dept_id not in(select dept_id from employee where salary<30000);
++---------+-----------+-----------+
+| dept_id | dept_name | location  |
++---------+-----------+-----------+
+|       2 | IT        | Pune      |
+|       3 | Finance   | Mumbai    |
+|       4 | Sales     | Indore    |
+|       5 | Admin     | Delhi     |
+|       6 | Research  | Bangalore |
++---------+-----------+-----------+
+5 rows in set (0.00 sec)
+
+
+Q36.
+Display employees who belong to a department that exists in
+the department table.
+mysql> select * from employee where dept_id in (select dept_id from department);
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    101 | Amit     |  30000.00 |       1 |
+|    107 | Karan    |  55000.00 |       1 |
+|    108 | Pooja    |  28000.00 |       1 |
+|    102 | Rahul    |  50000.00 |       2 |
+|    103 | Priya    |  40000.00 |       2 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    104 | Neha     |  60000.00 |       3 |
+|    105 | Rohit    |  35000.00 |       3 |
+|    111 | Meena    |  65000.00 |       3 |
+|    106 | Sneha    |  45000.00 |       4 |
+|    110 | Ankit    |  32000.00 |       5 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+12 rows in set (0.00 sec)
+
+
+Q37.
+Display employees whose salary is greater than their own
+department's average salary.
+
+Use a correlated subquery.
+mysql> select * from employee as e where salary<(select avg(salary) from employee where dept_id=e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    101 | Amit     | 30000.00 |       1 |
+|    102 | Rahul    | 50000.00 |       2 |
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
++--------+----------+----------+---------+
+6 rows in set (0.01 sec)
+
+
+Q38.
+Display employees whose salary is the maximum salary of their
+department.
+
+Use a correlated subquery.
+select * from employee as e where salary>(select max(salary) from employee where dept_id=e.dept_id);
+
+mysql> select * from employee as e where salary=(select max(salary) from employee where dept_id=e.dept_id);
++--------+----------+-----------+---------+
+| emp_id | emp_name | Salary    | dept_id |
++--------+----------+-----------+---------+
+|    106 | Sneha    |  45000.00 |       4 |
+|    107 | Karan    |  55000.00 |       1 |
+|    109 | Vijay    |  70000.00 |       2 |
+|    111 | Meena    |  65000.00 |       3 |
+|    112 | Arjun    | 250000.00 |       5 |
++--------+----------+-----------+---------+
+5 rows in set (0.00 sec)
+
+Q39.
+Display employees whose salary is the minimum salary of their
+department.
+
+Use a correlated subquery.
+
+mysql> select * from employee as e where salary=(select min(salary) from employee where dept_id=e.dept_id);
++--------+----------+----------+---------+
+| emp_id | emp_name | Salary   | dept_id |
++--------+----------+----------+---------+
+|    103 | Priya    | 40000.00 |       2 |
+|    105 | Rohit    | 35000.00 |       3 |
+|    106 | Sneha    | 45000.00 |       4 |
+|    108 | Pooja    | 28000.00 |       1 |
+|    110 | Ankit    | 32000.00 |       5 |
++--------+----------+----------+---------+
+5 rows in set (0.00 sec)
+
+
+Q40.
+Display each employee along with the average salary of his/her
+department.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_id
+department_average_salary
+
+
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_id ,(select AVG(salary) from employee where dept_id=e.dept_id) as department_avg_salary from employee as e;
++--------+----------+-----------+---------+-----------------------+
+| emp_id | emp_name | salary    | dept_id | department_avg_salary |
++--------+----------+-----------+---------+-----------------------+
+|    101 | Amit     |  30000.00 |       1 |          37666.666667 |
+|    102 | Rahul    |  50000.00 |       2 |          53333.333333 |
+|    103 | Priya    |  40000.00 |       2 |          53333.333333 |
+|    104 | Neha     |  60000.00 |       3 |          53333.333333 |
+|    105 | Rohit    |  35000.00 |       3 |          53333.333333 |
+|    106 | Sneha    |  45000.00 |       4 |          45000.000000 |
+|    107 | Karan    |  55000.00 |       1 |          37666.666667 |
+|    108 | Pooja    |  28000.00 |       1 |          37666.666667 |
+|    109 | Vijay    |  70000.00 |       2 |          53333.333333 |
+|    110 | Ankit    |  32000.00 |       5 |         141000.000000 |
+|    111 | Meena    |  65000.00 |       3 |          53333.333333 |
+|    112 | Arjun    | 250000.00 |       5 |         141000.000000 |
++--------+----------+-----------+---------+-----------------------+
+12 rows in set (0.04 sec)
+
+
+
+Q41.
+Display each employee along with the highest salary in his/her
+department.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_id
+department_highest_salary
+
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_id,(select max(salary) from employee where dept_id=e.dept_id) as department_highest_salary from employee e;
++--------+----------+-----------+---------+---------------------------+
+| emp_id | emp_name | salary    | dept_id | department_highest_salary |
++--------+----------+-----------+---------+---------------------------+
+|    101 | Amit     |  30000.00 |       1 |                  55000.00 |
+|    102 | Rahul    |  50000.00 |       2 |                  70000.00 |
+|    103 | Priya    |  40000.00 |       2 |                  70000.00 |
+|    104 | Neha     |  60000.00 |       3 |                  65000.00 |
+|    105 | Rohit    |  35000.00 |       3 |                  65000.00 |
+|    106 | Sneha    |  45000.00 |       4 |                  45000.00 |
+|    107 | Karan    |  55000.00 |       1 |                  55000.00 |
+|    108 | Pooja    |  28000.00 |       1 |                  55000.00 |
+|    109 | Vijay    |  70000.00 |       2 |                  70000.00 |
+|    110 | Ankit    |  32000.00 |       5 |                 250000.00 |
+|    111 | Meena    |  65000.00 |       3 |                  65000.00 |
+|    112 | Arjun    | 250000.00 |       5 |                 250000.00 |
++--------+----------+-----------+---------+---------------------------+
+12 rows in set (0.00 sec)
+
+
+
+
+
+Q42.
+Display each employee along with the lowest salary in his/her
+department.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_id
+department_lowest_salary
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_id,(select min(salary) from employee where dept_id=e.dept_id) as department_lowest_salary from employee e;
++--------+----------+-----------+---------+--------------------------+
+| emp_id | emp_name | salary    | dept_id | department_lowest_salary |
++--------+----------+-----------+---------+--------------------------+
+|    101 | Amit     |  30000.00 |       1 |                 28000.00 |
+|    102 | Rahul    |  50000.00 |       2 |                 40000.00 |
+|    103 | Priya    |  40000.00 |       2 |                 40000.00 |
+|    104 | Neha     |  60000.00 |       3 |                 35000.00 |
+|    105 | Rohit    |  35000.00 |       3 |                 35000.00 |
+|    106 | Sneha    |  45000.00 |       4 |                 45000.00 |
+|    107 | Karan    |  55000.00 |       1 |                 28000.00 |
+|    108 | Pooja    |  28000.00 |       1 |                 28000.00 |
+|    109 | Vijay    |  70000.00 |       2 |                 40000.00 |
+|    110 | Ankit    |  32000.00 |       5 |                 32000.00 |
+|    111 | Meena    |  65000.00 |       3 |                 35000.00 |
+|    112 | Arjun    | 250000.00 |       5 |                 32000.00 |
++--------+----------+-----------+---------+--------------------------+
+12 rows in set (0.00 sec)
+
+
+Q43.
+Display each employee along with the company's overall average
+salary.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+company_average_salary
+
+mysql> select e.emp_id,e.emp_name,e.salary,e.dept_id,(select avg(salary) from employee) as company_average_salary from employee e;
++--------+----------+-----------+---------+------------------------+
+| emp_id | emp_name | salary    | dept_id | company_average_salary |
++--------+----------+-----------+---------+------------------------+
+|    101 | Amit     |  30000.00 |       1 |           63333.333333 |
+|    102 | Rahul    |  50000.00 |       2 |           63333.333333 |
+|    103 | Priya    |  40000.00 |       2 |           63333.333333 |
+|    104 | Neha     |  60000.00 |       3 |           63333.333333 |
+|    105 | Rohit    |  35000.00 |       3 |           63333.333333 |
+|    106 | Sneha    |  45000.00 |       4 |           63333.333333 |
+|    107 | Karan    |  55000.00 |       1 |           63333.333333 |
+|    108 | Pooja    |  28000.00 |       1 |           63333.333333 |
+|    109 | Vijay    |  70000.00 |       2 |           63333.333333 |
+|    110 | Ankit    |  32000.00 |       5 |           63333.333333 |
+|    111 | Meena    |  65000.00 |       3 |           63333.333333 |
+|    112 | Arjun    | 250000.00 |       5 |           63333.333333 |
++--------+----------+-----------+---------+------------------------+
+12 rows in set (0.00 sec)
+
+Q44.
+Display each employee along with the difference between his/her
+salary and the company's average salary.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+salary_difference
+
+mysql> select e.emp_id ,emp_name ,e.salary,e.salary-(select avg(salary) from employee) as salary_difference from employee as e;
++--------+----------+-----------+-------------------+
+| emp_id | emp_name | salary    | salary_difference |
++--------+----------+-----------+-------------------+
+|    101 | Amit     |  30000.00 |     -33333.333333 |
+|    102 | Rahul    |  50000.00 |     -13333.333333 |
+|    103 | Priya    |  40000.00 |     -23333.333333 |
+|    104 | Neha     |  60000.00 |      -3333.333333 |
+|    105 | Rohit    |  35000.00 |     -28333.333333 |
+|    106 | Sneha    |  45000.00 |     -18333.333333 |
+|    107 | Karan    |  55000.00 |      -8333.333333 |
+|    108 | Pooja    |  28000.00 |     -35333.333333 |
+|    109 | Vijay    |  70000.00 |       6666.666667 |
+|    110 | Ankit    |  32000.00 |     -31333.333333 |
+|    111 | Meena    |  65000.00 |       1666.666667 |
+|    112 | Arjun    | 250000.00 |     186666.666667 |
++--------+----------+-----------+-------------------+
+12 rows in set (0.04 sec)
+
+
+Q45.
+Display each employee along with the name of his/her department.
+
+The department name must be obtained using a subquery.
+
+Expected columns:
+
+emp_id
+emp_name
+salary
+dept_name
+mysql> select e.emp_id ,e.emp_name,e.salary ,(select dept_name from department where dept_id=e.dept_id)as dept_name from employee as e;
++--------+----------+-----------+-----------+
+| emp_id | emp_name | salary    | dept_name |
++--------+----------+-----------+-----------+
+|    101 | Amit     |  30000.00 | HR        |
+|    102 | Rahul    |  50000.00 | IT        |
+|    103 | Priya    |  40000.00 | IT        |
+|    104 | Neha     |  60000.00 | Finance   |
+|    105 | Rohit    |  35000.00 | Finance   |
+|    106 | Sneha    |  45000.00 | Sales     |
+|    107 | Karan    |  55000.00 | HR        |
+|    108 | Pooja    |  28000.00 | HR        |
+|    109 | Vijay    |  70000.00 | IT        |
+|    110 | Ankit    |  32000.00 | Admin     |
+|    111 | Meena    |  65000.00 | Finance   |
+|    112 | Arjun    | 250000.00 | Admin     |
++--------+----------+-----------+-----------+
+12 rows in set (0.00 sec)
+
+
+Q46.
+Display departments whose average salary is greater than the
+average salary of the entire company.
+
+mysql> select * from department  AS d where (select avg(e.salary) from employee AS e where e.dept_id=d.dept_id)>(select avg(salary) from employee);
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       5 | Admin     | Delhi    |
++---------+-----------+----------+
+1 row in set (0.04 sec)
+
+Q47.
+Display departments whose average salary is less than the
+average salary of the entire company.
+
+select * from department  AS d where (select avg(e.salary) from employee AS e where d.dept_id=e.dept_id)<(select avg(salary) from employee)
+
+
+
+
+Q48.
+Display the department having the highest average salary.
+
+select * from department where (select )
+
+
+
+
+Q49.
+Display the department having the lowest average salary.
+
+
+Q50.
+Display employees who work in the department having the
+highest average salary.
+
+
+Q51.
+Display employees who work in the department having the
+lowest average salary.
+
+
+Q52.
+Display departments having more employees than the average
+number of employees per department.
+
+
+Q53.
+Display departments where every employee earns more than 30000.
+
+
+Q54.
+Display departments where at least one employee earns more
+than 50000 and at least one employee earns less than 35000.
+
+
+Q55.
+Display departments where every employee earns less than 70000.
+
+
+Q56.
+Display employees whose salary is greater than the average of
+all department average salaries.
+
+
+Q57.
+Display the department whose maximum employee salary is the
+highest among all departments.
+
+
+Q58.
+Display the department whose minimum employee salary is the
+lowest among all departments.
+
+
+Q59.
+Display employees whose salary is greater than the maximum
+salary of the HR department.
+
+
+Q60.
+Display employees whose salary is less than the minimum salary
+of the Finance department.
+
+
+Q61.
+Display employees whose salary is greater than every employee
+in HR but less than the salary of at least one employee in IT.
+
+
+Q62.
+Display employees whose salary is greater than at least one
+employee in Finance but less than every employee in IT.
+
+
+Q63.
+Display employees who work in departments where the department's
+average salary is greater than 40000.
+
+
+Q64.
+Display departments where the average salary is greater than
+40000 and at least one employee earns more than 60000.
+
+
+Q65.
+Display employees whose salary is greater than their department
+average salary but less than the company's overall average salary.
+
+
+Q66.
+Display employees whose salary is less than their department
+average salary but greater than the company's overall average
+salary.
+
+
+Q67.
+Display the highest-paid employee from each department without
+using GROUP BY to directly select the employee.
+
+
+Q68.
+Display the second-highest salary employee from each department.
+
+
+Q69.
+Display departments that have at least two employees.
+
+
+Q70.
+Display employees working in departments that have more employees
+than the HR department.
+
+
+Q71.
+Display employees working in departments that have fewer employees
+than the IT department.
+
+
+Q72.
+Display the department(s) having the same average salary as the
+Finance department.
+
+
+Q73.
+Display employees whose salary is equal to the highest salary
+of any department other than their own department.
+
+
+Q74.
+Display employees whose salary is greater than the average salary
+of every department.
+
+
+Q75.
+Display employees whose salary is greater than the average salary
+of at least one department.
+
+
+Q76.
+Display the employee whose salary is closest to the company's
+average salary.
+
+
+Q77.
+Display the department whose average salary is closest to the
+company's overall average salary.
+
+
+Q78.
+Display employees who are earning more than the average salary
+of all employees but are not the highest-paid employee.
+
+
+Q79.
+Display employees who earn more than the average salary of their
+department and whose department has at least two employees.
+
+
+Q80.
+Find employees who satisfy ALL of the following conditions:
+
+1. Salary is greater than the company average salary.
+2. Salary is greater than their department average salary.
+3. Their department has at least two employees.
+4. They are not the highest-paid employee in the company.
+
+
+============================================================
+CHALLENGE QUESTIONS
+============================================================
+
+
+Q81.
+Find the department having the second-highest average salary.
+
+
+Q82.
+Find the employee working in the department having the
+second-highest average salary.
+
+
+Q83.
+Find the second-highest salary employee from every department.
+
+
+Q84.
+Find the department having the second-highest maximum salary.
+
+
+Q85.
+Find employees whose salary is greater than the average salary
+of the department having the second-highest average salary.
+
+
+Q86.
+Find the employee(s) whose salary is closest to the highest
+salary in the company without being the highest-paid employee.
+
+
+Q87.
+Find departments where the difference between the highest and
+lowest salary is greater than 30000.
+
+
+Q88.
+Find employees whose salary is above their department average
+and whose salary difference from the department average is
+greater than 10000.
+
+
+Q89.
+Find the department(s) where the highest-paid employee earns
+more than the highest-paid employee of the HR department.
+
+
+Q90.
+Find employees who earn more than every employee in HR,
+Finance, and Sales.
+
+
+============================================================
+FINAL INTERVIEW CHALLENGE
+============================================================
+
+
+Q91.
+Without using:
+
+JOIN
+LIMIT
+WINDOW FUNCTIONS
+
+Find the employee having the third-highest distinct salary.
+
+
+Q92.
+Without using LIMIT or Window Functions, find the employee
+having the second-highest salary in each department.
+
+
+Q93.
+Find the department(s) in which every employee earns more than
+the company's average salary.
+
+
+Q94.
+Find the department(s) in which at least one employee earns more
+than the company's average salary and at least one employee earns
+less than the company's average salary.
+
+
+Q95.
+Find employees whose salary satisfies all the following:
+
+1. Greater than their department average.
+2. Greater than the company average.
+3. Less than the highest salary in the company.
+
+
+Q96.
+Find the department having the highest average salary and then
+display all employees belonging to that department along with
+their salary.
+
+
+Q97.
+Find the department having the lowest average salary and then
+display all employees belonging to that department.
+
+
+Q98.
+Find the department with the highest number of employees and
+display all employees belonging to that department.
+
+
+Q99.
+Find the department with the lowest number of employees,
+excluding departments having zero employees, and display its
+employees.
+
+
+Q100.
+Find employees who satisfy ALL of the following conditions:
+
+1. Salary is above their department average.
+2. Salary is above the company average.
+3. Employee is not the highest-paid employee of the department.
+4. Employee works in a department having at least 2 employees.
+
+Display:
+
+emp_id
+emp_name
+salary
+dept_id
+
+
+============================================================

@@ -1,0 +1,164 @@
+1.
+Create a table named Students with the following columns:
+
+StudentID (INT, Primary Key)
+Name (VARCHAR(50), NOT NULL)
+Age (INT, should be between 18 and 25)
+Marks (DECIMAL(5,2), should be between 0 and 100)
+Insert the following records and observe what happens:
+
+(101, 'Alice', 20, 85.5)
+(102, 'Bob', 17, 90.0) (This should fail due to Age constraint)
+(103, 'Charlie', 22, 105.0) (This should fail due to Marks constraint)
+(104, 'David', 24, 75.0)
+
+
+create database7;
+mysql> create table students (studentID INT Primary Key,Name VARCHAR(50) NOT NULL, Age INT check (age between 18 and 25 ),Marks Decimal(10,2) check(marks between 0 and 100 ));
+Query OK, 0 rows affected (0.19 sec)
+
+mysql> desc students;
++-----------+---------------+------+-----+---------+-------+
+| Field     | Type          | Null | Key | Default | Extra |
++-----------+---------------+------+-----+---------+-------+
+| studentID | int           | NO   | PRI | NULL    |       |
+| Name      | varchar(50)   | NO   |     | NULL    |       |
+| Age       | int           | YES  |     | NULL    |       |
+| Marks     | decimal(10,2) | YES  |     | NULL    |       |
++-----------+---------------+------+-----+---------+-------+
+4 rows in set (0.08 sec)
+
+mysql> insert into students (studentID,name,age,marks) values (101,'Alice', 20, 85.5);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> select * from students;
++-----------+-------+------+-------+
+| studentID | Name  | Age  | Marks |
++-----------+-------+------+-------+
+|       101 | Alice |   20 | 85.50 |
++-----------+-------+------+-------+
+1 row in set (0.03 sec)
+
+mysql> insert into students (studentID,name,age,marks) values(102, 'Bob', 17, 90.0) ;
+ERROR 3819 (HY000): Check constraint 'students_chk_1' is violated.
+
+
+mysql> insert into students (studentID,name,age,marks) values(103, 'Charlie', 22, 105.0);
+ERROR 3819 (HY000): Check constraint 'students_chk_2' is violated.
+
+mysql> insert into students (studentID,name,age,marks) values (104, 'David', 24, 75.0);
+Query OK, 1 row affected (0.04 sec)
+
+mysql> select * from students;
++-----------+-------+------+-------+
+| studentID | Name  | Age  | Marks |
++-----------+-------+------+-------+
+|       101 | Alice |   20 | 85.50 |
+|       104 | David |   24 | 75.00 |
++-----------+-------+------+-------+
+2 rows in set (0.03 sec)
+
+2.
+
+Create a table Patients with:
+
+PatientID (INT, Primary Key)
+PatientName (VARCHAR(50), NOT NULL)
+Age (INT, should be between 1 and 100)
+AdmissionStatus (VARCHAR(15), should be 'Admitted' or 'Discharged', DEFAULT 'Admitted')
+TreatmentCost (DECIMAL(10,2), should be at least 1000)
+Insert records and check constraints:
+
+(201, 'Michael', 25, 'Admitted', 5000)'
+(202, 'Linda', 105, 'Admitted', 8000); (Should fail due to Age constraint)
+(203, 'David', 40, DEFAULT, 1200); (Should insert 'Admitted' as default)
+(204, 'Sarah', 30, 'Discharged', 700); (Should fail due to TreatmentCost constraint)
+
+
+mysql> create table patient(
+    -> PatientID INT Primary Key,
+    -> PatientName VARCHAR(50) NOT NULL,
+    -> Age  INT check( Age between 1 and 100),
+    -> AdmissionStatus  ENUM ('Admitted','Discharged') ,
+    -> TreatmentCost DECIMAL(10,2) check (TreatmentCost>=1000));
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> desc patient;
++-----------------+-------------------------------+------+-----+---------+-------+
+| Field           | Type                          | Null | Key | Default | Extra |
++-----------------+-------------------------------+------+-----+---------+-------+
+| PatientID       | int                           | NO   | PRI | NULL    |       |
+| PatientName     | varchar(50)                   | NO   |     | NULL    |       |
+| Age             | int                           | YES  |     | NULL    |       |
+| AdmissionStatus | enum('Admitted','Discharged') | YES  |     | NULL    |       |
+| TreatmentCost   | decimal(10,2)                 | YES  |     | NULL    |       |
++-----------------+-------------------------------+------+-----+---------+-------+
+5 rows in set (0.04 sec)
+
+mysql> insert into patient (PatientID,PatientName,Age,AdmissionStatus,TreatmentCost) values(201, 'Michael', 25, 'Admitted', 5000);
+Query OK, 1 row affected (0.04 sec)
+
+mysql> insert into patient (PatientID,PatientName,Age,AdmissionStatus,TreatmentCost) values(202, 'Linda', 105, 'Admitted', 8000);
+ERROR 3819 (HY000): Check constraint 'patient_chk_1' is violated.
+
+mysql> insert into patient (PatientID,PatientName,Age,AdmissionStatus,TreatmentCost) values(203, 'David', 40, DEFAULT, 1200);
+Query OK, 1 row affected (0.04 sec)
+
+mysql> insert into patient (PatientID,PatientName,Age,AdmissionStatus,TreatmentCost) values(204, 'Sarah', 30, 'Discharged', 700);
+ERROR 3819 (HY000): Check constraint 'patient_chk_2' is violated.
+
+3.
+Create a table GymMembers with:
+
+MemberID (INT, Primary Key)
+MemberName (VARCHAR(50), NOT NULL)
+MembershipType (VARCHAR(15), should be 'Basic', 'Premium', or 'VIP', DEFAULT 'Basic')
+MonthlyFee (DECIMAL(6,2), should be at least 500)
+Insert records and check constraints:
+
+insert into gymmembers(MemberID,membername,membershiptype,monthlyfee) values(501, 'John', 'Premium', 1200);
+
+insert into gymmembers(MemberID,membername,membershiptype,monthlyfee) values(502, 'Emma', 'Gold', 800); (Should fail due to MembershipType constraint)
+insert into gymmembers(MemberID,membername,membershiptype,monthlyfee) values(503, 'Daniel', DEFAULT, 700); (Should insert 'Basic' as default)
+insert into gymmembers(MemberID,membername,membershiptype,monthlyfee) values(504, 'Sophia', 'VIP', 300); (Should fail due to MonthlyFee constraint)
+
+
+create table if not exists gymmembers(
+
+    memberid int primary key,
+    membername varchar(50) not null,
+    membershiptype ENUM('basic', 'premium', 'vip')
+    DEFAULT 'basic',
+    monthlyfee  decimal(6,2) check(monthlyfee>=500)
+
+);
+mysql> desc gymmembers;
++----------------+-------------------------------+------+-----+---------+-------+
+| Field          | Type                          | Null | Key | Default | Extra |
++----------------+-------------------------------+------+-----+---------+-------+
+| memberid       | int                           | NO   | PRI | NULL    |       |
+| membername     | varchar(50)                   | NO   |     | NULL    |       |
+| membershiptype | enum('basic','premium','vip') | YES  |     | basic   |       |
+| monthlyfee     | decimal(6,2)                  | YES  |     | NULL    |       |
++----------------+-------------------------------+------+-----+---------+-------+
+4 rows in set (0.04 sec)
+
+mysql> insert into gymmembers(MemberID,membername,membershiptype,monthlyfee) values(501, 'John', 'Premium', 1200);
+Query OK, 1 row affected (0.04 sec)
+
+mysql> insert into gymmembers(MemberID,membername,membershiptype,monthlyfee) values(502, 'Emma', 'Gold', 800);
+ERROR 1265 (01000): Data truncated for column 'membershiptype' at row 1
+mysql> insert into gymmembers(MemberID,membername,membershiptype,monthlyfee) values(503, 'Daniel', DEFAULT, 700);
+Query OK, 1 row affected (0.04 sec)
+
+mysql> insert into gymmembers(MemberID,membername,membershiptype,monthlyfee) values(504, 'Sophia', 'VIP', 300);
+ERROR 3819 (HY000): Check constraint 'gymmembers_chk_1' is violated.
+mysql> select * from gymmembers;
++----------+------------+----------------+------------+
+| memberid | membername | membershiptype | monthlyfee |
++----------+------------+----------------+------------+
+|      501 | John       | premium        |    1200.00 |
+|      503 | Daniel     | basic          |     700.00 |
++----------+------------+----------------+------------+
+2 rows in set (0.03 sec)
+

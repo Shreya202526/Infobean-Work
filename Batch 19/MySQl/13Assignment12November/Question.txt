@@ -1,0 +1,1082 @@
+# MYSQL JOINS – ASSIGNMENT
+
+## CASE STUDY3: COMPANY MANAGEMENT SYSTEM
+
+ABC Technologies wants to develop a Company Management System.
+
+The company wants to generate different reports related to employees, departments, projects, and employee project activities using MySQL JOINs.
+
+You are given the following four tables and their data.
+
+---
+
+# TABLE 1: DEPARTMENT
+
+**Table Name:** department
+
+### Structure
+
+| Column Name | Data Type | Description |
+|---|---|---|
+| dept_id | INT | Department ID |
+| dept_name | VARCHAR(30) | Department Name |
+
+
+
+create table department(
+    dept_id INT PRIMARY KEY AUTO_INCREMENT,
+    dept_name VARCHAR(20)
+) ;
+
+### Data
+
+| dept_id | dept_name |
+|---|---|
+| 1 | HR |
+| 2 | IT |
+| 3 | Finance |
+| 4 | Sales |
+| 5 | Marketing |
+| 6 | Research |
+| 7 | Admin |
+
+insert into department(dept_name)
+values
+('HR'),('IT'),('Finance'),('Sales'),('Marketing'),('Research'),('Admin');
+---
+
+# TABLE 2: EMPLOYEE
+
+**Table Name:** employee
+
+### Structure
+
+| Column Name | Data Type | Description |
+|---|---|---|
+| emp_id | INT | Employee ID |
+| emp_name | VARCHAR(30) | Employee Name |
+| salary | DECIMAL(10,2) | Employee Salary |
+| dept_id | INT | Department ID |
+| manager_id | INT | Manager ID |
+
+
+create table employee(
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(20),
+    salary DECIMAL(10,2),
+    dept_id INT,
+    manager_id INT,
+
+    FOREIGN KEY(dept_id) references department(dept_id),
+    FOREIGN KEY(manager_id) references employee(emp_id)
+);
+### Data
+
+| emp_id | emp_name | salary | dept_id | manager_id |
+|---|---|---:|---|---|
+| 101 | Amit | 60000 | 1 | NULL |
+| 102 | Rahul | 50000 | 2 | 101 |
+| 103 | Priya | 42000 | 2 | 101 |
+| 104 | Neha | 65000 | 3 | 101 |
+| 105 | Rohit | 35000 | 3 | 104 |
+| 106 | Sneha | 45000 | 4 | 104 |
+| 107 | Karan | 55000 | 4 | 104 |
+| 108 | Pooja | 30000 | 1 | 101 |
+| 109 | Vijay | 75000 | 2 | 102 |
+| 110 | Ankit | 32000 | 5 | 102 |
+| 111 | Meena | 68000 | 3 | 104 |
+| 112 | Arjun | 25000 | 5 | 110 |
+| 113 | Tara | 40000 | NULL | 102 |
+
+
+
+INSERT INTO employee (emp_id, emp_name, salary, dept_id, manager_id)
+VALUES
+(101, 'Amit', 60000, 1, NULL),
+(102, 'Rahul', 50000, 2, 101),
+(103, 'Priya', 42000, 2, 101),
+(104, 'Neha', 65000, 3, 101),
+(105, 'Rohit', 35000, 3, 104),
+(106, 'Sneha', 45000, 4, 104),
+(107, 'Karan', 55000, 4, 104),
+(108, 'Pooja', 30000, 1, 101),
+(109, 'Vijay', 75000, 2, 102),
+(110, 'Ankit', 32000, 5, 102),
+(111, 'Meena', 68000, 3, 104),
+(112, 'Arjun', 25000, 5, 110),
+(113, 'Tara', 40000, NULL, 102);
+---
+
+# TABLE 3: PROJECT
+
+**Table Name:** project
+
+### Structure
+
+| Column Name | Data Type | Description |
+|---|---|---|
+| project_id | INT | Project ID |
+| project_name | VARCHAR(50) | Project Name |
+| dept_id | INT | Department ID |
+| budget | INT | Project Budget |
+
+
+create table project(
+    project_id INT PRIMARY KEY AUTO_INCREMENT,
+    project_name VARCHAR(20),
+    dept_id INT,
+    budget DECIMAL(10,2),
+    foreign key(dept_id) references department(dept_id)
+)AUTO_INCREMENT=201;
+
+### Data
+
+| project_id | project_name | dept_id | budget |
+|---|---|---|---:|
+| 201 | Payroll System | 1 | 200000 |
+| 202 | Website Development | 2 | 500000 |
+| 203 | Banking Application | 3 | 700000 |
+| 204 | CRM System | 4 | 300000 |
+| 205 | Inventory System | 5 | 150000 |
+| 206 | AI Research | 6 | 900000 |
+| 207 | Mobile Application | 2 | 250000 |
+
+
+
+
+insert into project (project_name,dept_id,budget)
+values
+('payroll System',1,200000),
+('Website Development',2,500000),
+('Banking Application',3 ,700000 ),
+('CRM System',4,300000 ),
+('Inventory System',5,150000),
+('AI Research', 6 , 900000),
+('Mobile Application', 2, 250000);
+---
+
+# TABLE 4: EMPLOYEE_PROJECT
+
+**Table Name:** employee_project
+
+### Structure
+
+| Column Name | Data Type | Description |
+|---|---|---|
+| emp_id | INT | Employee ID |
+| project_id | INT | Project ID |
+| hours_worked | INT | Total Working Hours |
+
+create table employee_project(
+    emp_id INT PRIMARY KEY AUTO_INCREMENT,
+    project_id INT ,
+    hours_worked INT,
+    foreign key(emp_id) references employee(emp_id),
+    foreign key(project_id)references project(project_id)
+) AUTO_INCREMENT=101;
+
+
+
+
+### Data
+
+| emp_id | project_id | hours_worked |
+|---|---|---:|
+| 101 | 201 | 20 |
+| 102 | 202 | 40 |
+| 102 | 207 | 15 |
+| 103 | 202 | 30 |
+| 104 | 203 | 35 |
+| 105 | 203 | 20 |
+| 106 | 204 | 25 |
+| 107 | 204 | 30 |
+| 109 | 202 | 45 |
+| 110 | 205 | 20 |
+| 111 | 203 | 25 |
+
+
+
+insert into employee_project(project_id,hours_worked)
+values
+(201,20),
+(202,40),
+(207,15),
+(202,30),
+(203,35),
+(203,20),
+(204,25),
+(204,30),
+(202,45),
+(205,20),
+(203,25);
+---
+
+## IMPORTANT NOTES
+
+1. Department 6 has no employees.
+2. Department 7 has no employees and no projects.
+3. Employee 113 is not assigned to any department.
+4. Some employees are not assigned to any project.
+5. Project 206 has no employees assigned.
+6. Employee 102 is working on two projects.
+7. The employee table contains manager IDs that refer to other employees in the same table.
+
+These records are provided to practice different JOIN conditions.
+
+---
+
+# QUESTIONS
+
+## PART A: INNER JOIN
+
+**Q1.**
+
+The HR department wants to display all employees with their respective department names.
+
+Write a query using INNER JOIN.
+
+mysql> select e.emp_name,d.dept_name from employee as e inner join department as d on e.dept_id=d.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Amit     | HR        |
+| Pooja    | HR        |
+| Rahul    | IT        |
+| Priya    | IT        |
+| Vijay    | IT        |
+| Neha     | Finance   |
+| Rohit    | Finance   |
+| Meena    | Finance   |
+| Sneha    | Sales     |
+| Karan    | Sales     |
+| Ankit    | Marketing |
+| Arjun    | Marketing |
++----------+-----------+
+12 rows in set (0.01 sec)
+
+
+
+
+**Q2.**
+
+The IT department wants to see its employees.
+
+Display employee ID, employee name, salary, and department name for employees working in IT.
+
+mysql> select e.emp_id,e.emp_name,e.salary,d.dept_name
+    -> from employee AS e
+    -> inner join
+    -> department AS d
+    -> on e.dept_id=d.dept_id
+    -> where dept_name='IT';
++--------+----------+----------+-----------+
+| emp_id | emp_name | salary   | dept_name |
++--------+----------+----------+-----------+
+|    102 | Rahul    | 50000.00 | IT        |
+|    103 | Priya    | 42000.00 | IT        |
+|    109 | Vijay    | 75000.00 | IT        |
++--------+----------+----------+-----------+
+3 rows in set (0.00 sec)
+
+
+
+
+
+**Q3.**
+
+The company wants to find employees earning more than 50000.
+
+Display employee name, salary, and department name.
+
+mysql> select e.emp_name,e.salary,d.dept_name
+    -> from employee AS e
+    -> inner join
+    -> department AS d
+    -> on e.dept_id=d.dept_id
+    -> where e.salary>50000;
++----------+----------+-----------+
+| emp_name | salary   | dept_name |
++----------+----------+-----------+
+| Amit     | 60000.00 | HR        |
+| Neha     | 65000.00 | Finance   |
+| Karan    | 55000.00 | Sales     |
+| Vijay    | 75000.00 | IT        |
+| Meena    | 68000.00 | Finance   |
++----------+----------+-----------+
+5 rows in set (0.00 sec)
+
+
+
+
+
+**Q4.**
+
+The management wants to display all projects along with their department names and budgets.
+mysql> select p.project_name ,d.dept_name ,p.budget
+    -> from project AS p
+    -> inner join
+    -> department AS d
+    -> on p.dept_id=d.dept_id;
++---------------------+-----------+-----------+
+| project_name        | dept_name | budget    |
++---------------------+-----------+-----------+
+| payroll System      | HR        | 200000.00 |
+| Website Development | IT        | 500000.00 |
+| Banking Application | Finance   | 700000.00 |
+| CRM System          | Sales     | 300000.00 |
+| Inventory System    | Marketing | 150000.00 |
+| AI Research         | Research  | 900000.00 |
+| Mobile Application  | IT        | 250000.00 |
++---------------------+-----------+-----------+
+7 rows in set (0.01 sec)
+
+
+**Q5.**
+
+Display employees who work in the Finance or Sales department.
+mysql> select * from
+    ->  employee AS e
+    ->  inner join
+    ->   department AS d
+    -> on e.dept_id=d.dept_id
+    -> where dept_name in ('Finance','Sales');
++--------+----------+----------+---------+------------+---------+-----------+
+| emp_id | emp_name | salary   | dept_id | manager_id | dept_id | dept_name |
++--------+----------+----------+---------+------------+---------+-----------+
+|    104 | Neha     | 65000.00 |       3 |        101 |       3 | Finance   |
+|    105 | Rohit    | 35000.00 |       3 |        104 |       3 | Finance   |
+|    111 | Meena    | 68000.00 |       3 |        104 |       3 | Finance   |
+|    106 | Sneha    | 45000.00 |       4 |        104 |       4 | Sales     |
+|    107 | Karan    | 55000.00 |       4 |        104 |       4 | Sales     |
++--------+----------+----------+---------+------------+---------+-----------+
+5 rows in set (0.00 sec)
+
+---
+
+## PART B: LEFT JOIN AND RIGHT JOIN
+
+**Q6.**
+
+The HR department wants a complete employee list, including employees who are not assigned to any department.
+
+Write a query using LEFT JOIN.
+mysql> select * from
+    -> employee AS e
+    -> left join
+    -> department As d
+    -> on e.dept_id=d.dept_id ;
++--------+----------+----------+---------+------------+---------+-----------+
+| emp_id | emp_name | salary   | dept_id | manager_id | dept_id | dept_name |
++--------+----------+----------+---------+------------+---------+-----------+
+|    101 | Amit     | 60000.00 |       1 |       NULL |       1 | HR        |
+|    102 | Rahul    | 50000.00 |       2 |        101 |       2 | IT        |
+|    103 | Priya    | 42000.00 |       2 |        101 |       2 | IT        |
+|    104 | Neha     | 65000.00 |       3 |        101 |       3 | Finance   |
+|    105 | Rohit    | 35000.00 |       3 |        104 |       3 | Finance   |
+|    106 | Sneha    | 45000.00 |       4 |        104 |       4 | Sales     |
+|    107 | Karan    | 55000.00 |       4 |        104 |       4 | Sales     |
+|    108 | Pooja    | 30000.00 |       1 |        101 |       1 | HR        |
+|    109 | Vijay    | 75000.00 |       2 |        102 |       2 | IT        |
+|    110 | Ankit    | 32000.00 |       5 |        102 |       5 | Marketing |
+|    111 | Meena    | 68000.00 |       3 |        104 |       3 | Finance   |
+|    112 | Arjun    | 25000.00 |       5 |        110 |       5 | Marketing |
+|    113 | Tara     | 40000.00 |    NULL |        102 |    NULL | NULL      |
++--------+----------+----------+---------+------------+---------+-----------+
+13 rows in set (0.00 sec)
+
+
+**Q7.**
+
+Find employees who do not belong to any department.
+
+mysql> select * from
+    -> employee AS e
+    -> left join
+    -> department AS d
+    -> on e.dept_id=d.dept_id
+    -> where e.dept_id is NULL;
++--------+----------+----------+---------+------------+---------+-----------+
+| emp_id | emp_name | salary   | dept_id | manager_id | dept_id | dept_name |
++--------+----------+----------+---------+------------+---------+-----------+
+|    113 | Tara     | 40000.00 |    NULL |        102 |    NULL | NULL      |
++--------+----------+----------+---------+------------+---------+-----------+
+1 row in set (0.01 sec)
+
+
+**Q8.**
+
+The management wants to see all departments with their employees, including departments that have no employees.
+
+mysql> select e.emp_name ,d.dept_name from
+    -> employee AS e
+    -> right join
+    -> department AS d
+    -> on e.dept_id=d.dept_id
+    -> ;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Amit     | HR        |
+| Pooja    | HR        |
+| Rahul    | IT        |
+| Priya    | IT        |
+| Vijay    | IT        |
+| Neha     | Finance   |
+| Rohit    | Finance   |
+| Meena    | Finance   |
+| Sneha    | Sales     |
+| Karan    | Sales     |
+| Ankit    | Marketing |
+| Arjun    | Marketing |
+| NULL     | Research  |
+| NULL     | Admin     |
++----------+-----------+
+14 rows in set (0.00 sec)
+
+
+
+
+**Q9.**
+
+Find the departments that currently have no employees.
+
+select dept_name from
+employee as e
+right join 
+department AS d
+on e.dept_id=d.dept_id
+where e.dept_id is Null;
+
+
+
+
+
+**Q10.**
+
+The company wants to display all departments and their projects, including departments that have no projects.
+
+Use RIGHT JOIN.
+
+mysql> select d.dept_name,p.project_name from
+    -> project AS p
+    -> right join
+    -> department AS d
+    -> on p.dept_id=d.dept_id;
++-----------+---------------------+
+| dept_name | project_name        |
++-----------+---------------------+
+| HR        | payroll System      |
+| IT        | Website Development |
+| IT        | Mobile Application  |
+| Finance   | Banking Application |
+| Sales     | CRM System          |
+| Marketing | Inventory System    |
+| Research  | AI Research         |
+| Admin     | NULL                |
++-----------+---------------------+
+8 rows in set (0.00 sec)
+
+
+
+
+---
+
+## PART C: FULL OUTER JOIN
+
+MySQL does not directly support FULL OUTER JOIN.
+
+**Q11.**
+
+The management wants a complete report of all employees and departments.
+
+Display all employees and all departments, including unmatched records.
+
+Use LEFT JOIN, RIGHT JOIN, and UNION.
+
+mysql> select e.dept_id,e.emp_name ,d.dept_id,d.dept_name from
+    -> employee As e
+    -> left join
+    -> department As d
+    -> on e.dept_id=d.dept_id
+    -> union
+    ->
+    -> select e.dept_id,e.emp_name ,d.dept_id,d.dept_name from
+    -> employee As e
+    -> right join
+    -> department As d
+    -> on e.dept_id=d.dept_id;
++---------+----------+---------+-----------+
+| dept_id | emp_name | dept_id | dept_name |
++---------+----------+---------+-----------+
+|       1 | Amit     |       1 | HR        |
+|       2 | Rahul    |       2 | IT        |
+|       2 | Priya    |       2 | IT        |
+|       3 | Neha     |       3 | Finance   |
+|       3 | Rohit    |       3 | Finance   |
+|       4 | Sneha    |       4 | Sales     |
+|       4 | Karan    |       4 | Sales     |
+|       1 | Pooja    |       1 | HR        |
+|       2 | Vijay    |       2 | IT        |
+|       5 | Ankit    |       5 | Marketing |
+|       3 | Meena    |       3 | Finance   |
+|       5 | Arjun    |       5 | Marketing |
+|    NULL | Tara     |    NULL | NULL      |
+|    NULL | NULL     |       6 | Research  |
+|    NULL | NULL     |       7 | Admin     |
++---------+----------+---------+-----------+
+15 rows in set (0.00 sec)
+
+
+**Q12.**
+
+Find employees without departments and departments without employees in a single result.
+
+Use FULL OUTER JOIN simulation.
+
+select e.dept_id,e.emp_name ,d.dept_id,d.dept_name from
+employee As e
+left join
+ department As d
+     on e.dept_id=d.dept_id
+     where e.dept_id is null
+     union
+    
+    select e.dept_id,e.emp_name ,d.dept_id,d.dept_name from
+    employee As e
+ right join
+    department As d
+     on e.dept_id=d.dept_id
+     where e.dept_id is null;
+
++---------+----------+---------+-----------+
+| dept_id | emp_name | dept_id | dept_name |
++---------+----------+---------+-----------+
+|    NULL | Tara     |    NULL | NULL      |
+|    NULL | NULL     |       6 | Research  |
+|    NULL | NULL     |       7 | Admin     |
++---------+----------+---------+-----------+
+3 rows in set (0.00 sec)
+
+---
+
+## PART D: SELF JOIN
+
+**Q13.**
+
+The company wants to display each employee's name along with their manager's name.
+
+Use SELF JOIN.
+
+mysql> select a.emp_name AS employee_name ,b.emp_name AS manager_name
+    -> from
+    -> employee as a
+    -> join
+    -> employee as b
+    -> on a.manager_id=b.emp_id;
++---------------+--------------+
+| employee_name | manager_name |
++---------------+--------------+
+| Rahul         | Amit         |
+| Priya         | Amit         |
+| Neha          | Amit         |
+| Rohit         | Neha         |
+| Sneha         | Neha         |
+| Karan         | Neha         |
+| Pooja         | Amit         |
+| Vijay         | Rahul        |
+| Ankit         | Rahul        |
+| Meena         | Neha         |
+| Arjun         | Ankit        |
+| Tara          | Rahul        |
++---------------+--------------+
+12 rows in set (0.00 sec)
+
+
+**Q14.**
+
+Find employees who do not have any manager.
+select a.emp_name AS employee_name ,b.emp_name AS manager_name
+from
+employee as a
+join
+employee as b
+on a.manager_id=b.emp_id
+where a.manager_id is  NULL;
+
+
+
+
+**Q15.**
+
+The management wants to find employees whose salary is greater than their manager's salary.
+
+Display employee name, employee salary, manager name, and manager salary.
+mysql> select a.emp_name,a.salary,b.emp_name AS manager_name ,b.salary AS manager_salary
+    -> from employee AS a
+    -> inner join
+    -> employee AS b
+    -> on a.manager_id=b.emp_id
+    -> where a.salary>b.salary;
++----------+----------+--------------+----------------+
+| emp_name | salary   | manager_name | manager_salary |
++----------+----------+--------------+----------------+
+| Neha     | 65000.00 | Amit         |       60000.00 |
+| Vijay    | 75000.00 | Rahul        |       50000.00 |
+| Meena    | 68000.00 | Neha         |       65000.00 |
++----------+----------+--------------+----------------+
+3 rows in set (0.00 sec)
+
+
+**Q16.**
+
+Find employees who report to the same manager.
+
+Display both employee names and their manager's name.
+
+mysql> SELECT
+    ->     a.emp_name AS employee1,
+    ->     b.emp_name AS employee2,
+    ->     m.emp_name AS manager_name
+    -> FROM employee AS a
+    -> INNER JOIN employee AS b
+    ->     ON a.manager_id = b.manager_id
+    -> INNER JOIN employee AS m
+    ->     ON a.manager_id = m.emp_id
+    -> WHERE a.emp_id < b.emp_id;
++-----------+-----------+--------------+
+| employee1 | employee2 | manager_name |
++-----------+-----------+--------------+
+| Rahul     | Priya     | Amit         |
+| Rahul     | Neha      | Amit         |
+| Rahul     | Pooja     | Amit         |
+| Priya     | Neha      | Amit         |
+| Priya     | Pooja     | Amit         |
+| Neha      | Pooja     | Amit         |
+| Rohit     | Sneha     | Neha         |
+| Rohit     | Karan     | Neha         |
+| Rohit     | Meena     | Neha         |
+| Sneha     | Karan     | Neha         |
+| Sneha     | Meena     | Neha         |
+| Karan     | Meena     | Neha         |
+| Vijay     | Ankit     | Rahul        |
+| Vijay     | Tara      | Rahul        |
+| Ankit     | Tara      | Rahul        |
++-----------+-----------+--------------+
+15 rows in set (0.02 sec)
+
+
+
+
+---
+
+## PART E: MULTIPLE TABLE JOINS
+
+**Q17.**
+
+The project manager wants a report containing employee names, project names, and working hours.
+
+Use the employee, employee_project, and project tables.
+
+mysql> select  e.emp_name,p.project_name,ep.hours_worked
+    -> from employee AS e
+    -> join employee_project  as ep
+    -> on e.emp_id=ep.emp_id
+    -> join project as p
+    -> on ep.project_id=p.project_id;
++----------+---------------------+--------------+
+| emp_name | project_name        | hours_worked |
++----------+---------------------+--------------+
+| Amit     | payroll System      |           20 |
+| Rahul    | Website Development |           40 |
+| Priya    | Mobile Application  |           15 |
+| Neha     | Website Development |           30 |
+| Rohit    | Banking Application |           35 |
+| Sneha    | Banking Application |           20 |
+| Karan    | CRM System          |           25 |
+| Pooja    | CRM System          |           30 |
+| Vijay    | Website Development |           45 |
+| Ankit    | Inventory System    |           20 |
+| Meena    | Banking Application |           25 |
++----------+---------------------+--------------+
+11 rows in set (0.00 sec)
+
+**Q18.**
+
+Display project names along with their department names and budgets.
+
++---------------------+-----------+-----------+
+| project_name        | dept_name | budget    |
++---------------------+-----------+-----------+
+| payroll System      | HR        | 200000.00 |
+| Website Development | IT        | 500000.00 |
+| Banking Application | Finance   | 700000.00 |
+| CRM System          | Sales     | 300000.00 |
+| Inventory System    | Marketing | 150000.00 |
+| AI Research         | Research  | 900000.00 |
+| Mobile Application  | IT        | 250000.00 |
++---------------------+-----------+-----------+
+7 rows in set (0.00 sec)
+
+
+**Q19.**
+
+The company wants a complete employee project report.
+
+Display employee name, department name, project name, and working hours.
+
+smysql> select e.emp_name,d.dept_name,p.project_name,ep.hours_worked
+    -> from employee AS e
+    -> left join department AS d
+    -> on e.dept_id=d.dept_id
+    -> left join employee_project AS ep
+    -> ON e.emp_id=ep.emp_id
+    -> left join project AS p
+    -> on ep.project_id=p.project_id;
++----------+-----------+---------------------+--------------+
+| emp_name | dept_name | project_name        | hours_worked |
++----------+-----------+---------------------+--------------+
+| Amit     | HR        | payroll System      |           20 |
+| Rahul    | IT        | Website Development |           40 |
+| Priya    | IT        | Mobile Application  |           15 |
+| Neha     | Finance   | Website Development |           30 |
+| Rohit    | Finance   | Banking Application |           35 |
+| Sneha    | Sales     | Banking Application |           20 |
+| Karan    | Sales     | CRM System          |           25 |
+| Pooja    | HR        | CRM System          |           30 |
+| Vijay    | IT        | Website Development |           45 |
+| Ankit    | Marketing | Inventory System    |           20 |
+| Meena    | Finance   | Banking Application |           25 |
+| Arjun    | Marketing | NULL                |         NULL |
+| Tara     | NULL      | NULL                |         NULL |
++----------+-----------+---------------------+--------------+
+13 rows in set (0.00 sec)
+
+
+**Q20.**
+
+Find employees working on projects having a budget greater than 300000.
+
+Display employee name, project name, and project budget.
+mysql> select e.emp_name,p.project_name,p.budget
+    -> from employee As e
+    -> inner join project As p
+    -> on e.dept_id=p.dept_id
+    -> where p.budget>300000;
++----------+---------------------+-----------+
+| emp_name | project_name        | budget    |
++----------+---------------------+-----------+
+| Rahul    | Website Development | 500000.00 |
+| Priya    | Website Development | 500000.00 |
+| Vijay    | Website Development | 500000.00 |
+| Neha     | Banking Application | 700000.00 |
+| Rohit    | Banking Application | 700000.00 |
+| Meena    | Banking Application | 700000.00 |
++----------+---------------------+-----------+
+6 rows in set (0.00 sec)
+
+
+
+
+
+
+---
+
+## PART F: JOIN WITH GROUP BY AND HAVING
+
+**Q21.**
+
+mysql> select d.dept_name ,count(e.emp_id) from department as d
+    -> left join employee as e on e.dept_id=d.dept_id
+    -> group by d.dept_name;
++-----------+-----------------+
+| dept_name | count(e.emp_id) |
++-----------+-----------------+
+| HR        |               2 |
+| IT        |               3 |
+| Finance   |               3 |
+| Sales     |               2 |
+| Marketing |               2 |
+| Research  |               0 |
+| Admin     |               0 |
++-----------+-----------------+
+7 rows in set (0.00 sec)
+
+
+
+
+
+
+**Q22.**
+
+Find the average salary of employees in each 
+department.
+
+
+mysql> select d.dept_name ,avg(e.salary) from department as d
+    -> left join employee as e
+    -> on e.dept_id=d.dept_id
+    -> group by d.dept_name;
++-----------+---------------+
+| dept_name | avg(e.salary) |
++-----------+---------------+
+| HR        |  45000.000000 |
+| IT        |  55666.666667 |
+| Finance   |  56000.000000 |
+| Sales     |  50000.000000 |
+| Marketing |  28500.000000 |
+| Research  |          NULL |
+| Admin     |          NULL |
++-----------+---------------+
+7 rows in set (0.01 sec)
+
+
+
+
+
+Display department name and average salary.
+
+**Q23.**
+
+Find the total number of employees working on each project, including projects having zero employees.
+
+
+SELECT p.project_name, COUNT(ep.emp_id)
+FROM project p
+LEFT JOIN employee_project ep
+ON p.project_id = ep.project_id
+LEFT JOIN employee e
+ON ep.emp_id = e.emp_id 
+GROUP BY p.project_id;
+
+
+
+
+**Q24.**
+
+The management wants to know the total working hours of each project.
+
+Display project name and total working hours.
+
+mysql> select p.project_name ,sum(ep.hours_worked) from
+    ->        project  as p left join employee_project as ep
+    ->      on p.project_id=ep.project_id
+    ->      group by p.project_name;
++---------------------+----------------------+
+| project_name        | sum(ep.hours_worked) |
++---------------------+----------------------+
+| payroll System      |                   20 |
+| Website Development |                  115 |
+| Banking Application |                   80 |
+| CRM System          |                   55 |
+| Inventory System    |                   20 |
+| AI Research         |                 NULL |
+| Mobile Application  |                   15 |
++---------------------+----------------------+
+7 rows in set (0.00 sec)
+
+**Q25.**
+
+Find departments having more than two employees.
+
+Display department name and employee count.
+mysql> select d.dept_name,count(e.emp_id) from
+    -> department  as d inner join employee as e
+    -> on d.dept_id=e.dept_id
+    -> group by d.dept_id having count(e.emp_id)>2;
++-----------+-----------------+
+| dept_name | count(e.emp_id) |
++-----------+-----------------+
+| IT        |               3 |
+| Finance   |               3 |
++-----------+-----------------+
+2 rows in set (0.00 sec)
+
+
+
+
+---
+
+## PART G: ADVANCED JOIN QUESTIONS
+
+**Q26.**
+
+Find employees who are working on more than one project.
+
+Display employee name and total project count.
+mysql> select e.emp_name ,count(ep.project_id) from
+     employee as e inner join employee_project as ep
+     on e.emp_id=ep.emp_id
+     group by e.emp_id
+    having count(ep.project_id)>1;
+Empty set (0.00 sec)
+
+
+**Q27.**
+
+Find employees who are not assigned to any project but belong to a department.
+mysql> select e.emp_name ,d.dept_name from employee  as e
+    -> left join  department as d on d.dept_id=e.dept_id
+    -> left join employee_project as ep on
+    -> e.emp_id=ep.emp_id where ep.project_id is NULL;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Arjun    | Marketing |
+| Tara     | NULL      |
++----------+-----------+
+2 rows in set (0.00 sec)
+
+
+
+
+
+**Q28. CROSS JOIN**
+
+The company wants to generate all possible employee and project combinations, whether an employee is actually working on that project or not.
+
+Write a query using CROSS JOIN.
+
+mysql> SELECT e.emp_name, p.project_name
+    -> FROM employee AS e
+    -> CROSS JOIN project AS p;
++----------+---------------------+
+| emp_name | project_name        |
++----------+---------------------+
+| Amit     | Mobile Application  |
+| Amit     | AI Research         |
+| Amit     | Inventory System    |
+| Amit     | CRM System          |
+| Amit     | Banking Application |
+| Amit     | Website Development |
+| Amit     | payroll System      |
+| Rahul    | Mobile Application  |
+| Rahul    | AI Research         |
+| Rahul    | Inventory System    |
+| Rahul    | CRM System          |
+| Rahul    | Banking Application |
+| Rahul    | Website Development |
+| Rahul    | payroll System      |
+| Priya    | Mobile Application  |
+| Priya    | AI Research         |
+| Priya    | Inventory System    |
+| Priya    | CRM System          |
+| Priya    | Banking Application |
+| Priya    | Website Development |
+| Priya    | payroll System      |
+| Neha     | Mobile Application  |
+| Neha     | AI Research         |
+| Neha     | Inventory System    |
+| Neha     | CRM System          |
+| Neha     | Banking Application |
+| Neha     | Website Development |
+| Neha     | payroll System      |
+| Rohit    | Mobile Application  |
+| Rohit    | AI Research         |
+| Rohit    | Inventory System    |
+| Rohit    | CRM System          |
+| Rohit    | Banking Application |
+| Rohit    | Website Development |
+| Rohit    | payroll System      |
+| Sneha    | Mobile Application  |
+| Sneha    | AI Research         |
+| Sneha    | Inventory System    |
+| Sneha    | CRM System          |
+| Sneha    | Banking Application |
+| Sneha    | Website Development |
+| Sneha    | payroll System      |
+| Karan    | Mobile Application  |
+| Karan    | AI Research         |
+| Karan    | Inventory System    |
+| Karan    | CRM System          |
+| Karan    | Banking Application |
+| Karan    | Website Development |
+| Karan    | payroll System      |
+| Pooja    | Mobile Application  |
+| Pooja    | AI Research         |
+| Pooja    | Inventory System    |
+| Pooja    | CRM System          |
+| Pooja    | Banking Application |
+| Pooja    | Website Development |
+| Pooja    | payroll System      |
+| Vijay    | Mobile Application  |
+| Vijay    | AI Research         |
+| Vijay    | Inventory System    |
+| Vijay    | CRM System          |
+| Vijay    | Banking Application |
+| Vijay    | Website Development |
+| Vijay    | payroll System      |
+| Ankit    | Mobile Application  |
+| Ankit    | AI Research         |
+| Ankit    | Inventory System    |
+| Ankit    | CRM System          |
+| Ankit    | Banking Application |
+| Ankit    | Website Development |
+| Ankit    | payroll System      |
+| Meena    | Mobile Application  |
+| Meena    | AI Research         |
+| Meena    | Inventory System    |
+| Meena    | CRM System          |
+| Meena    | Banking Application |
+| Meena    | Website Development |
+| Meena    | payroll System      |
+| Arjun    | Mobile Application  |
+| Arjun    | AI Research         |
+| Arjun    | Inventory System    |
+| Arjun    | CRM System          |
+| Arjun    | Banking Application |
+| Arjun    | Website Development |
+| Arjun    | payroll System      |
+| Tara     | Mobile Application  |
+| Tara     | AI Research         |
+| Tara     | Inventory System    |
+| Tara     | CRM System          |
+| Tara     | Banking Application |
+| Tara     | Website Development |
+| Tara     | payroll System      |
++----------+---------------------+
+91 rows in set (0.00 sec)
+
+
+
+
+**Q29.**
+
+Find the highest-paid employee in each department.
+
+Display employee name, department name, and salary.
+mysql> select d.dept_name,max(e.salary) from department as d
+    -> inner join employee as e
+    -> on e.dept_id=d.dept_id
+    -> group by d.dept_name,d.dept_id;
++-----------+---------------+
+| dept_name | max(e.salary) |
++-----------+---------------+
+| HR        |      60000.00 |
+| IT        |      75000.00 |
+| Finance   |      68000.00 |
+| Sales     |      55000.00 |
+| Marketing |      32000.00 |
++-----------+---------------+
+5 rows in set (0.03 sec)
+
+
+
+
+
+
+**Q30.**
+
+The management wants to generate a complete department report containing:
+
+1. Department Name
+2. Total Employees
+3. Total Projects
+4. Total Project Budget
+5. Total Working Hours
+
+Include all departments, even if they have no employees or projects.
+
+Make sure that duplicate rows created by multiple JOINs do not affect the aggregate results.
+
+
+**END OF ASSIGNMENT**

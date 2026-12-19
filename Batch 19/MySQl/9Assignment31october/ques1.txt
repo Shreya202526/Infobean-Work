@@ -1,0 +1,56 @@
+QNO 1:
+A company wants to manage its employees and their respective departments. Each employee must belong to a department. If a department is deleted,
+ all employees in that department should also be removed automatically.
+Tasks:
+1. Create the Departments Table
+Each department has a unique ID (DepartmentID).
+The department name must be unique.
+The department name cannot be NULL.
+
+
+
+create table department(did INT PRIMARY KEY,
+dname VARCHAR(20) UNIQUE KEY NOT NULL
+);
+
+
+
+
+
+2. Create the Employees Table
+Each employee has a unique ID (EmployeeID).
+Each employee has a name and salary, both cannot be NULL.
+Each employee must be assigned to a department (DepartmentID), which is a FOREIGN KEY referencing Departments(DepartmentID).
+If a department is deleted, all employees in that department should also be deleted.
+create table employee(
+    eid INT PRIMARY KEY,
+    ename VARCHAR(20) UNIQUE NOT NULL,
+    dno INT, FOREIGN KEY(dno) references department(did) on Delete cascade
+);
+
+
+
+3. Insert Sample Data
+Insert at least 3 departments.
+Insert at least 5 employees (make sure at least two employees belong to the same department).
+
+
+mysql> insert into department(did,dname) values(1,'IT'),(2,'HR'),(3,'Finance');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+mysql> insert into employee(eid,ename,dno) VALUES (101,'Shreya',1),(102,'Prince',2),(103,'Pradeep',1),(104,'Mohit',3),(105,'Anshika',2);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+
+4. Implement Query Constraints (Without Using JOIN)
+Write a query to list all employees and their department names (without using JOIN).
+Write a query to update an employee's department.
+Try deleting a department and observe what happens to the employees under that department.
+
+SELECT eid, ename,
+       (SELECT dname
+        FROM Department
+        WHERE Department.did = Employee.did) AS department_name
+FROM Employee;
+ 

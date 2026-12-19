@@ -1,0 +1,69 @@
+<!-- 1. Adjacent Digit Difference Analyzer
+
+A system analyzes differences between consecutive digits in a number.
+
+Write a program to:
+
+Find the difference between every pair of adjacent digits
+Display all differences
+Count how many differences are even
+Find the largest difference
+If all differences are same → print Uniform Difference
+Else → print Non-Uniform Pattern
+
+Input:
+84261
+
+Output:
+Differences: 4 2 4 5
+Even Differences Count = 3
+Max Difference = 5
+Non-Uniform Pattern -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let digits=prompt("Input: ")
+        let diff_count=0
+        let max_diff=0
+        let diff=""
+        let even_count=0
+        let max=0
+        let uniform=true
+
+        let first = Math.abs(Number(digits[0]) - Number(digits[1]));
+
+
+        for( i= 0 ;i < digits.length ; i++){
+            let current_diff=Math.abs(Number(digits[i]) - Number(digits[i+1]))
+            diff+=current_diff+" "
+            if (current_diff%2===0){
+                even_count+=1
+            }
+            if (current_diff !== first) {
+               uniform = false;
+            
+            }
+            if (current_diff> max) {
+             max =current_diff;
+            }
+        }
+        console.log("Differences:",diff)
+        console.log("Even Differences Count =",even_count)
+        console.log("Max Difference =",max)
+        if (uniform === true) {
+               console.log("Uniform Difference");
+              }
+        else {
+             console.log("Non-Uniform Pattern");
+            }
+    </script>
+</body>
+</html>
+

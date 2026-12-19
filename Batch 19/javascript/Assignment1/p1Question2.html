@@ -1,0 +1,47 @@
+<!-- 2. An e-commerce website provides discounts based on the cart value and user type.
+The system should take cart value and user type (premium or regular) as input.
+ If the cart value is greater than or equal to 5000, then check the user type. If the user is premium,
+ apply a 20% discount; otherwise, apply a 10% discount. If the cart value is less than 5000,
+then check if it is greater than or equal to 2000. If yes, apply a 5% discount; otherwise,
+no discount is applied. Display the final payable amount.
+
+Input:
+Cart Value = 6000
+User Type = Premium
+
+Output:
+Final Amount = 4800 -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contionalQ2</title>
+</head>
+<body>
+    <script>
+        let cart=Number(prompt("Cart :"))
+        let user_type=prompt("user Type:")
+
+        let final_amt;
+        if(cart>=5000){
+            if(user_type==="premium"){
+                final_amt = cart - (cart * 20/100)
+            }
+            else{
+                final_amt = cart - (cart * 10/100)
+            }
+        }
+        else{
+            if(cart>=2000){
+                 final_amt = cart - (cart * 5/100)
+            }
+            else{
+                final_amt=cart
+            }
+        }
+        console.log("Final amount: ",final_amt)
+    </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>q--8</title>
+</head>
+<body>
+    <p>
+                
+        8. A warehouse management system needs to identify the highest stock level among six different storage units to prioritize dispatch.
+        The system should take the quantity of items stored in six units as input. It should compare all six values using nested conditions
+        and determine which unit has the maximum stock. Display the highest stock value among all six units.
+
+        Input:
+        Unit1 = 120
+        Unit2 = 450
+        Unit3 = 300
+        Unit4 = 275
+        Unit5 = 500
+        Unit6 = 390
+
+        Output:
+        Highest Stock = 500
+    </p>
+
+    <script>
+
+
+        let unit1 = Number(prompt("Enter stock in Unit 1"));
+        let unit2 = Number(prompt("Enter stock in Unit 2"));
+        let unit3 = Number(prompt("Enter stock in Unit 3"));
+        let unit4 = Number(prompt("Enter stock in Unit 4"));
+        let unit5 = Number(prompt("Enter stock in Unit 5"));
+        let unit6 = Number(prompt("Enter stock in Unit 6"));
+
+        let highestStock;
+
+        if (unit1 >= unit2) {
+            if (unit1 >= unit3) {
+                if (unit1 >= unit4) {
+                    if (unit1 >= unit5) {
+                        if (unit1 >= unit6) {
+                            highestStock = unit1;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                    else {
+                        if (unit5 >= unit6) {
+                            highestStock = unit5;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                }
+                else {
+                    if (unit4 >= unit5) {
+                        if (unit4 >= unit6) {
+                            highestStock = unit4;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                    else {
+                        if (unit5 >= unit6) {
+                            highestStock = unit5;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                }
+            }
+            else {
+                if (unit3 >= unit4) {
+                    if (unit3 >= unit5) {
+                        if (unit3 >= unit6) {
+                            highestStock = unit3;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                    else {
+                        if (unit5 >= unit6) {
+                            highestStock = unit5;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                }
+                else {
+                    if (unit4 >= unit5) {
+                        if (unit4 >= unit6) {
+                            highestStock = unit4;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                    else {
+                        if (unit5 >= unit6) {
+                            highestStock = unit5;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                }
+            }
+        }
+        else {
+            if (unit2 >= unit3) {
+                if (unit2 >= unit4) {
+                    if (unit2 >= unit5) {
+                        if (unit2 >= unit6) {
+                            highestStock = unit2;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                    else {
+                        if (unit5 >= unit6) {
+                            highestStock = unit5;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                }
+                else {
+                    if (unit4 >= unit5) {
+                        if (unit4 >= unit6) {
+                            highestStock = unit4;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                    else {
+                        if (unit5 >= unit6) {
+                            highestStock = unit5;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                }
+            }
+            else {
+                if (unit3 >= unit4) {
+                    if (unit3 >= unit5) {
+                        if (unit3 >= unit6) {
+                            highestStock = unit3;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                    else {
+                        if (unit5 >= unit6) {
+                            highestStock = unit5;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                }
+                else {
+                    if (unit4 >= unit5) {
+                        if (unit4 >= unit6) {
+                            highestStock = unit4;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                    else {
+                        if (unit5 >= unit6) {
+                            highestStock = unit5;
+                        }
+                        else {
+                            highestStock = unit6;
+                        }
+                    }
+                }
+            }
+        }
+
+        console.log("Highest Stock =", highestStock);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+NOTE: Complete all the following assignments using Nested if-else statements only.
+
+1. A bank wants to automate its loan approval process. The system should take salary,
+credit score, and number of existing loans as input. If the salary is greater than or equal to 30000,
+then it should check the credit score. If the credit score is greater than or equal to 750,
+ the loan should be approved. Otherwise, it should check the number of existing loans.
+If the existing loans are less than 2, the loan should be conditionally approved; otherwise, it should be rejected.
+If the salary is less than 30000, the loan should be rejected. Display the final loan status.
+
+Input:
+Salary = 40000
+Credit Score = 720
+Existing Loans = 1
+
+Output:
+Loan Status = Conditional Approval
+
+2. An e-commerce website provides discounts based on the cart value and user type.
+The system should take cart value and user type (premium or regular) as input.
+ If the cart value is greater than or equal to 5000, then check the user type. If the user is premium,
+ apply a 20% discount; otherwise, apply a 10% discount. If the cart value is less than 5000,
+then check if it is greater than or equal to 2000. If yes, apply a 5% discount; otherwise,
+no discount is applied. Display the final payable amount.
+
+Input:
+Cart Value = 6000
+User Type = Premium
+
+Output:
+Final Amount = 4800
+
+3. A smart electricity monitoring system categorizes usage levels for better energy management.
+The system should take the number of units consumed as input. If the units are greater than or equal to 100, then check further.
+ If the units are greater than or equal to 300, assign "High Usage". Otherwise, check again.
+If the units are greater than or equal to 200, assign "Moderate Usage"; otherwise, assign "Normal Usage".
+ If the units are less than 100, assign "Low Usage". Display the usage category.
+
+Input:
+Units = 220
+
+Output:
+Usage Category = Moderate Usage
+
+4. A gym provides personalized plans based on age, weight, and fitness goal.
+The system should take age, weight, and goal (weight loss or muscle gain) as input.
+ If the age is greater than or equal to 18, then check the weight. If the weight is greater than or
+ equal to 80, then check the goal. If the goal is "weight loss", assign "Cardio Plan"; otherwise, assign
+"Strength Plan". If the weight is less than 80, assign "General Fitness Plan". If the age is less than 18, display
+ "Not Allowed". Display the recommended plan.
+
+Input:
+Age = 25
+Weight = 85
+Goal = weight loss
+
+Output:
+Plan = Cardio Plan
+
+5. An ATM system processes withdrawal requests. The system should take account balance,
+ withdrawal amount, and PIN status (correct or incorrect) as input. If the balance is
+greater than or equal to the withdrawal amount, then check the withdrawal limit.
+If the withdrawal amount is less than or equal to 10000, then check the PIN.
+ If the PIN is correct, display "Transaction Successful"; otherwise, display "Invalid PIN".
+If the withdrawal amount exceeds 10000, display "Limit Exceeded". If the balance is less than the
+ withdrawal amount, display "Insufficient Balance".
+
+Input:
+Balance = 20000
+Withdrawal Amount = 8000
+PIN = correct
+
+Output:
+Transaction Successful
+
+6. A movie theatre calculates ticket prices based on age, show time, and day type.
+ The system should take age, show time (morning/evening), and day type (weekday/weekend) as input.
+If the age is less than 18, then check the show time. If the show time is morning, ticket price is 100; otherwise, ticket price is 150.
+ If the age is 18 or above, then check the show time. If the show time is evening,
+then check the day type. If it is weekend, ticket price is 300; otherwise, 250.
+ If the show time is not evening, ticket price is 200. Display the ticket price.
+
+Input:
+Age = 25
+Show Time = evening
+Day = weekend
+
+Output:
+Ticket Price = 300
+
+7. A company calculates employee bonuses based on experience,
+ performance rating, and salary. The system should take experience (in years), rating, and salary as input.
+If the experience is greater than or equal to 5, then check the rating. If the rating is greater than or equal to 4, then check the salary.
+ If the salary is less than 50000, assign a 20% bonus; otherwise, assign a 10% bonus. If the rating is less than 4, assign a 5% bonus.
+ If the experience is less than 5, no bonus is given. Display the bonus amount.
+
+Input:
+Experience = 6
+Rating = 4
+Salary = 40000
+
+Output:
+Bonus = 8000
+
+8. A warehouse management system needs to identify the highest stock level among six different storage units to prioritize dispatch.
+ The system should take the quantity of items stored in six units as input. It should compare all six values using nested conditions
+ and determine which unit has the maximum stock. Display the highest stock value among all six units.
+
+Input:
+Unit1 = 120
+Unit2 = 450
+Unit3 = 300
+Unit4 = 275
+Unit5 = 500
+Unit6 = 390
+
+Output:
+Highest Stock = 500
+
+
+
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+1. Remove All Special Characters from a String
+
+Online Banking Customer Data Cleaning System
+
+A private bank has launched a new online account opening portal. While entering customer details, many users accidentally type unnecessary symbols, emojis, hashtags, dollar signs, and special characters in their names and addresses.
+
+Before storing the data into the database, the bank wants a Python program that removes all unwanted special characters and keeps only:
+
+* Alphabets
+* Numbers
+* Spaces
+
+The cleaned value should be stored back into the original string variable.
+
+Input:
+
+Deepika@@ Padukone!! 123
+Output:
+Deepika Padukone 123
+Input:
+Ajay###Singh$$$
+Output:
+AjaySingh
+
+2. Reverse Sentence + Reverse Each Word
+
+Secret Military Communication Decoder
+A defense organization stores highly confidential messages in encrypted form.
+To decode the message:
+
+1. Reverse the entire sentence.
+2. Reverse every individual word.
+3. Store the final result back into the original string variable.
+
+You must use the split() method.
+Input:
+
+```
+Python is powerful
+```
+
+Output:
+
+```
+lufrewop si nohtyP
+```
+3. Find the First Non-Repeated Character
+
+Railway Ticket Fraud Detection System
+
+The railway department generates ticket reference IDs automatically.
+
+Sometimes, due to technical issues, many characters get repeated inside the ticket ID.
+
+The department wants a Python program that finds the first character that appears only once in the string.
+
+Example 1
+
+Input:
+aabbccddefg
+Output:
+
+```
+e
+```
+
+4. Program should work for both uppercase and lowercase letters.
+
+ Find the Shortest Word in a Sentence
+
+Telecom SMS Cost Optimization System
+
+A telecom company charges customers based on the length of words used in bulk SMS campaigns.
+
+The company wants to identify the shortest word in every message for analytics purposes.
+
+Write a Python program to find the shortest word from a given sentence.
+
+Input:
+
+```
+Python is very easy to learn
+```
+
+Output:
+
+```
+is
+```
+
+5. Find the Number of Unique Characters in a String
+
+Password Strength Analyzer
+
+A cybersecurity company checks password strength based on the number of unique characters present.
+
+Passwords containing more unique characters are considered more secure.
+
+Write a Python program to count the number of unique characters in a string.
+
+Input:
+
+```
+aabbccdde
+```
+
+Output:
+
+```
+5
+```
+
+6. Find Occurrence of a Word in a String
+
+Product Review Analysis System
+
+An e-commerce company wants to analyze customer reviews.
+
+The company wants a Python program to count how many times a particular word appears in a review.
+
+Input Sentence:
+
+```
+iphone is good and iphone battery is strong
+```
+
+Word:
+
+```
+iphone
+```
+
+Output:
+
+```
+2
+```
+
+---
+
+7. Remove Duplicate Words from a String
+
+Voice Assistant Noise Correction System
+
+A voice assistant records spoken commands from users.
+
+Due to microphone disturbance and network lag, some words are repeated multiple times.
+
+The company wants a Python program that removes duplicate words while maintaining the original order.
+
+``
+hello hello how are are you
+```
+
+Output:
+
+```
+hello how are you
+```
+
+
+8.
+Find the Second Highest Repeating Character in a String
+
+Social Media Trend Analysis System
+
+A social media company analyzes hashtags and user comments to identify trending character patterns.
+
+The analytics team wants a Python program to find the character with the second highest frequency in a given string.
+
+This helps detect secondary trending patterns in user activity.
+
+Input:
+
+aaabbbbccddeee
+
+Output:
+
+e
+
+Explanation:
+
+b occurs 4 times → highest
+e occurs 3 times → second highest
+
+Condition:
+
+Program should work for both uppercase and lowercase letters.
+Spaces should be ignored.
+If no second highest frequency exists, print:
+Second highest repeating character not found
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+1. Adjacent Digit Difference Analyzer
+
+A system analyzes differences between consecutive digits in a number.
+
+Write a program to:
+
+Find the difference between every pair of adjacent digits
+Display all differences
+Count how many differences are even
+Find the largest difference
+If all differences are same → print Uniform Difference
+Else → print Non-Uniform Pattern
+
+Input:
+84261
+
+Output:
+Differences: 4 2 4 5
+Even Differences Count = 3
+Max Difference = 5
+Non-Uniform Pattern
+
+2. Digit Sum Mirror Checker
+
+A validation system checks symmetry in digit sums.
+
+Write a program to:
+
+Split number into two halves
+Find sum of first half digits
+Find sum of second half digits
+Display both sums
+If both sums are equal → print Balanced Number
+Else → print Unbalanced Number
+
+Input:
+123321
+
+Output:
+First Half Sum = 6
+Second Half Sum = 6
+Balanced Number
+
+3.
+Digit Neighbor Sum Analyzer
+
+A system analyzes the relationship between a digit and its immediate neighbors.
+
+Write a program to:
+
+Traverse digits from left to right (ignore first and last digit)
+For each digit, calculate sum of its adjacent digits
+Check if current digit is equal to the sum of its neighbors
+Display such digits
+Count how many such digits exist
+If none found → print No Matching Digit
+Else → print Neighbor Sum Pattern Found
+
+Input:
+121314
+
+Output:
+Matching Digits: 2 3
+Count = 2
+Neighbor Sum Pattern Found
+
+
+4.Digit Gap Analyzer
+
+A system analyzes the gap between consecutive digits.
+
+Write a program to:
+
+Traverse digits from left to right
+Find the absolute difference between current digit and next digit
+Display each difference
+Count how many differences are greater than 2
+Find the maximum difference
+If all differences ≤ 2 → print Smooth Number
+Else → print Irregular Pattern
+
+Input:
+86421
+
+Output:
+Differences: 2 2 2 1
+Count (>2) = 0
+Max Difference = 2
+Smooth Number
+
+5.
+Tech Number Checker
+
+A number is called a Tech Number if:
+
+It has even number of digits
+Split it into two equal halves
+Add both halves
+Square the sum
+If result equals original number → Tech Number
+
+Write a program to:
+
+Count digits
+If digits are even, split the number
+Find sum of both halves
+Square the sum
+Display intermediate values
+Check and print result
+
+Input:
+2025
+
+Output:
+First Half = 20
+Second Half = 25
+Sum = 45
+Square = 2025
+Tech Number

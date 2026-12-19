@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>q--6</title>
+</head>
+<body>
+    <p>
+        
+6. A movie theatre calculates ticket prices based on age, show time, and day type.
+ The system should take age, show time (morning/evening), and day type (weekday/weekend) as input.
+If the age is less than 18, then check the show time. If the show time is morning, ticket price is 100; otherwise, ticket price is 150.
+ If the age is 18 or above, then check the show time. If the show time is evening,
+then check the day type. If it is weekend, ticket price is 300; otherwise, 250.
+ If the show time is not evening, ticket price is 200. Display the ticket price.
+
+Input:
+Age = 25
+Show Time = evening
+Day = weekend
+
+Output:
+Ticket Price = 300
+    </p>
+    <script>
+
+        let age = Number(prompt("Enter your age"));
+        let showTime = prompt("Enter show time (morning/evening)").toLowerCase();
+        let dayType = prompt("Enter day type (weekday/weekend)").toLowerCase();
+
+        let ticketPrice = 0;
+
+        if (age < 18) {
+            if (showTime === "morning") {
+                ticketPrice = 100;
+            }
+            else {
+                ticketPrice = 150;
+            }
+        }
+        else {
+            if (showTime === "evening") {
+                if (dayType === "weekend") {
+                    ticketPrice = 300;
+                }
+                else {
+                    ticketPrice = 250;
+                }
+            }
+            else {
+                ticketPrice = 200;
+            }
+        }
+
+        console.log("Ticket Price =", ticketPrice);
+
+    </script>
+</body>
+</html>

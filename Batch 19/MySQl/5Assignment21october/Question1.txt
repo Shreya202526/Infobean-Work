@@ -1,0 +1,421 @@
+# Assignment 6 — Employee Management System
+
+**Use the `employees` table and sample data given below.**
+
+## Table Structure
+
+Create an `employees` table with the following columns:
+
+* `employee_id`
+* `employee_name`
+* `department`
+* `city`
+* `salary`
+* `joining_date`
+* `experience`
+* `age`
+* `gender`
+* `employment_type`
+* `skills`
+* `email`
+* `manager_id`
+
+### Data Type Requirements
+
+Use:
+
+* `ENUM` for `gender`
+* `ENUM` for `employment_type`
+* `SET` for `skills`
+* `DATE` for `joining_date`
+* `DATE` for any other date column if required
+* Allow appropriate columns such as `email` and `manager_id` to contain `NULL`
+
+mysql>create database Assignment6;
+mysql>use Assignment6;
+
+mysql>create table employees(
+    employee_id INT,
+    employee_name VARCHAR(30),
+    department VARCHAR(20),
+    city VARCHAR(10),
+    salary DECIMAL(10,2),
+    joining_date DATE,
+    experience VARCHAR(50),
+    age INT,
+    gender ENUM('Female','Male'),
+    employment_type ENUM('FULL_TIME','PART_TIME','CONTRACT','INTERN'),
+    skills ENUM('java','python','sql','aws','angularjs'),
+    email VARCHAR(20),
+    manager_id VARCHAR(10)
+);
+
+Insert **at least 10 employees** with different values.
+
+Your data must include:
+
+* At least SOME different departments
+* At least SOME different cities
+* Some employees with `NULL` email
+* Some employees with `NULL` manager_id
+* Different employment types such as `FULL_TIME`, `PART_TIME`, `CONTRACT`, `INTERN`
+* Different combinations of skills using `SET`
+* Employees who joined before 2022
+* Employees who joined between 2022 and 2024
+* Employees who joined after 2024
+* Different salary ranges
+* Different experience levels
+* Both male and female employees
+
+INSERT INTO employees
+(employee_id, employee_name, department, city, salary, joining_date,
+experience, age, gender, employment_type, skills, email, manager_id)
+VALUES
+(1, 'Amit Sharma', 'IT', 'Indore', 75000, '2020-05-12', 5, 28, 'Male', 'FULL_TIME', 'java,sql', 'amit@gmail.com', 'M101'),
+(2, 'Priya Verma', 'HR', 'Bhopal', 45000, '2021-08-20', 4, 27, 'Female', 'FULL_TIME', 'python,sql', NULL, 'M102'),
+(3, 'Rahul Singh', 'Finance', 'Jabalpur', 60000, '2022-03-15', 3, 26, 'Male', 'CONTRACT', 'sql,aws', 'rahul@gmail.com', NULL),
+(4, 'Neha Gupta', 'IT', 'Indore', 90000, '2023-06-10', 6, 30, 'Female', 'FULL_TIME', 'java,python,sql', 'neha@gmail.com', 'M101'),
+(5, 'Vikas Patel', 'Sales', 'Mumbai', 35000, '2024-01-05', 2, 24, 'Male', 'PART_TIME', 'python', NULL, NULL),
+(6, 'Pooja Jain', 'HR', 'Bhopal', 55000, '2025-02-18', 1, 25, 'Female', 'INTERN', 'python,sql', 'pooja@gmail.com', 'M102'),
+(7, 'Rohit Yadav', 'IT', 'Delhi', 120000, '2025-07-22', 7, 32, 'Male', 'FULL_TIME', 'java,aws,sql', 'rohit@gmail.com', 'M103'),
+(8, 'Anjali Mishra', 'Finance', 'Indore', 40000, '2022-11-30', 2, 23, 'Female', 'CONTRACT', 'sql', NULL, 'M104'),
+(9, 'Karan Mehta', 'IT', 'Mumbai', 85000, '2019-09-14', 8, 33, 'Male', 'FULL_TIME', 'java,python,aws', 'karan@gmail.com', 'M101'),
+(10, 'Sneha Joshi', 'Marketing', 'Delhi', 30000, '2023-04-25', 1, 22, 'Female', 'INTERN', 'angularjs,python', 'sneha@gmail.com', NULL),
+(11, 'Arjun Rao', 'HR', 'Jabalpur', 70000, '2026-01-10', 4, 29, 'Male', 'CONTRACT', 'python,sql,aws', 'arjun@gmail.com', 'M102'),
+(12, 'Kavita Das', 'Finance', 'Bhopal', 95000, '2021-12-01', 5, 31, 'Female', 'FULL_TIME', 'sql,aws', NULL, 'M104'),
+(13, 'Manish Kumar', 'IT', 'Indore', 25000, '2024-09-12', 0, 21, 'Male', 'PART_TIME', 'java', 'manish@gmail.com', NULL),
+(14, 'Riya Kapoor', 'Sales', 'Mumbai', 65000, '2025-05-08', 2, 26, 'Female', 'FULL_TIME', 'python,angularjs,sql', 'riya@gmail.com', 'M105');
+
+
+
+## Write SQL queries for the following questions:
+
+Find employees from IT, Finance, or HR who joined after '2023-01-01', have salary between ₹40,000 and ₹90,000, and have experience greater than 3 years.
+
+mysql>  select * from employees where department in ('IT','Finance','HR') and DATE(joining_date)>'2023-01-01' and salary between 40000 and 90000 and experience>3;
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city     | salary   | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore   | 90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|          11 | Arjun Rao     | HR         | Jabalpur | 70000.00 | 2026-01-10   |          4 |   29 | Male   | CONTRACT        | python,sql,aws  | arjun@gmail.com | M102       |
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+2 rows in set (0.00 sec)
+
+Find employees whose email is NULL, salary is greater than ₹50,000, and joining date is after '2022-01-01'.
+
+mysql> select * from employees where email is NULL and salary>50000 and DATE(joining_date>'2022-01-01');
+
+Find employees whose manager_id is NOT NULL, department is not HR, and salary is either below ₹40,000 or above ₹80,000.
+
+mysql> select * from employees where manager_id is not NULL and department!="HR" and (salary< 40000 OR salary > 80000);
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com | M103       |
+|           9 | Karan Mehta   | IT         | Mumbai |  85000.00 | 2019-09-14   |          8 |   33 | Male   | FULL_TIME       | java,python,aws | karan@gmail.com | M101       |
+|          12 | Kavita Das    | Finance    | Bhopal |  95000.00 | 2021-12-01   |          5 |   31 | Female | FULL_TIME       | sql,aws         | NULL            | M104       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+4 rows in set (0.01 sec)
+
+Find employees from Indore, Pune, or Delhi who joined between '2022-01-01' and '2025-12-31', have salary greater than ₹45,000, and experience of at least 3 years.
+
+mysql> select * from employees where city in('Indore','Pune','Delhi') and joining_date between '2022-01-01' and '2025-12-31' and salary>45000 and experience>=3;
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com | M103       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+2 rows in set (0.00 sec)
+
+Find employees who are FULL_TIME, have JAVA or PYTHON in their skills, salary greater than ₹50,000, and email is NOT NULL.
+select * from employees where employment_type='FULL_TIME' and skills in ('Java','Python') and salary>50000 and email is not Null;
+
+
+
+
+Find employees whose name starts with A or S, joining date is after '2023-01-01', salary is between ₹30,000 and ₹80,000, and age is between 25 and 35.
+select * from employees where name like "A%" or like "S%" and joining_date>'2023-01-01' and salary between 30000 and 80000 and age is between 25 and 35;
+
+mysql> select * from employees where employee_name like "A%" or employee_name like "S%" and joining_date>'2023-01-01' and salary between 30000 and 80000 and age  between 25 and 35;
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+----------------+-----------------+------------+
+| employee_id | employee_name | department | city     | salary   | joining_date | experience | age  | gender | employment_type | skills         | email           | manager_id |
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+----------------+-----------------+------------+
+|           1 | Amit Sharma   | IT         | Indore   | 75000.00 | 2020-05-12   |          5 |   28 | Male   | FULL_TIME       | java,sql       | amit@gmail.com  | M101       |
+|           8 | Anjali Mishra | Finance    | Indore   | 40000.00 | 2022-11-30   |          2 |   23 | Female | CONTRACT        | sql            | NULL            | M104       |
+|          11 | Arjun Rao     | HR         | Jabalpur | 70000.00 | 2026-01-10   |          4 |   29 | Male   | CONTRACT        | python,sql,aws | arjun@gmail.com | M102       |
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+----------------+-----------------+------------+
+3 rows in set (0.01 sec)
+
+
+
+
+Find employees who belong to IT or Finance, have JAVA in skills, experience greater than 4 years, and salary is NOT between ₹50,000 and ₹80,000.
+mysql> select * from employees where department in ('IT','Finance') and skills like '%java%' and experience>4 and salary not between 50000 and 80000;
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com | M103       |
+|           9 | Karan Mehta   | IT         | Mumbai |  85000.00 | 2019-09-14   |          8 |   33 | Male   | FULL_TIME       | java,python,aws | karan@gmail.com | M101       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+3 rows in set (0.03 sec)
+
+
+
+
+Find employees whose department is IT, HR, or Marketing, city is not Mumbai, salary is greater than ₹40,000, and either email is NULL or manager_id is NULL.
+select * from employees  where department in ('IT','HR','Marketing')and city!='Mumbai' and salary >40000 and (Email is NULL or manager_id IS Null);
+
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+------------+-------+------------+
+| employee_id | employee_name | department | city   | salary   | joining_date | experience | age  | gender | employment_type | skills     | email | manager_id |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+------------+-------+------------+
+|           2 | Priya Verma   | HR         | Bhopal | 45000.00 | 2021-08-20   |          4 |   27 | Female | FULL_TIME       | python,sql | NULL  | M102       |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+------------+-------+------------+
+1 row in set (0.03 sec)
+
+
+Find employees who joined after '2022-01-01', are not INTERN, have salary greater than ₹45,000, and have either SQL or PYTHON in their skills.
+select * from employees where joining_date>'2022-01-01' and employment_type!='Intern' and salary>45000 and (skills like '%SQl%' or skills like '%python%');
++-------------+---------------+------------+----------+-----------+--------------+------------+------+--------+-----------------+----------------------+-----------------+------------+
+| employee_id | employee_name | department | city     | salary    | joining_date | experience | age  | gender | employment_type | skills               | email           | manager_id |
++-------------+---------------+------------+----------+-----------+--------------+------------+------+--------+-----------------+----------------------+-----------------+------------+
+|           3 | Rahul Singh   | Finance    | Jabalpur |  60000.00 | 2022-03-15   |          3 |   26 | Male   | CONTRACT        | sql,aws              | rahul@gmail.com | NULL       |
+|           4 | Neha Gupta    | IT         | Indore   |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql      | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi    | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws         | rohit@gmail.com | M103       |
+|          11 | Arjun Rao     | HR         | Jabalpur |  70000.00 | 2026-01-10   |          4 |   29 | Male   | CONTRACT        | python,sql,aws       | arjun@gmail.com | M102       |
+|          14 | Riya Kapoor   | Sales      | Mumbai   |  65000.00 | 2025-05-08   |          2 |   26 | Female | FULL_TIME       | python,sql,angularjs | riya@gmail.com  | M105       |
++-------------+---------------+------------+----------+-----------+--------------+------------+------+--------+-----------------+----------------------+-----------------+------------+
+5 rows in set (0.01 sec)
+
+Find employees whose salary is greater than ₹60,000 OR experience is greater than 7 years, but exclude employees from Mumbai and Bhopal.
+select * from employees where salary>60000 or experience>=7 and employees not in ('Mumbai','Bhopal');
++-------------+---------------+------------+----------+-----------+--------------+------------+------+--------+-----------------+----------------------+-----------------+------------+
+| employee_id | employee_name | department | city     | salary    | joining_date | experience | age  | gender | employment_type | skills               | email           | manager_id |
++-------------+---------------+------------+----------+-----------+--------------+------------+------+--------+-----------------+----------------------+-----------------+------------+
+|           1 | Amit Sharma   | IT         | Indore   |  75000.00 | 2020-05-12   |          5 |   28 | Male   | FULL_TIME       | java,sql             | amit@gmail.com  | M101       |
+|           4 | Neha Gupta    | IT         | Indore   |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql      | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi    | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws         | rohit@gmail.com | M103       |
+|           9 | Karan Mehta   | IT         | Mumbai   |  85000.00 | 2019-09-14   |          8 |   33 | Male   | FULL_TIME       | java,python,aws      | karan@gmail.com | M101       |
+|          11 | Arjun Rao     | HR         | Jabalpur |  70000.00 | 2026-01-10   |          4 |   29 | Male   | CONTRACT        | python,sql,aws       | arjun@gmail.com | M102       |
+|          12 | Kavita Das    | Finance    | Bhopal   |  95000.00 | 2021-12-01   |          5 |   31 | Female | FULL_TIME       | sql,aws              | NULL            | M104       |
+|          14 | Riya Kapoor   | Sales      | Mumbai   |  65000.00 | 2025-05-08   |          2 |   26 | Female | FULL_TIME       | python,sql,angularjs | riya@gmail.com  | M105       |
++-------------+---------------+------------+----------+-----------+--------------+------------+------+--------+-----------------+----------------------+-----------------+------------+
+7 rows in set (0.03 sec)
+
+
+Find employees who joined between '2023-01-01' and '2026-12-31', belong to Electronics-related departments? Instead, use: departments IT or Development, salary greater than ₹50,000, and email is NOT NULL.
+
+select * from employees where joining_date between '2023-01-01' and '2026-12-31' and department in ('IT','Development') and salary>50000 and email is not NULL;
+
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com | M103       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+2 rows in set (0.00 sec)
+
+
+Find employees whose name contains the letter a, department is not HR, salary is between ₹35,000 and ₹75,000, and joining date is after '2022-06-01'.
+mysql> select * from employees where employee_name like '%a%' and department!='HR' and salary between 35000 and 75000 and joining_date>'2022-06-01';
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+----------------------+----------------+------------+
+| employee_id | employee_name | department | city   | salary   | joining_date | experience | age  | gender | employment_type | skills               | email          | manager_id |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+----------------------+----------------+------------+
+|           5 | Vikas Patel   | Sales      | Mumbai | 35000.00 | 2024-01-05   |          2 |   24 | Male   | PART_TIME       | python               | NULL           | NULL       |
+|           8 | Anjali Mishra | Finance    | Indore | 40000.00 | 2022-11-30   |          2 |   23 | Female | CONTRACT        | sql                  | NULL           | M104       |
+|          14 | Riya Kapoor   | Sales      | Mumbai | 65000.00 | 2025-05-08   |          2 |   26 | Female | FULL_TIME       | python,sql,angularjs | riya@gmail.com | M105       |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+----------------------+----------------+------------+
+3 rows in set (0.00 sec)
+
+
+Find employees who have both JAVA and SQL skills, salary greater than ₹55,000, experience greater than 3 years, and manager_id is NOT NULL.
+mysql>select * from employees where skills like '%java%sql%' and salary>55000 and experience>3 and manager_id is not NULL;
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           1 | Amit Sharma   | IT         | Indore |  75000.00 | 2020-05-12   |          5 |   28 | Male   | FULL_TIME       | java,sql        | amit@gmail.com  | M101       |
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com | M103       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+3 rows in set (0.00 sec)
+
+
+Find employees who have PYTHON or REACT skills, belong to IT or Development, joined after '2023-01-01', and salary is greater than ₹50,000.\
+mysql> select * from employees where (skills like '%python% or like  %react%') and department in ('IT','Development') and joining_date>'2023-01-01' and salary>50000;
+Empty set (0.00 sec)
+
+
+
+Find employeeswhose employment type is CONTRACT or PART_TIME, salary is greater than ₹35,000, joining date is between '2022-01-01' and '2025-12-31', and email is NOT NULL.
+mysql> select * from employees where employment_type in ('contract' ,'PART_TIME') and salarry>35000 and joining_date between '2022-01-01' and '2025-12-31' and email is NOT NULL;
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+---------+-----------------+------------+
+| employee_id | employee_name | department | city     | salary   | joining_date | experience | age  | gender | employment_type | skills  | email           | manager_id |
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+---------+-----------------+------------+
+|           3 | Rahul Singh   | Finance    | Jabalpur | 60000.00 | 2022-03-15   |          3 |   26 | Male   | CONTRACT        | sql,aws | rahul@gmail.com | NULL       |
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+---------+-----------------+------------+
+1 row in set (0.00 sec)
+
+
+  
+Find employees whose gender is FEMALE, department is IT or Finance, salary is greater than ₹45,000, and experience is greater than 2 years.
+mysql> select * from employees where gender='FEMALE' and department in ('IT','Finance') and salary>45000 and experience>2;
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+| employee_id | employee_name | department | city   | salary   | joining_date | experience | age  | gender | employment_type | skills          | email          | manager_id |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore | 90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com | M101       |
+|          12 | Kavita Das    | Finance    | Bhopal | 95000.00 | 2021-12-01   |          5 |   31 | Female | FULL_TIME       | sql,aws         | NULL           | M104       |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+2 rows in set (0.01 sec)
+
+Find employees whose city is Indore, Pune, or Delhi, department is not HR, joining date is after '2023-01-01', salary is between ₹40,000 and ₹1,00,000, and manager_id is NOT NULL.
+
+
+select * from employees where city in ('Indore','Pune','Delhi') and department!='HR' and joining_date>'2023-01-01' and salary between 40000 and 100000 and manager_id is NOT NUll;
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+| employee_id | employee_name | department | city   | salary   | joining_date | experience | age  | gender | employment_type | skills          | email          | manager_id |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore | 90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com | M101       |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+1 row in set (0.01 sec)
+
+Find employees whose salary is NOT between ₹30,000 and ₹60,000, experience is greater than 5 years, and either department is IT or Finance.
+select * from employees where salary not between 30000 and 60000 and experience>5 and department in ('IT','Finance');
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com | M103       |
+|           9 | Karan Mehta   | IT         | Mumbai |  85000.00 | 2019-09-14   |          8 |   33 | Male   | FULL_TIME       | java,python,aws | karan@gmail.com | M101       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+3 rows in set (0.00 sec)
+
+Find employees whose email is NULL OR manager_id is NULL, but salary must be greater than ₹40,000 and joining date must be after '2022-01-01'.
+select * from employees where email is  NULL or manager_id is NUll and salary>40000 and joining_date>'2022-01-01';
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+------------+-----------------+------------+
+| employee_id | employee_name | department | city     | salary   | joining_date | experience | age  | gender | employment_type | skills     | email           | manager_id |
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+------------+-----------------+------------+
+|           2 | Priya Verma   | HR         | Bhopal   | 45000.00 | 2021-08-20   |          4 |   27 | Female | FULL_TIME       | python,sql | NULL            | M102       |
+|           3 | Rahul Singh   | Finance    | Jabalpur | 60000.00 | 2022-03-15   |          3 |   26 | Male   | CONTRACT        | sql,aws    | rahul@gmail.com | NULL       |
+|           5 | Vikas Patel   | Sales      | Mumbai   | 35000.00 | 2024-01-05   |          2 |   24 | Male   | PART_TIME       | python     | NULL            | NULL       |
+|           8 | Anjali Mishra | Finance    | Indore   | 40000.00 | 2022-11-30   |          2 |   23 | Female | CONTRACT        | sql        | NULL            | M104       |
+|          12 | Kavita Das    | Finance    | Bhopal   | 95000.00 | 2021-12-01   |          5 |   31 | Female | FULL_TIME       | sql,aws    | NULL            | M104       |
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+------------+-----------------+------------+
+5 rows in set (0.01 sec)
+
+
+
+Find employees whose name starts with S OR contains a, department is IT or Finance, salary is between ₹40,000 and ₹90,000, and experience is at least 3 years.
+mysql> select * from employees where employee_name like 's%' or employee_name like 'a%' and department in ('IT','Finance') and salary between 40000 and 90000 and experience>=3;
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary   | joining_date | experience | age  | gender | employment_type | skills           | email           | manager_id |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+-----------------+------------+
+|           1 | Amit Sharma   | IT         | Indore | 75000.00 | 2020-05-12   |          5 |   28 | Male   | FULL_TIME       | java,sql         | amit@gmail.com  | M101       |
+|          10 | Sneha Joshi   | Marketing  | Delhi  | 30000.00 | 2023-04-25   |          1 |   22 | Female | INTERN          | python,angularjs | sneha@gmail.com | NULL       |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+------------------+-----------------+------------+
+2 rows in set (0.00 sec)
+
+
+
+Find employees who joined between '2022-01-01' and '2025-12-31', are not from Mumbai or Bhopal, salary is greater than ₹50,000, and have JAVA in their skills.
+mysql> select * from employees where joining_date between '2022-01-01' and '2025-12-31' and city not in ('Mumbai','Bhopal') and salary>50000 and skills like '%java%';
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com | M103       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+2 rows in set (0.00 sec)
+
+
+Find employees who are FULL_TIME, joined after '2023-01-01', have salary greater than ₹60,000, and have either JAVA + SQL or PYTHON + REACT skills.
+select * from employees where employment_type='FULL_TIME' and joining_date>'2023-01-01' and salary>60000 and ((skills like '%java%' and skills like '%sql%') or (skills like '%python%' and  skills like '%react%'));
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com | M103       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+2 rows in set (0.00 sec)
+
+
+   
+Find employees from IT, Finance, or Development whose salary is between ₹45,000 and ₹90,000, experience is greater than 3 years, email is NOT NULL, and manager_id is NOT NULL.
+
+select * from employees where department in ('IT','Finance','Development') and salary between 45000 and 90000 and experience >3 and email is not NULL and manager_id is not NULL;
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary   | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           1 | Amit Sharma   | IT         | Indore | 75000.00 | 2020-05-12   |          5 |   28 | Male   | FULL_TIME       | java,sql        | amit@gmail.com  | M101       |
+|           4 | Neha Gupta    | IT         | Indore | 90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           9 | Karan Mehta   | IT         | Mumbai | 85000.00 | 2019-09-14   |          8 |   33 | Male   | FULL_TIME       | java,python,aws | karan@gmail.com | M101       |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+3 rows in set (0.00 sec)
+Find employees whose joining date is after '2023-01-01', department is not HR, salary is greater than ₹50,000 OR experience is greater than 6 years, and city is not Mumbai.
+select * from employees where joining_date>'2023-01-01' and department!='HR' and (salary >50000 or experience>6) and city!='Mumbai';
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com | M103       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+2 rows in set (0.00 sec)
+
+Find employees whose name starts with A or M, gender is FEMALE, employment type is FULL_TIME, salary is greater than ₹45,000, and email is NOT NULL.
+mysql> select * from employees where employee_name like 'a%' or employee_name like 'm%' and gender='FEMALE' and employment_type="FULL_TIME" and salary>45000 and  email is not NULL;
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+----------------+-----------------+------------+
+| employee_id | employee_name | department | city     | salary   | joining_date | experience | age  | gender | employment_type | skills         | email           | manager_id |
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+----------------+-----------------+------------+
+|           1 | Amit Sharma   | IT         | Indore   | 75000.00 | 2020-05-12   |          5 |   28 | Male   | FULL_TIME       | java,sql       | amit@gmail.com  | M101       |
+|           8 | Anjali Mishra | Finance    | Indore   | 40000.00 | 2022-11-30   |          2 |   23 | Female | CONTRACT        | sql            | NULL            | M104       |
+|          11 | Arjun Rao     | HR         | Jabalpur | 70000.00 | 2026-01-10   |          4 |   29 | Male   | CONTRACT        | python,sql,aws | arjun@gmail.com | M102       |
++-------------+---------------+------------+----------+----------+--------------+------------+------+--------+-----------------+----------------+-----------------+------------+
+3 rows in set (0.00 sec)
+Find employees who have JAVA or SPRING in their skills, joined after '2022-01-01', salary is NOT between ₹40,000 and ₹70,000, and manager_id is NOT NULL.
+mysql> select * from employees where skills like '%java%' or skills like'%spring%' and joining_date>'2022-01-01' and salary not between 40000 and 70000 and manager_id is NOT NULL;
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+------------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email            | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+------------------+------------+
+|           1 | Amit Sharma   | IT         | Indore |  75000.00 | 2020-05-12   |          5 |   28 | Male   | FULL_TIME       | java,sql        | amit@gmail.com   | M101       |
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com   | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com  | M103       |
+|           9 | Karan Mehta   | IT         | Mumbai |  85000.00 | 2019-09-14   |          8 |   33 | Male   | FULL_TIME       | java,python,aws | karan@gmail.com  | M101       |
+|          13 | Manish Kumar  | IT         | Indore |  25000.00 | 2024-09-12   |          0 |   21 | Male   | PART_TIME       | java            | manish@gmail.com | NULL       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+------------------+------------+
+5 rows in set (0.00 sec)
+
+Find employees from Indore, Pune, or Delhi whose joining date is between '2023-01-01' and '2026-12-31', salary is between ₹40,000 and ₹1,00,000, experience is greater than 2 years, and either email or manager_id is NULL.
+select * from employees where city in ('Indore','Pune','Delhi') and joining_date between '2023-01-01' and '2026-12-31'and salary between 40000 and 100000 and experience>2 and (email is Null or manager_id is NULL);
+Empty set (0.01 sec)
+
+Find employees belonging to IT or Development, whose name contains a, skills contain JAVA or PYTHON, salary is greater than ₹50,000, joining date is after '2023-01-01', and email is NOT NULL.
+mysql> select * from employees where department in ('IT','Development') and  employee_name like '%a%' and (skills like '%java%' or skills  like '%python%') and salary>50000 and joining_date>'2023-01-01' and email is not NULL;
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+| employee_id | employee_name | department | city   | salary    | joining_date | experience | age  | gender | employment_type | skills          | email           | manager_id |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore |  90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com  | M101       |
+|           7 | Rohit Yadav   | IT         | Delhi  | 120000.00 | 2025-07-22   |          7 |   32 | Male   | FULL_TIME       | java,sql,aws    | rohit@gmail.com | M103       |
++-------------+---------------+------------+--------+-----------+--------------+------------+------+--------+-----------------+-----------------+-----------------+------------+
+2 rows in set (0.00 sec)
+
+Find employees whose department is IT, Finance, or Development, city is not Mumbai or Bhopal, salary is between ₹40,000 and ₹90,000, experience is greater than 3 years, skills contain SQL, and manager_id is NOT NULL. Display the result ordered by salary in descending order.
+select * from employees where department in ('IT','Finance','Development') and city not in ('Mumbai','Bhopal') and salary between 40000 and 90000   and experience>3 and skills like '%SQL%' and manager_id is not null order by salary desc;
+
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+| employee_id | employee_name | department | city   | salary   | joining_date | experience | age  | gender | employment_type | skills          | email          | manager_id |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore | 90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com | M101       |
+|           1 | Amit Sharma   | IT         | Indore | 75000.00 | 2020-05-12   |          5 |   28 | Male   | FULL_TIME       | java,sql        | amit@gmail.com | M101       |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+2 rows in set (0.03 sec)
+Find employees whose name starts with S OR contains a, department is IT or Finance, joining date is between '2023-01-01' and '2026-12-31', salary is between ₹40,000 and ₹1,00,000, experie nce is greater than 2 years, email is NOT NULL, manager_id is NOT NULL, skills contain JAVA or PYTHON, and city is Indore, Pune, or Delhi. Display the result first by department ascending and then by salary descending.
+
+
+mysql> select * from employees where (employee_name like 's%' or employee_name  like '%a%' )and Department in ('IT','Finance') and joining_date between '2023-01-01' and '2026-12-31' and salary between 40000 and 100000 and experience>2 and email is Not Null and manager_id is not NUll and (skills like "%java%" or skills like "%python%") and city in ('Indore','Pune','Delhi') order by department asc,salary desc;
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+| employee_id | employee_name | department | city   | salary   | joining_date | experience | age  | gender | employment_type | skills          | email          | manager_id |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+|           4 | Neha Gupta    | IT         | Indore | 90000.00 | 2023-06-10   |          6 |   30 | Female | FULL_TIME       | java,python,sql | neha@gmail.com | M101       |
++-------------+---------------+------------+--------+----------+--------------+------------+------+--------+-----------------+-----------------+----------------+------------+
+1 row in set (0.04 sec)

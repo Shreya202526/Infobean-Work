@@ -1,0 +1,489 @@
+Assignment 1 — Employee Management System
+
+Create an Employee Management System database and design tables that cover the MySQL data types taught so far.
+
+Use all the following data types at least once.
+
+TINYINT, SMALLINT, MEDIUMINT, INT, BIGINT, DECIMAL, FLOAT, DOUBLE, CHAR, VARCHAR, TINYTEXT, TEXT, MEDIUMTEXT, LONGTEXT, ENUM,
+SET, DATE, TIME, DATETIME, TIMESTAMP, YEAR, BOOLEAN
+
+Also use:
+
+PRIMARY KEY
+AUTO_INCREMENT
+UNSIGNED
+DEFAULT CURRENT_TIMESTAMP
+ON UPDATE CURRENT_TIMESTAMP
+
+mysql> create database 1Assigment3;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> use 1Assigment3;
+Database changed
+
+
+create table employees(
+    employee_id INT PRIMARY KEY AUTO_INCREMENT,
+    employee_code CHAR(6),
+    employee_name VARCHAR(30),
+    age TINYINT unsigned,
+    number_of_children SMALLINT unsigned,
+    experience_months MEDIUMINT unsigned,
+    salary DECIMAL(10,2),
+    performance_score Float,
+    productivity_score DOUBLE,
+    department_id INT,
+    employee_status ENUM('ACTIVE','INACTIVE','ON_LEAVE','RESIGNED'),
+    skills SET('java','python','react','aws','mysql'),
+    gender ENUM('Female','Male'),
+    date_of_birth DATE, 
+    joining_date DATE,
+    login_time TIME,
+    interview_datetime DATETIME,
+    birth_year YEAR,
+    is_active Boolean DEFAULT True,
+    short_note TINYTEXT,
+    employee_description TEXT,
+    training_history MEDIUMTEXT,
+    employee_profile LONGTEXT,
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp Default CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP
+
+);
+
+
+
+
+Part 1 — Create Database
+
+Create a database named:
+
+employee_management
+
+mysql> create database employee_management;
+Query OK, 1 row affected (0.04 sec)
+
+
+Select the database.
+
+mysql> use employee_management;
+Database changed
+
+
+Part 2 — Create employees Table
+
+Create a table named:
+
+employees
+
+Use the following columns:
+
+# Column Name Requirement
+1 employee_id Employee unique ID; PRIMARY KEY + AUTO_INCREMENT
+2 employee_code Fixed-length employee code
+3 employee_name Employee full name
+4 age Employee age; should not allow negative values
+5 number_of_children Number of children
+6 experience_months Total experience in months
+7 salary Employee annual salary with exact decimal precision
+8 performance_score Employee performance score with approximate decimal value
+9 productivity_score Higher-precision approximate decimal value
+10 department_id Department identification number
+11 employee_status Employment status from predefined values
+12 skills Employee can have multiple skills from predefined values
+13 gender Employee gender from predefined values
+14 date_of_birth Employee date of birth
+15 joining_date Date employee joined company
+16 login_time Daily office login time
+17 interview_datetime Date and time of employee interview
+18 birth_year Employee birth year
+19 is_active Whether employee is currently active
+20 short_note Very small text information
+21 employee_description Employee description
+22 training_history Larger training-related text
+23 employee_profile Very large employee information
+24 created_at Automatically store record creation date/time
+25 updated_at Automatically update when record is modified
+
+Important
+
+You have to decide the appropriate data type for every column.
+
+Do not blindly use VARCHAR everywhere.
+
+For example:
+
+"Employee can have multiple skills from a predefined list."
+
+You should decide which MySQL datatype is appropriate.
+
+
+
+
+create table employees(
+    employee_id INT PRIMARY KEY AUTO_INCREMENT,
+    employee_code CHAR(6),
+    employee_name VARCHAR(30),
+    age TINYINT unsigned,
+    number_of_children SMALLINT unsigned,
+    experience_months MEDIUMINT unsigned,
+    salary DECIMAL(10,2),
+    performance_score Float,
+    productivity_score DOUBLE,
+    department_id INT,
+    employee_status ENUM('ACTIVE','INACTIVE','ON_LEAVE','RESIGNED'),
+    skills SET('java','python','react','aws','mysql'),
+    gender ENUM('Female','Male'),
+    date_of_birth DATE, 
+    joining_date DATE,
+    login_time TIME,
+    interview_datetime DATETIME,
+    birth_year YEAR,
+    is_active Boolean DEFAULT True,
+    short_note TINYTEXT,
+    employee_description TEXT,
+    training_history MEDIUMTEXT,
+    employee_profile LONGTEXT,
+    created_at timestamp DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp Default CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP
+
+);
+
+Part 3 — Insert Data
+
+Insert at least 15 employees.
+
+Your data must satisfy the following requirements:
+
+Employee ID
+
+Do not manually provide employee_id.
+
+Let AUTO_INCREMENT generate it.
+
+Employee Code
+
+Use fixed-length codes such as:
+
+EMP001
+EMP002
+EMP003
+Age
+
+Use different realistic ages.
+
+Include employees between approximately 22–55 years.
+
+Numeric Data
+
+Use different values for:
+
+Number of children
+Experience in months
+Salary
+Performance score
+Productivity score
+
+Include decimal salary values such as:
+
+52500.50
+78500.75
+125000.25
+Employee Status
+
+Use all predefined statuses that you decide while creating the ENUM.
+
+For example:
+
+ACTIVE
+INACTIVE
+ON_LEAVE
+RESIGNED
+Skills
+
+Use multiple combinations.
+
+For example:
+
+JAVA
+PYTHON,MYSQL
+JAVA,MYSQL
+PYTHON,REACT,AWS
+JAVA,PYTHON,MYSQL
+Gender
+
+Use all values defined in your ENUM.
+
+Dates
+
+Use different:
+
+Birth dates
+Joining dates
+Time
+
+Use different employee login times.
+
+Date + Time
+
+Insert different interview date/time values.
+
+Year
+
+Use different birth years.
+
+Boolean
+
+Insert both:
+
+TRUE
+FALSE
+Text
+
+Provide different values for:
+
+Short note
+Employee description
+Training history
+Employee profile
+
+Part 4 — TIMESTAMP Requirement
+
+For created_at:
+
+The employee creation date and time should automatically be captured by MySQL.
+
+For updated_at:
+
+The employee modification date and time should automatically change whenever the employee record is updated.
+
+Then:
+
+Insert an employee.
+Check created_at and updated_at.
+Update the employee's name.
+Check both timestamps again.
+Verify that created_at remains unchanged.
+Verify that updated_at changes.
+
+This follows the timestamp behavior covered in your notes.
+
+insert into employees (employee_code,employee_name,age,number_of_children,experience_months,Salary,performance_score,productivity_score,department_id,employee_status,skills,gender,date_of_birth,joining_date,login_time,interview_datetime,birth_year,is_active,short_note,employee_description,training_history,employee_profile) values(
+    'EMP001','Shreya Srivastav',23,2,5,52500.0,4.5,6.0,101,'ACTIVE','JAVA,PYTHON','Female','2005-08-25','2023-01-15','09:30:40',' 2026-10-22 13:00:00','2005',1,'junior developer','Python AI developer ','Completed Python and AI training','I am Shreya srivastav i have completed my BCA from Govt holkar Science College i am hardworking and puntual');
+
+
+
+
+
+
+
+
+Part 5 — DDL Operations
+
+After creating and inserting data into employees, perform the following operations.
+
+ALTER TABLE
+Add a column:
+phone_number
+Add a column:
+email
+Modify the size of employee_name.
+Modify the size of employee_code.
+Rename short_note to:
+employee_note
+Drop the email column.
+Drop the phone_number column.
+AUTO_INCREMENT using ALTER
+
+Create another table:
+
+employee_documents
+
+Initially create document_id as a normal integer column.
+
+mysql> create table employee_documents(document_id INT);
+Query OK, 0 rows affected (0.04 sec)
+
+
+Then use ALTER TABLE to make document_id an AUTO_INCREMENT column.
+
+
+mysql> alter table employee_documents modify column document_id INT  PRIMARY KEY AUTO_INCREMENT;
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+CREATE TABLE AS SELECT
+
+Create:
+
+employee_backup
+
+using the existing employees table.
+
+Copy the employee data into it.
+  
+mysql> create table employee_backup as select * from employees;
+Query OK, 15 rows affected (0.06 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+
+TRUNCATE
+
+Create:
+
+employee_test
+
+Insert some records.
+
+Then:
+
+Display the records.
+TRUNCATE the table.
+Display the records again.
+Verify that the table still exists.
+DROP
+
+Finally:
+
+Drop employee_test.
+Drop employee_documents.
+Verify the tables using SHOW TABLES.
+Part 6 — Verification
+
+Execute:
+
+SHOW DATABASES;
+SHOW TABLES;
+DESC employees;
+SHOW CREATE TABLE employees;
+
+Then verify that your employees table contains all the required data types.
+
+
+
+
+
+
+
+
+
+
+ INSERT INTO employees
+    -> (employee_code, employee_name, age, number_of_children, experience_months, salary, performance_score, productivity_score, department_id, employee_status, skills, gender, date_of_birth, joining_date, login_time, interview_datetime, birth_year, is_active, short_note, employee_description, training_history, employee_profile)
+    -> VALUES
+    -> ('EMP002', 'Anshika Sharma', 25, 0, 24, 78500.75, 4.2, 8.65, 102, 'ACTIVE', 'JAVA,MYSQL', 'Female', '2001-03-15', '2024-01-10', '09:15:20', '2026-10-22 10:00:00', 2001, TRUE, 'Software developer', 'Java backend developer', 'Completed Java and SQL training', 'BCA graduate with experience in backend development'),
+    ->
+    -> ('EMP003', 'Rahul Verma', 28, 1, 48, 92500.50, 4.7, 9.25, 103, 'ACTIVE', 'PYTHON,MYSQL,AWS', 'Male', '1998-07-12', '2022-05-16', '09:05:30', '2026-10-23 11:30:00', 1998, TRUE, 'Python developer', 'Python API developer', 'Completed Python, Django and AWS training', 'Experienced developer specializing in Python applications'),
+    ->
+    -> ('EMP004', 'Priya Patel', 24, 0, 12, 52500.50, 3.9, 7.85, 101, 'ON_LEAVE', 'JAVA,REACT', 'Female', '2002-02-20', '2025-02-01', '09:25:10', '2026-10-24 12:00:00', 2002, FALSE, 'Frontend developer', 'React frontend developer', 'Completed HTML, CSS and React training', 'Frontend developer interested in creating responsive web applications'),
+    ->
+    -> ('EMP005', 'Amit Joshi', 32, 2, 84, 125000.25, 4.8, 9.75, 104, 'ACTIVE', 'JAVA,PYTHON,MYSQL', 'Male', '1994-11-05', '2019-06-10', '08:55:40', '2026-10-25 14:00:00', 1994, TRUE, 'Senior developer', 'Senior software engineer', 'Completed advanced Java and system design training', 'Senior developer with experience in software architecture'),
+    ->
+    -> ('EMP006', 'Neha Gupta', 27, 1, 36, 68000.00, 4.1, 8.20, 102, 'INACTIVE', 'PYTHON,MYSQL', 'Female', '1999-05-18', '2023-04-12', '09:20:00', '2026-10-26 09:30:00', 1999, FALSE, 'Data analyst', 'Python data analyst', 'Completed Python, SQL and Excel training', 'Data analyst skilled in data cleaning and reporting'),
+    -> ('EMP007', 'Vikas Singh', 35, 3, 120, 145000.75, 4.9, 9.90, 103, 'ACTIVE', 'JAVA,AWS,MYSQL', 'Male', '1991-08-22', '2016-03-15', '08:45:15', '2026-10-27 10:15:00', 1991, TRUE, 'Team leader', 'Technical team leader', 'Completed cloud computing and leadership training', 'Technical leader with extensive software development experience'),
+    ->
+    -> ('EMP008', 'Pooja Mishra', 26, 0, 30, 59500.50, 4.3, 8.45, 101, 'RESIGNED', 'PYTHON,REACT', 'Female', '2000-01-10', '2023-08-01', '09:10:30', '2026-10-28 11:00:00', 2000, FALSE, 'Web developer', 'Full stack developer', 'Completed Python and React training', 'Developer experienced in building web applications'),
+    ->
+    -> ('EMP009', 'Rohit Jain', 29, 2, 60, 110000.00, 4.6, 9.15, 104, 'ACTIVE', 'JAVA,PYTHON,AWS', 'Male', '1997-04-25', '2021-07-19', '09:00:00', '2026-10-29 13:30:00', 1997, TRUE, 'Cloud engineer', 'Cloud application developer', 'Completed AWS certification training', 'Software engineer specializing in cloud applications'),
+    ->
+    -> ('EMP010', 'Kavita Rao', 31, 1, 72, 98000.25, 4.4, 8.95, 102, 'ACTIVE', 'PYTHON,MYSQL,REACT', 'Female', '1995-09-14', '2020-11-02', '09:12:45', '2026-10-30 15:00:00', 1995, TRUE, 'Full stack developer', 'Full stack application developer', 'Completed Python, MySQL and React training', 'Full stack developer experienced in database-driven applications'),
+    ->
+    -> ('EMP011', 'Suresh Yadav', 42, 2, 180, 175000.50, 4.9, 9.85, 103, 'ON_LEAVE', 'JAVA,MYSQL,AWS', 'Male', '1984-06-08', '2011-01-17', '08:40:20', '2026-10-31 10:45:00', 1984, FALSE, 'Project manager', 'Senior technical project manager', 'Completed project management and cloud training', 'Project manager with extensive experience in software delivery'),
+    ->
+    -> ('EMP012', 'Meena Kulkarni', 23, 0, 8, 48000.75, 3.8, 7.65, 101, 'ACTIVE', 'PYTHON,MYSQL', 'Female', '2003-12-02', '2026-02-10', '09:30:00', '2026-11-02 09:00:00', 2003, TRUE, 'Junior developer', 'Python junior developer', 'Completed Python fundamentals and SQL training', 'Recent graduate beginning a career in software development'),
+    ->
+    -> ('EMP013', 'Deepak Tiwari', 38, 2, 144, 132500.00, 4.7, 9.40, 104, 'ACTIVE', 'JAVA,PYTHON,MYSQL', 'Male', '1988-10-19', '2014-09-22', '08:50:35', '2026-11-03 12:30:00', 1988, TRUE, 'Senior engineer', 'Senior software engineer', 'Completed advanced programming and database training', 'Senior engineer experienced in enterprise software'),
+    ->
+    -> ('EMP014', 'Ritu Saxena', 30, 1, 66, 87500.50, 4.5, 8.80, 102, 'INACTIVE', 'PYTHON,REACT,AWS', 'Female', '1996-02-11', '2021-12-06', '09:18:20', '2026-11-04 14:15:00', 1996, FALSE, 'Application developer', 'Cloud application developer', 'Completed React and AWS training', 'Application developer experienced in frontend and cloud technologies'),
+    ->
+    -> ('EMP015', 'Manish Chouhan', 45, 3, 240, 195000.75, 4.8, 9.95, 103, 'ACTIVE', 'JAVA,PYTHON,MYSQL,REACT,AWS', 'Male', '1981-05-27', '2006-08-14', '08:35:10', '2026-11-05 16:00:00', 1981, TRUE, 'Technical architect', 'Senior technical architect', 'Completed advanced architecture and cloud training', 'Technical architect with extensive experience designing enterprise systems');
+Query OK, 14 rows affected (0.03 sec)
+Records: 14  Duplicates: 0  Warnings: 0
+
+
+mysql> select * from employees;
++-------------+---------------+------------------+------+--------------------+-------------------+-----------+-------------------+--------------------+---------------+-----------------+-----------------------------+--------+---------------+--------------+------------+---------------------+------------+-----------+-----------------------+----------------------------------+------------------------------------------------------+-------------------------------------------------------------------------------------------------------------+---------------------+---------------------+
+| employee_id | employee_code | employee_name    | age  | number_of_children | experience_months | salary    | performance_score | productivity_score | department_id | employee_status | skills                      | gender | date_of_birth | joining_date | login_time | interview_datetime  | birth_year | is_active | short_note            | employee_description             | training_history                                     | employee_profile                                                                                            | created_at          | updated_at          |
++-------------+---------------+------------------+------+--------------------+-------------------+-----------+-------------------+--------------------+---------------+-----------------+-----------------------------+--------+---------------+--------------+------------+---------------------+------------+-----------+-----------------------+----------------------------------+------------------------------------------------------+-------------------------------------------------------------------------------------------------------------+---------------------+---------------------+
+|           1 | EMP001        | Shreya Srivastav |   23 |                  2 |                 5 |  52500.00 |               4.5 |                  6 |           101 | ACTIVE          | java,python                 | Female | 2005-08-25    | 2023-01-15   | 09:30:40   | 2026-10-22 13:00:00 |       2005 |         1 | junior developer      | Python AI developer              | Completed Python and AI training                     | I am Shreya srivastav i have completed my BCA from Govt holkar Science College i am hardworking and puntual | 2026-10-20 16:36:22 | 2026-10-20 16:36:22 |
+|           2 | EMP002        | Anshika Sharma   |   25 |                  0 |                24 |  78500.75 |               4.2 |               8.65 |           102 | ACTIVE          | java,mysql                  | Female | 2001-03-15    | 2024-01-10   | 09:15:20   | 2026-10-22 10:00:00 |       2001 |         1 | Software developer    | Java backend developer           | Completed Java and SQL training                      | BCA graduate with experience in backend development                                                         | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|           3 | EMP003        | Rahul Verma      |   28 |                  1 |                48 |  92500.50 |               4.7 |               9.25 |           103 | ACTIVE          | python,aws,mysql            | Male   | 1998-07-12    | 2022-05-16   | 09:05:30   | 2026-10-23 11:30:00 |       1998 |         1 | Python developer      | Python API developer             | Completed Python, Django and AWS training            | Experienced developer specializing in Python applications                                                   | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|           4 | EMP004        | Priya Patel      |   24 |                  0 |                12 |  52500.50 |               3.9 |               7.85 |           101 | ON_LEAVE        | java,react                  | Female | 2002-02-20    | 2025-02-01   | 09:25:10   | 2026-10-24 12:00:00 |       2002 |         0 | Frontend developer    | React frontend developer         | Completed HTML, CSS and React training               | Frontend developer interested in creating responsive web applications                                       | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|           5 | EMP005        | Amit Joshi       |   32 |                  2 |                84 | 125000.25 |               4.8 |               9.75 |           104 | ACTIVE          | java,python,mysql           | Male   | 1994-11-05    | 2019-06-10   | 08:55:40   | 2026-10-25 14:00:00 |       1994 |         1 | Senior developer      | Senior software engineer         | Completed advanced Java and system design training   | Senior developer with experience in software architecture                                                   | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|           6 | EMP006        | Neha Gupta       |   27 |                  1 |                36 |  68000.00 |               4.1 |                8.2 |           102 | INACTIVE        | python,mysql                | Female | 1999-05-18    | 2023-04-12   | 09:20:00   | 2026-10-26 09:30:00 |       1999 |         0 | Data analyst          | Python data analyst              | Completed Python, SQL and Excel training             | Data analyst skilled in data cleaning and reporting                                                         | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|           7 | EMP007        | Vikas Singh      |   35 |                  3 |               120 | 145000.75 |               4.9 |                9.9 |           103 | ACTIVE          | java,aws,mysql              | Male   | 1991-08-22    | 2016-03-15   | 08:45:15   | 2026-10-27 10:15:00 |       1991 |         1 | Team leader           | Technical team leader            | Completed cloud computing and leadership training    | Technical leader with extensive software development experience                                             | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|           8 | EMP008        | Pooja Mishra     |   26 |                  0 |                30 |  59500.50 |               4.3 |               8.45 |           101 | RESIGNED        | python,react                | Female | 2000-01-10    | 2023-08-01   | 09:10:30   | 2026-10-28 11:00:00 |       2000 |         0 | Web developer         | Full stack developer             | Completed Python and React training                  | Developer experienced in building web applications                                                          | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|           9 | EMP009        | Rohit Jain       |   29 |                  2 |                60 | 110000.00 |               4.6 |               9.15 |           104 | ACTIVE          | java,python,aws             | Male   | 1997-04-25    | 2021-07-19   | 09:00:00   | 2026-10-29 13:30:00 |       1997 |         1 | Cloud engineer        | Cloud application developer      | Completed AWS certification training                 | Software engineer specializing in cloud applications                                                        | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|          10 | EMP010        | Kavita Rao       |   31 |                  1 |                72 |  98000.25 |               4.4 |               8.95 |           102 | ACTIVE          | python,react,mysql          | Female | 1995-09-14    | 2020-11-02   | 09:12:45   | 2026-10-30 15:00:00 |       1995 |         1 | Full stack developer  | Full stack application developer | Completed Python, MySQL and React training           | Full stack developer experienced in database-driven applications                                            | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|          11 | EMP011        | Suresh Yadav     |   42 |                  2 |               180 | 175000.50 |               4.9 |               9.85 |           103 | ON_LEAVE        | java,aws,mysql              | Male   | 1984-06-08    | 2011-01-17   | 08:40:20   | 2026-10-31 10:45:00 |       1984 |         0 | Project manager       | Senior technical project manager | Completed project management and cloud training      | Project manager with extensive experience in software delivery                                              | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|          12 | EMP012        | Meena Kulkarni   |   23 |                  0 |                 8 |  48000.75 |               3.8 |               7.65 |           101 | ACTIVE          | python,mysql                | Female | 2003-12-02    | 2026-02-10   | 09:30:00   | 2026-11-02 09:00:00 |       2003 |         1 | Junior developer      | Python junior developer          | Completed Python fundamentals and SQL training       | Recent graduate beginning a career in software development                                                  | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|          13 | EMP013        | Deepak Tiwari    |   38 |                  2 |               144 | 132500.00 |               4.7 |                9.4 |           104 | ACTIVE          | java,python,mysql           | Male   | 1988-10-19    | 2014-09-22   | 08:50:35   | 2026-11-03 12:30:00 |       1988 |         1 | Senior engineer       | Senior software engineer         | Completed advanced programming and database training | Senior engineer experienced in enterprise software                                                          | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|          14 | EMP014        | Ritu Saxena      |   30 |                  1 |                66 |  87500.50 |               4.5 |                8.8 |           102 | INACTIVE        | python,react,aws            | Female | 1996-02-11    | 2021-12-06   | 09:18:20   | 2026-11-04 14:15:00 |       1996 |         0 | Application developer | Cloud application developer      | Completed React and AWS training                     | Application developer experienced in frontend and cloud technologies                                        | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
+|          15 | EMP015        | Manish Chouhan   |   45 |                  3 |               240 | 195000.75 |               4.8 |               9.95 |           103 | ACTIVE          | java,python,react,aws,mysql | Male   | 1981-05-27    | 2006-08-14   | 08:35:10   | 2026-11-05 16:00:00 |       1981 |         1 | Technical architect   | Senior technical architect       | Completed advanced architecture and cloud training   | Technical architect with extensive experience designing enterprise systems                                  | 2026-10-20 16:47:28 | 2026-10-20 16:47:28 |
++-------------+---------------+------------------+------+--------------------+-------------------+-----------+-------------------+--------------------+---------------+-----------------+-----------------------------+--------+---------------+--------------+------------+---------------------+------------+-----------+-----------------------+----------------------------------+------------------------------------------------------+-------------------------------------------------------------------------------------------------------------+---------------------+---------------------+
+15 rows in set (0.00 sec)
+
+mysql> alter table employees add column email VARCHAR(20);
+Query OK, 0 rows affected (0.13 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table employees add column mobile_no VARCHAR(20);
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+mysql> alter table employees modify column employee_name VARCHAR(40);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table employees modify column employee_code CHAR(8);
+Query OK, 15 rows affected (0.11 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> desc employees;
++----------------------+-------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| Field                | Type                                            | Null | Key | Default           | Extra                                         |
++----------------------+-------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+| employee_id          | int                                             | NO   | PRI | NULL              | auto_increment                                |
+| employee_code        | char(8)                                         | YES  |     | NULL              |                                               |
+| employee_name        | varchar(40)                                     | YES  |     | NULL              |                                               |
+| age                  | tinyint unsigned                                | YES  |     | NULL              |                                               |
+| number_of_children   | smallint unsigned                               | YES  |     | NULL              |                                               |
+| experience_months    | mediumint unsigned                              | YES  |     | NULL              |                                               |
+| salary               | decimal(10,2)                                   | YES  |     | NULL              |                                               |
+| performance_score    | float                                           | YES  |     | NULL              |                                               |
+| productivity_score   | double                                          | YES  |     | NULL              |                                               |
+| department_id        | int                                             | YES  |     | NULL              |                                               |
+| employee_status      | enum('ACTIVE','INACTIVE','ON_LEAVE','RESIGNED') | YES  |     | NULL              |                                               |
+| skills               | set('java','python','react','aws','mysql')      | YES  |     | NULL              |                                               |
+| gender               | enum('Female','Male')                           | YES  |     | NULL              |                                               |
+| date_of_birth        | date                                            | YES  |     | NULL              |                                               |
+| joining_date         | date                                            | YES  |     | NULL              |                                               |
+| login_time           | time                                            | YES  |     | NULL              |                                               |
+| interview_datetime   | datetime                                        | YES  |     | NULL              |                                               |
+| birth_year           | year                                            | YES  |     | NULL              |                                               |
+| is_active            | tinyint(1)                                      | YES  |     | 1                 |                                               |
+| employee_note        | tinytext                                        | YES  |     | NULL              |                                               |
+| employee_description | text                                            | YES  |     | NULL              |                                               |
+| training_history     | mediumtext                                      | YES  |     | NULL              |                                               |
+| employee_profile     | longtext                                        | YES  |     | NULL              |                                               |
+| created_at           | timestamp                                       | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED                             |
+| updated_at           | timestamp                                       | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
+| email                | varchar(20)                                     | YES  |     | NULL              |                                               |
+| mobile_no            | varchar(20)                                     | YES  |     | NULL              |                                               |
++----------------------+-------------------------------------------------+------+-----+-------------------+-----------------------------------------------+
+27 rows in set (0.01 sec)
+
+
+mysql> alter table employees drop column email;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table employees drop column  mobile_no;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table employees  rename column short_note to employee_note;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+

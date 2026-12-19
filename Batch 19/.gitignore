@@ -1,0 +1,4 @@
+*.pyc
+__pycache__/
+.venv/
+Dictionary/Times of India_TOIDelhiBS-Delhi_20261024.pdf

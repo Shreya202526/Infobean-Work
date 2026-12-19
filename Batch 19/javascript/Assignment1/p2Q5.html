@@ -1,0 +1,51 @@
+<!-- 5. Find the Number of Unique Characters in a String
+
+Password Strength Analyzer
+
+A cybersecurity company checks password strength based on the number of unique characters present.
+
+Passwords containing more unique characters are considered more secure.
+
+Write a Python program to count the number of unique characters in a string.
+
+Input:
+
+```
+aabbccdde
+```
+
+Output:
+
+```
+5 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let words = prompt("Input : ")
+        let result= []
+        let count=0
+              for ( i = 0 ; i < words.length ; i++ ){
+                found=false
+                for ( j = 0 ; j < result.length ; j++ ){
+                  if (words[i]===result[j]){
+                           found=true
+                    }
+                }
+              
+                if (found===false){
+                    result.push(words[i])
+                }
+            }    
+
+              console.log("Result",result.join(" "))
+              console.log("Count",result.length)
+    </script>
+</body>
+</html>
+

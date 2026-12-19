@@ -1,0 +1,439 @@
+Assignment 1:
+
+ Employee Salary Analysis
+Use the following employees table to solve the questions below.
+
+NOTE:-use your friends names in the given table.
+Table: employees
+id name department job_role salary hire_date
+1 Alice HR       Manager       6000.00 2022-01-15
+2 Bob HR Recruiter 4000.00 2023-03-20
+3 Charlie IT Developer 5000.00 2022-07-25
+4 David IT Developer 5500.00 2021-12-05
+5 Eve IT Tester 4500.00 2023-06-10
+6 Frank IT Tester 4800.00 2023-09-12
+7 Grace Finance Analyst 5200.00 2021-11-18
+8 Hank Finance Analyst 5300.00 2022-04-30
+9 Ivy Finance Manager 7000.00 2023-08-14
+10 Jack HR Recruiter 4200.00 2022-10-05
+
+mysql> create table employees(id INT PRIMARY KEY AUTO_INCREMENT,name VARCHAR(20),department VARCHAR(30),job_role VARCHAR(20),salary DECIMAL(10,2),hire_date DATE);
+Query OK, 0 rows affected (0.14 sec)
+
+
+insert into employees(name,department,job_role,salary,hire_date) 
+values
+('Alice','HR','Manager',6000,'2022-01-15'),
+('Bob',' HR',' Recruiter', 4000.00,' 2023-03-20'),
+('Charlie', 'IT',' Developer ',5000.00 ,'2022-07-25'),
+('David','IT','Developer', 5500.00 ,'2021-12-05'),
+('Eve','IT','Tester', 4500.00 ,'2023-06-10'),
+('Frank', 'IT', 'Tester', 4800.00 ,'2023-09-12'),
+('Grace' ,'Finance', 'Analyst' ,5200.00 ,'2021-11-18'),
+('Hank', 'Finance', 'Analyst', 5300.00 ,'2022-04-30'),
+('Ivy', 'Finance', 'Manager', 7000.00 ,'2023-08-14'),
+('Jack',' HR', 'Recruiter', 4200.00 ,'2022-10-05');
+
+
+
+mysql> select * from employees;
++----+---------+------------+-----------+---------+------------+
+| id | name    | department | job_role  | salary  | hire_date  |
++----+---------+------------+-----------+---------+------------+
+|  1 | Alice   | HR         | Manager   | 6000.00 | 2022-01-15 |
+|  2 | Bob     | HR         | Recruiter | 4000.00 | 2023-03-20 |
+|  3 | Charlie | IT         | Developer | 5000.00 | 2022-07-25 |
+|  4 | David   | IT         | Developer | 5500.00 | 2021-12-05 |
+|  5 | Eve     | IT         | Tester    | 4500.00 | 2023-06-10 |
+|  6 | Frank   | IT         | Tester    | 4800.00 | 2023-09-12 |
+|  7 | Grace   | Finance    | Analyst   | 5200.00 | 2021-11-18 |
+|  8 | Hank    | Finance    | Analyst   | 5300.00 | 2022-04-30 |
+|  9 | Ivy     | Finance    | Manager   | 7000.00 | 2023-08-14 |
+| 10 | Jack    | HR         | Recruiter | 4200.00 | 2023-03-20 |
++----+---------+------------+-----------+---------+------------+
+10 rows in set (0.00 sec)
+
+
+Questions
+Find the total number of employees in each department.
+mysql> select department,count(*) from employees group by department;
++------------+----------+
+| department | count(*) |
++------------+----------+
+| HR         |        3 |
+| IT         |        4 |
+| Finance    |        3 |
++------------+----------+
+3 rows in set (0.01 sec)
+
+
+
+Find the average salary of employees in each job role.
+mysql> select job_role ,avg(salary) from employees group by job_role;
++-----------+-------------+
+| job_role  | avg(salary) |
++-----------+-------------+
+| Manager   | 6500.000000 |
+| Recruiter | 4100.000000 |
+| Developer | 5250.000000 |
+| Tester    | 4650.000000 |
+| Analyst   | 5250.000000 |
++-----------+-------------+
+5 rows in set (0.01 sec)
+
+
+
+Find the highest salary in the IT department.
+mysql> select * from employees where department='IT' order by salary desc limit 1;
++----+-------+------------+-----------+---------+------------+
+| id | name  | department | job_role  | salary  | hire_date  |
++----+-------+------------+-----------+---------+------------+
+|  4 | David | IT         | Developer | 5500.00 | 2021-12-05 |
++----+-------+------------+-----------+---------+------------+
+1 row in set (0.00 sec)
+
+
+Find the lowest salary among all employees.
+mysql> SELECT MIN(salary)
+    -> FROM employees;
++-------------+
+| MIN(salary) |
++-------------+
+|     4000.00 |
++-------------+
+1 row in set (0.01 sec)
+
+
+
+Count the number of employees who joined after January 1, 2023.
+ysql> select count(* )from employees where hire_date>'2023-01-01';
++-----------+
+| count(* ) |
++-----------+
+|         5 |
++-----------+
+1 row in set (0.00 sec)
+
+
+
+
+Find the total salary paid in each department.
+
+mysql> select department,sum(salary) from employees group by department;
++------------+-------------+
+| department | sum(salary) |
++------------+-------------+
+| HR         |    14200.00 |
+| IT         |    19800.00 |
+| Finance    |    17500.00 |
++------------+-------------+
+3 rows in set (0.04 sec)
+
+Find the job role that has the highest total salary payout.
+mysql> select job_role ,sum(salary)  as total from employees group by job_role order by total desc limit 1;
++----------+----------+
+| job_role | total    |
++----------+----------+
+| Manager  | 13000.00 |
++----------+----------+
+1 row in set (0.01 sec)
+
+Find the average salary of employees who joined after 2022.
+
+mysql>  select avg(salary) from employees where year(hire_date)>2022 ;
++-------------+
+| avg(salary) |
++-------------+
+| 4900.000000 |
++-------------+
+1 row in set (0.00 sec)
+
+Find departments where the total salary exceeds 10,000.
+mysql> SELECT department, SUM(salary) AS total_salary
+    -> FROM employees
+    -> GROUP BY department
+    -> HAVING SUM(salary) > 10000;
++------------+--------------+
+| department | total_salary |
++------------+--------------+
+| HR         |     14200.00 |
+| IT         |     19800.00 |
+| Finance    |     17500.00 |
++------------+--------------+
+3 rows in set (0.00 sec)
+
+
+Find the department with the highest number of employees.
+mysql>  select department ,count(*) as employee from employees group by department order by employee desc limit 1 ;
++------------+----------+
+| department | employee |
++------------+----------+
+| IT         |        4 |
++------------+----------+
+1 row in set (0.01 sec)
+
+ 
+
+
+
+2.
+Student Performance Analysis
+Use the following students table for the queries.
+
+NOTE: use your friends names in the given table.
+Table: students
+
+
+create table students(student_id int PRIMARY KEY AUTO_INCREMENT,name VARCHAR(20),class INT,subject VARCHAR(10),marks INT,exam_date DATE);
+
+
+mysql> insert into students(student_id ,name ,class ,subject ,marks ,exam_date)  values
+    ->
+    -> (1 ,'John', 10, 'Math' ,85 ,'2023-02-10'),
+    -> (2 ,'Alice', 10 ,'Science', 78 ,'2023-03-15'),
+    -> (3,'Bob', 9 ,'Math', 92 ,'2023-04-20'),
+    -> (4 ,'David',9 ,'Science', 80, '2023-05-25'),
+    -> (5, 'Eve', 10,'Math', 88 ,'2023-06-30'),
+    -> (6 ,'Frank' ,9 ,'Science', 75, '2023-07-10'),
+    -> (7, 'Grace', 10 ,'Math', 90, '2023-08-20'),
+    -> (8, 'Hank', 9, 'Math', 85 ,'2023-09-15'),
+    -> (9 ,'Ivy', 10, 'Science', 82 ,'2023-10-10'),
+    -> (10 ,'Jack', 9 ,'Science', 79 ,'2023-11-05');
+Query OK, 10 rows affected (0.06 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> select * from students;
++------------+-------+-------+---------+-------+------------+
+| student_id | name  | class | subject | marks | exam_date  |
++------------+-------+-------+---------+-------+------------+
+|          1 | John  |    10 | Math    |    85 | 2023-02-10 |
+|          2 | Alice |    10 | Science |    78 | 2023-03-15 |
+|          3 | Bob   |     9 | Math    |    92 | 2023-04-20 |
+|          4 | David |     9 | Science |    80 | 2023-05-25 |
+|          5 | Eve   |    10 | Math    |    88 | 2023-06-30 |
+|          6 | Frank |     9 | Science |    75 | 2023-07-10 |
+|          7 | Grace |    10 | Math    |    90 | 2023-08-20 |
+|          8 | Hank  |     9 | Math    |    85 | 2023-09-15 |
+|          9 | Ivy   |    10 | Science |    82 | 2023-10-10 |
+|         10 | Jack  |     9 | Science |    79 | 2023-11-05 |
++------------+-------+-------+---------+-------+------------+
+10 rows in set (0.00 sec)
+
+mysql>
+
+
+student_id name class subject marks exam_date
+1 John 10 Math 85 2023-02-10
+2 Alice 10 Science 78 2023-03-15
+3 Bob 9 Math 92 2023-04-20
+4 David 9 Science 80 2023-05-25
+5 Eve 10 Math 88 2023-06-30
+6 Frank 9 Science 75 2023-07-10
+7 Grace 10 Math 90 2023-08-20
+8 Hank 9 Math 85 2023-09-15
+9 Ivy 10 Science 82 2023-10-10
+10 Jack 9 Science 79 2023-11-05
+
+
+
+Questions
+Find the total number of students in each class.
+mysql> select class,count(*) from students group by class;
++-------+----------+
+| class | count(*) |
++-------+----------+
+|    10 |        5 |
+|     9 |        5 |
++-------+----------+
+2 rows in set (0.01 sec)
+Find the highest marks scored in Math.
+mysql> select * from students where subject='MATH' order by marks desc limit 1;
++------------+------+-------+---------+-------+------------+
+| student_id | name | class | subject | marks | exam_date  |
++------------+------+-------+---------+-------+------------+
+|          3 | Bob  |     9 | Math    |    92 | 2023-04-20 |
++------------+------+-------+---------+-------+------------+
+1 row in set (0.00 sec)
+
+Find the average marks in each subject.
+mysql> select subject,avg(marks) from students group by subject;
++---------+------------+
+| subject | avg(marks) |
++---------+------------+
+| Math    |    88.0000 |
+| Science |    78.8000 |
++---------+------------+
+2 rows in set (0.03 sec)
+
+Find the total number of students who scored above 80.
+mysql> select count(*) from students where marks>80;
++----------+
+| count(*) |
++----------+
+|        6 |
++----------+
+1 row in set (0.03 sec)
+
+
+Find the number of students who took the exam in each month.
+mysql> select month(exam_date) as Each_month ,count(*) as no_student from students group by Each_month order by Each_month;
++------------+------------+
+| Each_month | no_student |
++------------+------------+
+|          2 |          1 |
+|          3 |          1 |
+|          4 |          1 |
+|          5 |          1 |
+|          6 |          1 |
+|          7 |          1 |
+|          8 |          1 |
+|          9 |          1 |
+|         10 |          1 |
+|         11 |          1 |
++------------+------------+
+10 rows in set (0.07 sec)
+
+
+
+Find the subject where students scored the highest average marks.
+mysql> select subject , avg(marks) from students group by subject order by avg(marks) desc limit 1;
++---------+------------+
+| subject | avg(marks) |
++---------+------------+
+| Math    |    88.0000 |
++---------+------------+
+1 row in set (0.00 sec)
+
+Find the student who scored the lowest marks in Science.
+mysql> select * from students where subject='Science' order by marks asc limit 1;
++------------+-------+-------+---------+-------+------------+
+| student_id | name  | class | subject | marks | exam_date  |
++------------+-------+-------+---------+-------+------------+
+|          6 | Frank |     9 | Science |    75 | 2023-07-10 |
++------------+-------+-------+---------+-------+------------+
+1 row in set (0.01 sec)
+
+Find the number of students in each class who scored more than 85.
+mysql>  select class ,count(*) from students where marks>85 group by class;
++-------+----------+
+| class | count(*) |
++-------+----------+
+|     9 |        1 |
+|    10 |        2 |
++-------+----------+
+2 rows in set (0.00 sec)
+
+
+Find the average marks for each subject where the average is above 80.
+mysql> select subject,avg(marks) as average from students group by subject having average>80;
++---------+---------+
+| subject | average |
++---------+---------+
+| Math    | 88.0000 |
++---------+---------+
+1 row in set (0.01 sec)
+Find the student who scored the highest marks overall.
+mysql> select * from students order by marks desc limit 1;
++------------+------+-------+---------+-------+------------+
+| student_id | name | class | subject | marks | exam_date  |
++------------+------+-------+---------+-------+------------+
+|          3 | Bob  |     9 | Math    |    92 | 2023-04-20 |
++------------+------+-------+---------+-------+------------+
+1 row in set (0.00 sec)
+
+
+
+3.
+NOTE:USE TABLE from QNO 1:Table: employees
+
+Find the total number of employees in each department and display only those departments having more than 2 employees. (GROUP BY + HAVING)
+mysql> select department ,count(*) as no_of_employees  from employees group by department having no_of_employees>2;
++------------+-----------------+
+| department | no_of_employees |
++------------+-----------------+
+| HR         |               3 |
+| IT         |               4 |
+| Finance    |               3 |
++------------+-----------------+
+3 rows in set (0.01 sec)
+Find the total salary paid in each department and display the results in descending order of total salary. (GROUP BY + ORDER BY)
+mysql> select department ,sum(salary) from employees group by department order by sum(salary) desc;
++------------+-------------+
+| department | sum(salary) |
++------------+-------------+
+| IT         |    19800.00 |
+| Finance    |    17500.00 |
+| HR         |    14200.00 |
++------------+-------------+
+3 rows in set (0.00 sec)
+Find the job role that has the highest total salary payout, displaying only roles where total salary is above 10,000. (GROUP BY + HAVING + ORDER BY)
+mysql> select job_role,sum(salary) as total_salary from employees group by job_role  having total_salary>10000 order by total_salary desc limit 1;
++----------+--------------+
+| job_role | total_salary |
++----------+--------------+
+| Manager  |     13000.00 |
++----------+--------------+
+
+Find the average salary of employees who joined after 2022, displaying only job roles where the average salary is above 4500. (WHERE + GROUP BY + HAVING)
+mysql> select job_role ,avg(salary) from employees where year(hire_date)>2022 group by job_role having avg(salary)>4500;
++----------+-------------+
+| job_role | avg(salary) |
++----------+-------------+
+| Tester   | 4650.000000 |
+| Manager  | 7000.000000 |
++----------+-------------+
+2 rows in set (0.01 sec)
+Find departments where the total salary exceeds 10,000 and order the results in ascending order of department name. (GROUP BY + HAVING + ORDER BY)
+mysql> select department ,sum(salary) from employees group by department having sum(salary)>10000 order by  department ;
++------------+-------------+
+| department | sum(salary) |
++------------+-------------+
+| Finance    |    17500.00 |
+| HR         |    14200.00 |
+| IT         |    19800.00 |
++------------+-------------+
+3 rows in set (0.00 sec)
+4.
+
+Find the average marks in each subject and display only subjects where the average is above 80. (GROUP BY + HAVING)
+mysql> select subject ,avg(marks) from students group by subject having avg(marks)>80;
++---------+------------+
+| subject | avg(marks) |
++---------+------------+
+| Math    |    88.0000 |
++---------+------------+
+1 row in set (0.00 sec)
+
+Find the total number of students in each class and order them by class in descending order. (GROUP BY + ORDER BY)
+mysql> select class,count(*) from students group by class order by class desc;
++-------+----------+
+| class | count(*) |
++-------+----------+
+|    10 |        5 |
+|     9 |        5 |
++-------+----------+
+2 rows in set (0.00 sec)
+
+Find the subject where students scored the highest average marks, displaying only subjects where the average is above 85. (GROUP BY + HAVING + ORDER BY)
+mysql> select subject ,avg(marks) from students group by subject having avg(marks)>85 order by avg(marks) desc limit 1;
++---------+------------+
+| subject | avg(marks) |
++---------+------------+
+| Math    |    88.0000 |
++---------+------------+
+1 row in set (0.00 sec)
+
+
+Find the student who scored the highest marks overall. (ORDER BY + LIMIT 1)
+mysql> select * from students order by marks desc limit 1;
++------------+------+-------+---------+-------+------------+
+| student_id | name | class | subject | marks | exam_date  |
++------------+------+-------+---------+-------+------------+
+|          3 | Bob  |     9 | Math    |    92 | 2023-04-20 |
++------------+------+-------+---------+-------+------------+
+1 row in set (0.00 sec)
+
+
+Find the number of students in each class who scored more than 85, displaying only classes with more than 2 such students. (GROUP BY + HAVING)
+select class ,count(*) as Students from students where marks >85 group by class having students>2;
+empty set

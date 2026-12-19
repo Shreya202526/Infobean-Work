@@ -1,0 +1,27 @@
+QNO 2:-
+
+A hospital wants to store patient records and their assigned doctors. If a doctor leaves, all related patient records should be deleted.
+
+Tasks:
+Create a Doctors table:
+
+DoctorID (PRIMARY KEY, AUTO_INCREMENT)
+DoctorName (NOT NULL)
+Specialization (NOT NULL, UNIQUE)
+
+create table Doctor(did INT PRIMARY KEY AUTO_INCREMENT ,dname NULL,Specialization UNIQUE NOT NULL);
+
+
+Create a Patients table:
+
+PatientID (PRIMARY KEY, AUTO_INCREMENT)
+PatientName (NOT NULL)
+DoctorID (FOREIGN KEY)
+Insert sample data (at least 3 doctors and 5 patients).
+
+
+create table Patient(PatientID INT PRIMAARY KEY AUTO_INCREMENT,PatientName VARCHAR(20) NOT NULL, DoctorID INT FOREIGN KEY(DoctorID) references Doctor(did));
+
+Delete a doctor and check if related patients are removed automatically.
+
+Update a patient’s doctor to a new doctor.

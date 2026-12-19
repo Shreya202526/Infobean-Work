@@ -1,0 +1,109 @@
+Assignment 1:
+ Understanding INNER JOIN
+Problem Statement:
+Consider the following tables:
+Employees
+emp_id emp_name dept_id
+1 Alice 101
+2 Bob 102
+3 Charlie 103
+4 David 101
+Departments
+dept_id  dept_name
+101      HR
+102     IT
+103   Finance
+
+
+
+mysql> CREATE TABLE Departments (
+    ->     dept_id INT PRIMARY KEY,
+    ->     dept_name VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO Departments (dept_id, dept_name)
+    -> VALUES
+    -> (101, 'HR'),
+    -> (102, 'IT'),
+    -> (103, 'Finance');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE Employees (
+    ->     emp_id INT PRIMARY KEY,
+    ->     emp_name VARCHAR(50),
+    ->     dept_id INT,
+    ->     FOREIGN KEY (dept_id) REFERENCES Departments(dept_id)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO Employees (emp_id, emp_name, dept_id)
+    -> VALUES
+    -> (1, 'Alice', 101),
+    -> (2, 'Bob', 102),
+    -> (3, 'Charlie', 103),
+    -> (4, 'David', 101);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+Tasks:
+
+Write a query to display employees and their corresponding department names using INNER JOIN.
+Modify the query to display only employees who belong to the "HR" department.
+
+mysql> select e.emp_name,d.dept_name from employees e inner join departments d on e.dept_id=d.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Alice    | HR        |
+| David    | HR        |
+| Bob      | IT        |
+| Charlie  | Finance   |
++----------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> select e.emp_name,d.dept_name from employees e inner join departments d on e.dept_id=d.dept_id where d.dept_name="HR";
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Alice    | HR        |
+| David    | HR        |
++----------+-----------+
+2 rows in set (0.00 sec)
+
+
+Assignment 2: LEFT JOIN Practice
+
+Using the same Employees and Departments tables, answer the following:
+Tasks:
+Write a query using LEFT JOIN to display all employees and their department names, including employees with no department.
+Modify the query to count how many employees are without a department.
+
+mysql> select e.emp_name,d.dept_name from employees e left join departments d on e.dept_id=d.dept_id ;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Alice    | HR        |
+| Bob      | IT        |
+| Charlie  | Finance   |
+| David    | HR        |
++----------+-----------+
+4 rows in set (0.00 sec)
+
+
+
+Assignment 3: RIGHT JOIN Practice
+Problem Statement:
+Consider the same tables.
+Tasks:
+Write a query using RIGHT JOIN to display all departments and their employees, including departments with no employees.
+Find the names of departments that have no employees assigned.
+
+
+
+
+
+Assignment 4: FULL OUTER JOIN Simulation
+Problem Statement:
+Since MySQL does not support FULL OUTER JOIN directly, use a combination of LEFT JOIN and RIGHT JOIN to display all employees and departments, ensuring that unmatched records are also included.

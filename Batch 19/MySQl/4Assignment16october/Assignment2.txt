@@ -1,0 +1,383 @@
+Assignment 2 — Product Management System
+Table: products
+
+Create a products table with:
+
+Product ID
+Product Name
+Category
+Brand
+City
+Price
+Stock
+Rating
+Manufacturing Date
+Data Requirements
+
+Insert at least 8 products.
+
+Your data should include:
+
+Categories: Electronics, Furniture, Clothing, Grocery
+At least 5 different brands
+Cities: Indore, Bhopal, Pune, Mumbai, Delhi
+Price: ₹500 to ₹1,00,000
+Stock: 0 to 100
+Rating: 1 to 5
+Manufacturing dates from 2021 to 2026
+Some products with the same category
+Some products with the same brand
+Some similar prices
+Some products with zero stock
+
+SQL Queries
+1. Find products whose price is greater than ₹30,000 AND rating is at least 4, but exclude products from Mumbai.
+
+2. Find products whose stock is less than 20 OR price is greater than ₹75,000, and whose category is not Grocery.
+
+3. Find products whose price is between ₹15,000 and ₹60,000 AND rating is between 3 and 5, and which were manufactured after 2022.
+
+4. Find products from Indore, Pune, or Delhi whose price is greater than ₹20,000 AND stock is not 0.
+
+5. Find products belonging to Electronics or Furniture using IN.
+
+6. Find products belonging to Electronics, Clothing, or Grocery using IN.
+
+7. Find products that are not from Indore or Bhopal using NOT IN.
+
+8. Find products whose brand is not Samsung, LG, or Sony.
+
+9. Find products whose price is between ₹10,000 and ₹50,000.
+
+10. Find products whose stock is between 20 and 60.
+
+11. Find products whose rating is between 3 and 5, and whose price is greater than ₹20,000.
+
+12. Find products manufactured between 2023 and 2025, whose category is Electronics or Furniture.
+
+13. Find products whose name starts with S.
+
+14. Find products whose name contains phone anywhere.
+
+15. Find products whose brand ends with a.
+
+16. Find products from Indore or Pune, whose price is between ₹20,000 and ₹70,000, and whose rating is at least 4.
+
+17. Find products belonging to Electronics or Furniture, whose stock is greater than 10, whose price is less than ₹60,000, and whose manufacturing date is after 2022.
+
+18. Find products whose name contains the letter a, whose price is NOT between ₹10,000 and ₹50,000, and whose stock is greater than 5.
+
+19. Find products manufactured between 2022 and 2025, belonging to Electronics, Clothing, or Furniture, having a rating greater than 3, and whose city is not Mumbai.
+
+20. Find products whose name starts with S or M, whose city is not Indore or Mumbai, whose price is between ₹15,000 and ₹80,000, whose rating is at least 4, and whose manufacturing date is after 2023.
+mysql> create table product(
+    -> id INT Primary key Auto_increment,
+    -> name VARCHAR(20),
+    -> category VARCHAR(10),
+    -> brand VARCHAR(20),
+    -> city VARCHAR(30),
+    -> price DECIMAl(10,2),
+    -> stock INT,
+    -> rating INT,
+    -> manufacturing_date DATE
+    -> );
+Query OK, 0 rows affected (0.10 sec)
+|
+
+
+mysql> INSERT INTO product
+    -> (name, category, brand, city, price, stock, rating, manufacturing_date)
+    -> VALUES
+    -> ('Laptop', 'Electronics', 'HP', 'Indore', 65000, 25, 5, '2024-03-15'),
+    -> ('Chair', 'Furniture', 'IKEA', 'Bhopal', 8500, 40, 4, '2023-07-20'),
+    -> ('T-Shirt', 'Clothing', 'Puma', 'Pune', 799, 0, 4, '2025-01-10'),
+    -> ('Rice', 'Grocery', 'Tata', 'Mumbai', 1200, 60, 4, '2026-02-05'),
+    -> ('Mobile', 'Electronics', 'Samsung', 'Delhi', 45000, 15, 5, '2025-06-12'),
+    -> ('Table', 'Furniture', 'IKEA', 'Indore', 8500, 30, 4, '2022-11-25'),
+    -> ('Jeans', 'Clothing', 'Levis', 'Bhopal', 1999, 0, 3, '2024-09-18'),
+    -> ('Mixer', 'Electronics', 'Philips', 'Pune', 3500, 50, 4, '2023-04-08'),
+    -> ('Oil', 'Grocery', 'Tata', 'Mumbai', 799, 75, 3, '2021-12-14'),
+    -> ('Fridge', 'Electronics', 'LG', 'Delhi', 32000, 20, 5, '2026-05-22'),
+    -> ('Sofa', 'Furniture', 'Godrej', 'Indore', 28000, 10, 5, '2023-08-30'),
+    -> ('Shirt', 'Clothing', 'Puma', 'Pune', 1499, 35, 4, '2022-03-11');
+Query OK, 12 rows affected (0.04 sec)
+Records: 12  Duplicates: 0  Warnings: 0
+
+mysql> select * from product;
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name    | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop  | Electronics | HP      | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+|  2 | Chair   | Furniture   | IKEA    | Bhopal |  8500.00 |    40 |      4 | 2023-07-20         |
+|  3 | T-Shirt | Clothing    | Puma    | Pune   |   799.00 |     0 |      4 | 2025-01-10         |
+|  4 | Rice    | Grocery     | Tata    | Mumbai |  1200.00 |    60 |      4 | 2026-02-05         |
+|  5 | Mobile  | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+|  6 | Table   | Furniture   | IKEA    | Indore |  8500.00 |    30 |      4 | 2022-11-25         |
+|  7 | Jeans   | Clothing    | Levis   | Bhopal |  1999.00 |     0 |      3 | 2024-09-18         |
+|  8 | Mixer   | Electronics | Philips | Pune   |  3500.00 |    50 |      4 | 2023-04-08         |
+|  9 | Oil     | Grocery     | Tata    | Mumbai |   799.00 |    75 |      3 | 2021-12-14         |
+| 10 | Fridge  | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
+| 11 | Sofa    | Furniture   | Godrej  | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
+| 12 | Shirt   | Clothing    | Puma    | Pune   |  1499.00 |    35 |      4 | 2022-03-11         |
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+12 rows in set (0.00 sec)
+
+
+SQL Queries
+1. Find products whose price is greater than ₹30,000 AND rating is at least 4, but exclude products from Mumbai.
+   mysql> select * from product where price>30000 and rating>=4 and city!='Mumbai';
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop | Electronics | HP      | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+|  5 | Mobile | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+| 10 | Fridge | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+3 rows in set (0.00 sec)
+
+2. Find products whose stock is less than 20 OR price is greater than ₹75,000, and whose category is not Grocery.
+   mysql> select * from product where (stock <20 or price >75000 )and category!="grocery";
+   +----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name    | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  3 | T-Shirt | Clothing    | Puma    | Pune   |   799.00 |     0 |      4 | 2025-01-10         |
+|  5 | Mobile  | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+|  7 | Jeans   | Clothing    | Levis   | Bhopal |  1999.00 |     0 |      3 | 2024-09-18         |
+| 11 | Sofa    | Furniture   | Godrej  | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+4 rows in set (0.00 sec)
+
+   
+
+3. Find products whose price is between ₹15,000 and ₹60,000 AND rating is between 3 and 5, and which were manufactured after 2022.
+   mysql>select * from product where price between 15000 and 60000 and rating between 3 and 5 and YEAR(manufacturing_date)>2022;
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  5 | Mobile | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+| 10 | Fridge | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
+| 11 | Sofa   | Furniture   | Godrej  | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+3 rows in set (0.01 sec)
+
+4. Find products from Indore, Pune, or Delhi whose price is greater than ₹20,000 AND stock is not 0.
+   mysql>  select * from product where city in('Indore','Pune','Delhi') and price>20000 and stock!=0;
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop | Electronics | HP      | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+|  5 | Mobile | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+| 10 | Fridge | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
+| 11 | Sofa   | Furniture   | Godrej  | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+4 rows in set (0.00 sec)
+
+5. Find products belonging to Electronics or Furniture using IN.
+ mysql>select * from product where category in ('Electronics','Furniture');
+ +----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop | Electronics | HP      | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+|  2 | Chair  | Furniture   | IKEA    | Bhopal |  8500.00 |    40 |      4 | 2023-07-20         |
+|  5 | Mobile | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+|  6 | Table  | Furniture   | IKEA    | Indore |  8500.00 |    30 |      4 | 2022-11-25         |
+|  8 | Mixer  | Electronics | Philips | Pune   |  3500.00 |    50 |      4 | 2023-04-08         |
+| 10 | Fridge | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
+| 11 | Sofa   | Furniture   | Godrej  | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+7 rows in set (0.00 sec)
+
+6. Find products belonging to Electronics, Clothing, or Grocery using IN.
+
+mysql>select * from product where category in ('Electronics','Furniture');
+
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop | Electronics | HP      | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+|  2 | Chair  | Furniture   | IKEA    | Bhopal |  8500.00 |    40 |      4 | 2023-07-20         |
+|  5 | Mobile | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+|  6 | Table  | Furniture   | IKEA    | Indore |  8500.00 |    30 |      4 | 2022-11-25         |
+|  8 | Mixer  | Electronics | Philips | Pune   |  3500.00 |    50 |      4 | 2023-04-08         |
+| 10 | Fridge | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
+| 11 | Sofa   | Furniture   | Godrej  | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+7 rows in set (0.00 sec)
+
+
+7. Find products that are not from Indore or Bhopal using NOT IN.
+
+mysql> select * from product where city not in ('Indore','Bhopal');
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name    | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  3 | T-Shirt | Clothing    | Puma    | Pune   |   799.00 |     0 |      4 | 2025-01-10         |
+|  4 | Rice    | Grocery     | Tata    | Mumbai |  1200.00 |    60 |      4 | 2026-02-05         |
+|  5 | Mobile  | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+|  8 | Mixer   | Electronics | Philips | Pune   |  3500.00 |    50 |      4 | 2023-04-08         |
+|  9 | Oil     | Grocery     | Tata    | Mumbai |   799.00 |    75 |      3 | 2021-12-14         |
+| 10 | Fridge  | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
+| 12 | Shirt   | Clothing    | Puma    | Pune   |  1499.00 |    35 |      4 | 2022-03-11         |
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+7 rows in set (0.00 sec)
+
+
+
+
+
+
+
+8. Find products whose brand is not Samsung, LG, or Sony.
+
+mysql> select * from product where brand not in ('Samsung','LG','Sony');
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name    | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop  | Electronics | HP      | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+|  2 | Chair   | Furniture   | IKEA    | Bhopal |  8500.00 |    40 |      4 | 2023-07-20         |
+|  3 | T-Shirt | Clothing    | Puma    | Pune   |   799.00 |     0 |      4 | 2025-01-10         |
+|  4 | Rice    | Grocery     | Tata    | Mumbai |  1200.00 |    60 |      4 | 2026-02-05         |
+|  6 | Table   | Furniture   | IKEA    | Indore |  8500.00 |    30 |      4 | 2022-11-25         |
+|  7 | Jeans   | Clothing    | Levis   | Bhopal |  1999.00 |     0 |      3 | 2024-09-18         |
+|  8 | Mixer   | Electronics | Philips | Pune   |  3500.00 |    50 |      4 | 2023-04-08         |
+|  9 | Oil     | Grocery     | Tata    | Mumbai |   799.00 |    75 |      3 | 2021-12-14         |
+| 11 | Sofa    | Furniture   | Godrej  | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
+| 12 | Shirt   | Clothing    | Puma    | Pune   |  1499.00 |    35 |      4 | 2022-03-11         |
++----+---------+-------------+---------+--------+----------+-------+--------+--------------------+
+10 rows in set (0.00 sec)
+
+
+
+
+9. Find products whose price is between ₹10,000 and ₹50,000.
+mysql> select * from product where price between 10000 and 50000;
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  5 | Mobile | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+| 10 | Fridge | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
+| 11 | Sofa   | Furniture   | Godrej  | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+3 rows in set (0.00 sec)
+
+10. Find products whose stock is between 20 and 60.
+mysql> select * from product where stock between 20 and 60;
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop | Electronics | HP      | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+|  2 | Chair  | Furniture   | IKEA    | Bhopal |  8500.00 |    40 |      4 | 2023-07-20         |
+|  4 | Rice   | Grocery     | Tata    | Mumbai |  1200.00 |    60 |      4 | 2026-02-05         |
+|  6 | Table  | Furniture   | IKEA    | Indore |  8500.00 |    30 |      4 | 2022-11-25         |
+|  8 | Mixer  | Electronics | Philips | Pune   |  3500.00 |    50 |      4 | 2023-04-08         |
+| 10 | Fridge | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
+| 12 | Shirt  | Clothing    | Puma    | Pune   |  1499.00 |    35 |      4 | 2022-03-11         |
++----+--------+-------------+-
+11. Find products whose rating is between 3 and 5, and whose price is greater than ₹20,000.
+mysql> select * from product where rating between 3 and 5 and price>20000;
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop | Electronics | HP      | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+|  5 | Mobile | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+| 10 | Fridge | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
+| 11 | Sofa   | Furniture   | Godrej  | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+4 rows in set (0.00 sec)
+
+12. Find products manufactured between 2023 and 2025, whose category is Electronics or Furniture.
+mysql> select * from product where YEAR(manufacturing_date) between 2023 and 2025 and category in ('Electronic','Furniture');
++----+-------+-----------+--------+--------+----------+-------+--------+--------------------+
+| id | name  | category  | brand  | city   | price    | stock | rating | manufacturing_date |
++----+-------+-----------+--------+--------+----------+-------+--------+--------------------+
+|  2 | Chair | Furniture | IKEA   | Bhopal |  8500.00 |    40 |      4 | 2023-07-20         |
+| 11 | Sofa  | Furniture | Godrej | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
++----+-------+-----------+--------+--------+----------+-------+--------+--------------------+
+2 rows in set (0.00 sec)
+
+
+
+13. Find products whose name starts with S.
+mysql> select * from product where name like "s%";
++----+-------+-----------+--------+--------+----------+-------+--------+--------------------+
+| id | name  | category  | brand  | city   | price    | stock | rating | manufacturing_date |
++----+-------+-----------+--------+--------+----------+-------+--------+--------------------+
+| 11 | Sofa  | Furniture | Godrej | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
+| 12 | Shirt | Clothing  | Puma   | Pune   |  1499.00 |    35 |      4 | 2022-03-11         |
++----+-------+-----------+--------+--------+----------+-------+--------+--------------------+
+2 rows in set (0.01 sec)
+
+14. Find products whose name contains phone anywhere.
+mysql> select * from product where name like "%phone%";
+Empty set (0.00 sec)
+
+
+
+15. Find products whose brand ends with a.
+mysql> select * from product where brand like "%a";
++----+---------+-----------+-------+--------+---------+-------+--------+--------------------+
+| id | name    | category  | brand | city   | price   | stock | rating | manufacturing_date |
++----+---------+-----------+-------+--------+---------+-------+--------+--------------------+
+|  2 | Chair   | Furniture | IKEA  | Bhopal | 8500.00 |    40 |      4 | 2023-07-20         |
+|  3 | T-Shirt | Clothing  | Puma  | Pune   |  799.00 |     0 |      4 | 2025-01-10         |
+|  4 | Rice    | Grocery   | Tata  | Mumbai | 1200.00 |    60 |      4 | 2026-02-05         |
+|  6 | Table   | Furniture | IKEA  | Indore | 8500.00 |    30 |      4 | 2022-11-25         |
+|  9 | Oil     | Grocery   | Tata  | Mumbai |  799.00 |    75 |      3 | 2021-12-14         |
+| 12 | Shirt   | Clothing  | Puma  | Pune   | 1499.00 |    35 |      4 | 2022-03-11         |
++----+---------+-----------+-------+--------+---------+-------+--------+--------------------+
+6 rows in set (0.00 sec)
+
+16. Find products from Indore or Pune, whose price is between ₹20,000 and ₹70,000, and whose rating is at least 4.
+
+mysql> select * from product where city in ('Indore','Pune') and price between 20000 and 70000 and rating>=4;
++----+--------+-------------+--------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand  | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+--------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop | Electronics | HP     | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+| 11 | Sofa   | Furniture   | Godrej | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
++----+--------+-------------+--------+--------+----------+-------+--------+--------------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from product where category in ('Electronics','Furniture') and stock>10 and price<60000 and YEAR(manufacturing_date)>2022;
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  2 | Chair  | Furniture   | IKEA    | Bhopal |  8500.00 |    40 |      4 | 2023-07-20         |
+|  5 | Mobile | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+|  8 | Mixer  | Electronics | Philips | Pune   |  3500.00 |    50 |      4 | 2023-04-08         |
+| 10 | Fridge | Electronics | LG      | Delhi  | 32000.00 |    20 |      5 | 2026-05-22         |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+
+18. Find products whose name contains the letter a, whose price is NOT between ₹10,000 and ₹50,000, and whose stock is greater than 5.
+ mysql> select * from product where name like '%a%' and price not between 10000 and 50000 and stock>5;
++----+--------+-------------+-------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+-------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop | Electronics | HP    | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+|  2 | Chair  | Furniture   | IKEA  | Bhopal |  8500.00 |    40 |      4 | 2023-07-20         |
+|  6 | Table  | Furniture   | IKEA  | Indore |  8500.00 |    30 |      4 | 2022-11-25         |
++----+--------+-------------+-------+--------+----------+-------+--------+--------------------+
+3 rows in set (0.00 sec)
+
+19. Find products manufactured between 2022 and 2025, belonging to Electronics, Clothing, or Furniture, having a rating greater than 3, and whose city is not Mumbai.
+mysql> select * from product where year(manufacturing_date) between 2022 and 2025 and category in ('Electronics','Clothing','Furniture') and stock>5 and city!='Mumbai';
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city   | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+|  1 | Laptop | Electronics | HP      | Indore | 65000.00 |    25 |      5 | 2024-03-15         |
+|  2 | Chair  | Furniture   | IKEA    | Bhopal |  8500.00 |    40 |      4 | 2023-07-20         |
+|  5 | Mobile | Electronics | Samsung | Delhi  | 45000.00 |    15 |      5 | 2025-06-12         |
+|  6 | Table  | Furniture   | IKEA    | Indore |  8500.00 |    30 |      4 | 2022-11-25         |
+|  8 | Mixer  | Electronics | Philips | Pune   |  3500.00 |    50 |      4 | 2023-04-08         |
+| 11 | Sofa   | Furniture   | Godrej  | Indore | 28000.00 |    10 |      5 | 2023-08-30         |
+| 12 | Shirt  | Clothing    | Puma    | Pune   |  1499.00 |    35 |      4 | 2022-03-11         |
++----+--------+-------------+---------+--------+----------+-------+--------+--------------------+
+7 rows in set (0.01 sec)
+20. Find products whose name starts with S or M, whosewhose city is not Indore or Mumbai, whose price is between ₹15,000 and ₹80,000, whose rating is at least 4, and whose manufacturing date is after 2023.
+mysql> select * from product where (name like 's%' or name like 'm%') and city not in ('Mumbai','Indore') and price between 15000 and 80000 and rating>=4 and year(manufacturing_date)>2023;
++----+--------+-------------+---------+-------+----------+-------+--------+--------------------+
+| id | name   | category    | brand   | city  | price    | stock | rating | manufacturing_date |
++----+--------+-------------+---------+-------+----------+-------+--------+--------------------+
+|  5 | Mobile | Electronics | Samsung | Delhi | 45000.00 |    15 |      5 | 2025-06-12         |
++----+--------+-------------+---------+-------+----------+-------+--------+--------------------+
+1 row in set (0.00 sec)

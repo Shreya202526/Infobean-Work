@@ -1,0 +1,518 @@
+QNO 1:
+Table Name: staff_update
+
+| Column         | Data Type                      |
+| -------------- | ------------------------------ |
+| `staff_id`     | INT PRIMARY KEY AUTO_INCREMENT |
+| `staff_name`   | VARCHAR(50)                    |
+| `department`   | VARCHAR(30)                    |
+| `city`         | VARCHAR(30)                    |
+| `salary`       | DECIMAL(10,2)                  |
+| `experience`   | INT                            |
+| `age`          | INT                            |
+| `joining_date` | DATE                           |
+| `status`       | VARCHAR(20)                    |
+===================================================
+
+
+DATA:--
+('Aarav', 'IT', 'Indore', 48000, 3, 26, '2022-04-15', 'Active'),
+('Bhavna', 'HR', 'Bhopal', 56000, 5, 31, '2020-08-20', 'Active'),
+('Chetan', 'Finance', 'Delhi', 62000, 7, 35, '2018-03-10', 'Active'),
+('Divya', 'IT', 'Pune', 78000, 9, 38, '2016-11-05', 'Active'),
+('Eshan', 'Sales', 'Indore', 51000, 4, 29, '2021-06-18', 'Inactive'),
+('Farah', 'HR', NULL, 68000, 6, 34, '2019-01-25', 'Active');
+
+create table staff_update(
+    staff_id INT PRIMARY KEY AUTO_INCREMENT,
+    staff_name  VARCHAR(50),
+    department  VARCHAR(30),
+    city VARCHAR(30),
+    salary  DECIMAL(10,2),
+    experience   INT,                        
+    age          INT,                         
+    joining_date DATE,                          
+    status      VARCHAR(20)   
+);
+Query OK, 0 rows affected (0.12 sec)
+
+
+insert into staff_update  (staff_name,department,city,salary,experience,age,joining_date,status)
+values
+('Aarav', 'IT', 'Indore', 48000, 3, 26, '2022-04-15', 'Active'),
+('Bhavna', 'HR', 'Bhopal', 56000, 5, 31, '2020-08-20', 'Active'),
+('Chetan', 'Finance', 'Delhi', 62000, 7, 35, '2018-03-10', 'Active'),
+('Divya', 'IT', 'Pune', 78000, 9, 38, '2016-11-05', 'Active'),
+('Eshan', 'Sales', 'Indore', 51000, 4, 29, '2021-06-18', 'Inactive'),
+('Farah', 'HR', NULL, 68000, 6, 34, '2019-01-25', 'Active');
+Query OK, 6 rows affected (0.03 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+
+
+
+
+
+
+Questions
+
+Q1. Aarav's salary needs to be revised to ₹52,000. Update his salary using his employee ID.
+   mysql> update staff_update set salary=52000 where staff_id=1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 52000.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | HR         | Bhopal | 56000.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 62000.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 78000.00 |          9 |   38 | 2016-11-05   | Active   |
+|        5 | Eshan      | Sales      | Indore | 51000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | NULL   | 68000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+Q2. Bhavna has been transferred to the Finance department in Indore. Update both her department and city.
+ mysql> update staff_update set department='Finance' , city='Indore' where staff_id=2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 52000.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore | 56000.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 62000.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 78000.00 |          9 |   38 | 2016-11-05   | Active   |
+|        5 | Eshan      | Sales      | Indore | 51000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | NULL   | 68000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+
+
+
+Q3. Give a ₹4,000 increment to employees whose salary is below ₹60,000, who have at least 3 years of experience, and who do not belong to Sales.
+
+mysql> update staff_update set salary=salary+4000 where salary<60000 and experience>=3 and department='sales';
+Query OK, 1 row affected (0.05 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+
+Q4. Give a ₹3,000 increment to employees who either belong to IT with at least 3 years of experience or belong to HR with at least 5 years of experience.
+mysql> update staff_update set salary=salary+3000  where (department='IT' and experience>=3 or department='HR' and experience>=5);
+Query OK, 3 rows affected (0.03 sec)
+Rows matched: 3  Changed: 3  Warnings: 0
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 55000.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore | 56000.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 62000.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 81000.00 |          9 |   38 | 2016-11-05   | Active   |
+|        5 | Eshan      | Sales      | Indore | 55000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | NULL   | 71000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+Q5. Give a 10% increment to employees from IT or Finance whose current salary is below ₹70,000.
+mysql> update staff_update set salary=salary+(10/100) where department in ('IT','Finance') and salary>70000;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 55000.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore | 56000.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 62000.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 81000.10 |          9 |   38 | 2016-11-05   | Active   |
+|        5 | Eshan      | Sales      | Indore | 55000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | NULL   | 71000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+
+Q6. Give a ₹2,500 increment to employees who are neither from HR nor Sales and have between 5 and 8 years of experience.
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 55000.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore | 58500.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 81000.10 |          9 |   38 | 2016-11-05   | Active   |
+|        5 | Eshan      | Sales      | Indore | 55000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | NULL   | 71000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+Q7. Give a ₹5,000 increment to employees whose salary is between ₹50,000 and ₹70,000, excluding Finance employees.
+mysql> update staff_update set salary=salary+5000 where salary between 50000 and 70000 and department!='Finance';
+Query OK, 2 rows affected (0.04 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 60000.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore | 58500.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 81000.10 |          9 |   38 | 2016-11-05   | Active   |
+|        5 | Eshan      | Sales      | Indore | 60000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | NULL   | 71000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+Q8. Give a 7% increment to employees whose names start with either A or D.
+mysql> update staff_update set salary=salary+salary*(7/100) where (staff_name like 'a%' or staff_name like 'd%');
+Query OK, 2 rows affected, 1 warning (0.04 sec)
+Rows matched: 2  Changed: 2  Warnings: 1
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 64200.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore | 58500.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 86670.11 |          9 |   38 | 2016-11-05   | Active   |
+|        5 | Eshan      | Sales      | Indore | 60000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | NULL   | 71000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+Q9. Farah's city is missing. Update her city to Mumbai without modifying employees whose city is already available.
+
+mysql> update staff_update set city='Mumbai' where city is NULL;
+Query OK, 1 row affected (0.10 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 64200.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore | 58500.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 86670.11 |          9 |   38 | 2016-11-05   | Active   |
+|        5 | Eshan      | Sales      | Indore | 60000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | Mumbai | 71000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.01 sec)
+
+
+
+Q10. Give a 10% increment to employees who joined before January 1, 2020 and whose salary is below ₹70,000.
+mysql> update staff_update set salary=salary+salary*(10/100) where joining_date>'2020-01-01' and salary<70000;
+Query OK, 3 rows affected (0.01 sec)
+Rows matched: 3  Changed: 3  Warnings: 0
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 70620.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore | 64350.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 86670.11 |          9 |   38 | 2016-11-05   | Active   |
+|        5 | Eshan      | Sales      | Indore | 66000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | Mumbai | 71000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+
+Q11. For IT employees having at least 5 years of experience, increase salary by 8%, increase experience by 1 year, and change their status to Promoted.
+update staff_update 
+
+mysql> update staff_update  set salary=salary+salary*(8/100), experience=experience+1 ,status="promoted" where department='IT' and  experience>5 ;
+Query OK, 1 row affected, 1 warning (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 1
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 70620.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore | 64350.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 93603.72 |         10 |   38 | 2016-11-05   | promoted |
+|        5 | Eshan      | Sales      | Indore | 66000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | Mumbai | 71000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+
+
+
+
+Q12. Give a ₹6,000 increment to employees having at least 5 years of experience, salary below ₹75,000, and belonging to either HR or Finance.
+mysql> update staff_update set salary=salary+6000 where experience>5 and salary>75000 and Department in ('HR','Finance');
+Query OK, 0 rows affected (0.01 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore | 70620.00 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore | 64350.00 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 93603.72 |         10 |   38 | 2016-11-05   | promoted |
+|        5 | Eshan      | Sales      | Indore | 66000.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | Mumbai | 71000.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+Q13. Apply the following salary revisions in a single statement:
+
+
+IT → 12%
+HR → 9%
+Finance → 8%
+Sales → 5%
+
+mysql> update staff_update set salary=case when department='IT' then salary+salary*(12/100) when department='HR' then salary+salary*(9/100) when department='Finance' then salary+salary*(9/100)
+    -> when department='Sales' then salary+salary*(5/100) else salary end;
+Query OK, 6 rows affected, 1 warning (0.01 sec)
+Rows matched: 6  Changed: 6  Warnings: 1
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+-----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary    | experience | age  | joining_date | status   |
++----------+------------+------------+--------+-----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore |  79094.40 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore |  70141.50 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  |  70305.00 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 104836.17 |         10 |   38 | 2016-11-05   | promoted |
+|        5 | Eshan      | Sales      | Indore |  69300.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | Mumbai |  77390.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+--
+
+Q14. Apply salary increments according to experience:
+
+8 or more years → 15%
+5–7 years → 10%
+3–4 years → 7%
+Less than 3 years → 5%
+  
+
+mysql> update staff_update set salary=case when experience>=8  then salary+salary*(15/100)
+    -> when experience>=5 and experience<=7  then salary+salary*(10/100)
+    -> when experience>=3 and experience<=4 then salary+salary*(7/100)
+    -> when experience<3  then salary+salary*(5/100)
+    -> else salary end;
+Query OK, 6 rows affected, 2 warnings (0.04 sec)
+Rows matched: 6  Changed: 6  Warnings: 2
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+-----------+------------+------+--------------+----------+
+| staff_id | staff_name | department | city   | salary    | experience | age  | joining_date | status   |
++----------+------------+------------+--------+-----------+------------+------+--------------+----------+
+|        1 | Aarav      | IT         | Indore |  84631.01 |          3 |   26 | 2022-04-15   | Active   |
+|        2 | Bhavna     | Finance    | Indore |  77155.65 |          5 |   31 | 2020-08-20   | Active   |
+|        3 | Chetan     | Finance    | Delhi  |  77335.50 |          7 |   35 | 2018-03-10   | Active   |
+|        4 | Divya      | IT         | Pune   | 120561.60 |         10 |   38 | 2016-11-05   | promoted |
+|        5 | Eshan      | Sales      | Indore |  74151.00 |          4 |   29 | 2021-06-18   | Inactive |
+|        6 | Farah      | HR         | Mumbai |  85129.00 |          6 |   34 | 2019-01-25   | Active   |
++----------+------------+------------+--------+-----------+------------+------+--------------+----------+
+6 rows in set (0.00 sec)
+
+mysql>
+
+
+Q15. Apply these salary revisions in a single statement:
+
+IT employees with at least 8 years → 18%
+Other IT employees → 10%
+HR employees with at least 6 years → 12%
+Other HR employees → 7%
+Finance employees → 8%
+Sales employees → 5%
+
+update staff_update set salary=case when department='IT' and experience>=8 then salary+salary*(18/100) else salary+salary*(10/100)
+when department='IT' and experience>=8 then salary+salary*(18/100)
+when department='IT' and experience>=8 then salary+salary*(18/100)
+
+Q16. Update the status of every employee according to salary:
+
+₹75,000 or more → Senior
+₹60,000–₹74,999 → Experienced
+₹50,000–₹59,999 → Regular
+Below ₹50,000 → Junior
+
+
+mysql> mysql> UPDATE staff_update
+    -> SET status = CASE
+    ->     WHEN salary > 75000 THEN 'Senior'
+    ->     WHEN salary >= 60000 THEN 'Experienced'
+    ->     WHEN salary >= 50000 THEN 'Regular'
+    ->     ELSE 'Junior'
+    -> END;
+Query OK, 5 rows affected (0.01 sec)
+Rows matched: 6  Changed: 5  Warnings: 0
+
+mysql> select * from staff_update;
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status      |
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+|        1 | Aarav      | IT         | Indore | 70620.00 |          3 |   26 | 2022-04-15   | Experienced |
+|        2 | Bhavna     | Finance    | Indore | 64350.00 |          5 |   31 | 2020-08-20   | Experienced |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Experienced |
+|        4 | Divya      | IT         | Pune   | 93603.72 |         10 |   38 | 2016-11-05   | Senior      |
+|        5 | Eshan      | Sales      | Indore | 66000.00 |          4 |   29 | 2021-06-18   | Experienced |
+|        6 | Farah      | HR         | Mumbai | 71000.00 |          6 |   34 | 2019-01-25   | Experienced |
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+6 rows in set (0.00 sec)
+
+
+Q17. Display all employees with departments arranged in this business priority:
+Finance → IT → HR → Sales
+mysql> SELECT *
+    -> FROM staff_update
+    -> ORDER BY CASE
+    ->     WHEN department = 'Finance' THEN 1
+    ->     WHEN department = 'IT' THEN 2
+    ->     WHEN department = 'HR' THEN 3
+    ->     WHEN department = 'Sales' THEN 4
+    ->     ELSE 5
+    -> END;
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status      |
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+|        2 | Bhavna     | Finance    | Indore | 64350.00 |          5 |   31 | 2020-08-20   | Experienced |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Experienced |
+|        1 | Aarav      | IT         | Indore | 70620.00 |          3 |   26 | 2022-04-15   | Experienced |
+|        4 | Divya      | IT         | Pune   | 93603.72 |         10 |   38 | 2016-11-05   | Senior      |
+|        6 | Farah      | HR         | Mumbai | 71000.00 |          6 |   34 | 2019-01-25   | Experienced |
+|        5 | Eshan      | Sales      | Indore | 66000.00 |          4 |   29 | 2021-06-18   | Experienced |
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+6 rows in set (0.00 sec)
+
+
+Do not change the actual department values.
+
+Q18. Display all employees with departments arranged in this order:
+
+IT → HR → Finance → Sales
+
+mysql> 
+mysql> select * from staff_update
+    ->        order by case
+    ->     WHEN department = 'IT' THEN 1
+    ->        WHEN department = 'HR' THEN 2
+    ->      WHEN department = 'Finance' THEN 3
+    ->        WHEN department = 'Sales' THEN 4
+    ->        ELSE 5
+    ->        end,
+    ->            salary desc ;
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status      |
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+|        4 | Divya      | IT         | Pune   | 93603.72 |         10 |   38 | 2016-11-05   | Senior      |
+|        1 | Aarav      | IT         | Indore | 70620.00 |          3 |   26 | 2022-04-15   | Experienced |
+|        6 | Farah      | HR         | Mumbai | 71000.00 |          6 |   34 | 2019-01-25   | Experienced |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Experienced |
+|        2 | Bhavna     | Finance    | Indore | 64350.00 |          5 |   31 | 2020-08-20   | Experienced |
+|        5 | Eshan      | Sales      | Indore | 66000.00 |          4 |   29 | 2021-06-18   | Experienced |
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+6 rows in set (0.00 sec)
+    
+
+Within each department, display the employee with the highest salary first.
+
+Q19. Display employees according to experience priority:
+
+8+ years → 5–7 years → 3–4 years → below 3 years
+mysql> select * from staff_update order by case
+    -> when experience>8 then 1
+    -> when Experience>5 and Experience<7  then 2
+    -> when Experience>3 and Experience<4  then 3
+    -> when experience>3 then 4
+    -> else 5
+    -> end,
+    -> salary desc;
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+| staff_id | staff_name | department | city   | salary   | experience | age  | joining_date | status      |
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+|        4 | Divya      | IT         | Pune   | 93603.72 |         10 |   38 | 2016-11-05   | Senior      |
+|        6 | Farah      | HR         | Mumbai | 71000.00 |          6 |   34 | 2019-01-25   | Experienced |
+|        5 | Eshan      | Sales      | Indore | 66000.00 |          4 |   29 | 2021-06-18   | Experienced |
+|        3 | Chetan     | Finance    | Delhi  | 64500.00 |          7 |   35 | 2018-03-10   | Experienced |
+|        2 | Bhavna     | Finance    | Indore | 64350.00 |          5 |   31 | 2020-08-20   | Experienced |
+|        1 | Aarav      | IT         | Indore | 70620.00 |          3 |   26 | 2022-04-15   | Experienced |
++----------+------------+------------+--------+----------+------------+------+--------------+-------------+
+6 rows in set (0.00 sec)
+
+Q20. Give a ₹5,000 increment to only one employee. The employee must belong to IT or HR, have at least 3 years of experience, and earn less than ₹70,000. If multiple employees qualify, update only the lowest-paid employee.
+
+
+
+
+
+
+
+
+
+
+
+
+Q21. Give a 10% increment to only one employee. The employee must be Active and have at least 5 years of experience. If multiple employees qualify, update only the highest-paid employee.
+
+Q22. Give a ₹3,000 increment to only one employee who is neither from HR nor Sales and has at least 3 years of experience. If multiple employees qualify, update the lowest-paid employee.
+
+Q23. Change the status to Promoted for only the highest-paid IT employee.
+
+Q24. Give a 12% increment to employees who are either IT employees with at least 5 years of experience or Finance employees earning below ₹65,000. In addition, only Active employees earning below ₹80,000 should receive the increment.
+
+Q25. Apply the following salary revision in one statement:
+
+IT + 8 or more years → 18%
+IT + 5–7 years → 12%
+HR + at least 6 years → 10%
+HR + less than 6 years → 7%
+Finance + salary below ₹65,000 → 10%
+Finance + salary ₹65,000 or above → 7%
+Sales + at least 4 years → 6%
+All remaining employees → 3%
+
+Q26. Update both salary and status according to experience:
+
+8+ years → salary +15%, status Promoted
+5–7 years → salary +10%, status Eligible
+3–4 years → salary +7%, status Regular
+Below 3 years → salary +5%, status Junior
+
+Q27. Change the status to Promoted for employees who have at least 6 years of experience, salary of at least ₹60,000, are Active, and belong to IT, HR, or Finance.
+
+Q28. Employees belonging to IT, having at least 5 years of experience, and currently living in Pune or Delhi should receive a 10% salary increment, have their city changed to Bangalore, and their status changed to Transferred.
+
+Q29. Give a ₹7,000 special increment to only one eligible employee. The employee must belong to IT, HR, or Finance, have at least 4 years of experience, be Active, and earn less than ₹75,000. If multiple employees qualify, update only the lowest-paid employee.
+
+Q30. The company wants to perform an annual salary revision using one statement:
+
+IT + experience >= 8 + salary >= ₹70,000 → 18%
+IT + experience >= 5 → 12%
+HR + experience >= 6 → 10%
+HR + experience < 6 → 7%
+Finance + salary < ₹65,000 → 10%
+Finance + salary >= ₹65,000 → 7%
+Sales + experience >= 4 → 6%
+All remaining employees → 3%
+
+Employees whose status is Inactive must not receive any increment.
+
+Additionally, update the status based on the applicable increment:
+
+15% or more → Promoted
+10%–14.99% → Eligible
+Below 10% → Under Review
