@@ -4,17 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ROOVI - 925 Silver Jewellery</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styleindex.css">
+  <style>
+    .heading{
+       margin:10px;
+       padding:10px;
+    }
+    .header{
+        position: sticky;
+    top: 0;
+    z-index: 1000;
+    }
+   
+  </style>
 </head>
-<body style="margin: 0; padding: 0;">
+<body style="margin: 0px; padding: 0px;">
 
-  <iframe src="navbar.html" style="width: 100%; height: 115px; border: none; display: block; margin: 0; padding: 0;"></iframe>
-  <iframe src="footer.html" style="width: 100%; height: 115px; border: none; display: block; margin: 0; padding: 0;"></iframe>
+  <div class="header">
+        <div class="header1">
+            <p class="intro">✦ PURE 925 STERLING SILVER | FREE SHIPPING ON PREPAID ORDERS ✦</p>
+        </div>
+        <div class="mainheader">
+            <div class="logo">
+                <h1>ROOVI</h1>
+                <p>925 SILVER JEWELLERY</p>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search jewellery...">
+                    <button type="button">⌕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+  <main>
+    <section class="gallery-section">
+     <div class="heading">
+     <h1 style="text-align: center;font-family: 'Playfair Display', serif; margin: 0;">Our Collections</h1>
+     <h3 style="text-align: center; font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;">Timeless 925 sterling silver pieces crafted for every occasion</h3>
+    </div>
+  <div class="gallery-grid" style="text-align: center;">
+    <div class="gallery-item">
+      <img src="roovi_images_clone/floral.webp" alt="Petal Silver Ring">
+    </div>
+    <div class="gallery-item">
+      <img src="roovi_images_clone/lotus.webp" alt="Daisy Silver Necklace">
+    </div>
+    <div class="gallery-item">
+      <img src="roovi_images_clone/parijat.webp" alt="Bloom Drop Earrings">
+    </div>
+    <div class="gallery-item">
+      <img src="roovi_images_clone/garden of love.avif" alt="Floral Silver Bracelet">
+    </div>
+    <div class="gallery-item">
+      <img src="roovi_images_clone/morpankh.avif" alt="Lotus Stud Earrings">
+    </div>
+    <div class="gallery-item">
+      <img src="roovi_images_clone/girlera.avif" alt="Classic Silver Anklet">
+    </div>
+    <div class="gallery-item">
+      <img src="roovi_images_clone/pearl.avif" alt="Silver Jewellery Collection">
+    </div>
+    
+  </div>
+</section>
+  </main>
+  <iframe src="footer.html" style="width: 100%; height: 200px; border: none; display: block; margin: 0; padding: 0; overflow: hidden; "></iframe>
+
 
   
-
-  <main>
-    <h2>Welcome to ROOVI</h2>
-  </main>
 </body>
 </html>

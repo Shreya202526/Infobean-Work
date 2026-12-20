@@ -3,20 +3,615 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ROOVI - 925 Silver Jewellery</title>
-  <link rel="stylesheet" href="styleindex.css">
+  <title>Shop | ROOVI 925 Silver Jewellery</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #fcf7f4;
+      color: #2b2320;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    /* ================= 1. TOP BAR & NAVBAR ================= */
+    .top-bar {
+      background-color: #f3e6e0;
+      text-align: center;
+      padding: 8px 10px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #3d312c;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      background-color: #fcf7f4;
+      border-bottom: 1px solid #eadcd5;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      text-decoration: none;
+      color: #2b2320;
+    }
+
+    .logo h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .logo span {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #5a4e49;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #3d312c;
+      font-size: 14px;
+      padding-bottom: 3px;
+    }
+
+    
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search-box {
+      padding: 6px 12px;
+      border: 1px solid #d8c8c0;
+      border-radius: 4px;
+      background-color: transparent;
+      font-size: 13px;
+      width: 170px;
+      outline: none;
+    }
+
+    .nav-icons {
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    /* ================= 2. SHOP SECTION ================= */
+    .roovi-shop-section {
+      padding: 50px 6%;
+    }
+
+    .shop-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .shop-header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 40px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .shop-header p {
+      font-size: 14px;
+      color: #5a4e49;
+    }
+
+    /* Top Filter & Sort Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 15px 0;
+      border-top: 1px solid #e5d8d2;
+      border-bottom: 1px solid #e5d8d2;
+      font-size: 13px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group select {
+      padding: 6px 10px;
+      border: 1px solid #d5c6be;
+      border-radius: 4px;
+      background-color: transparent;
+      font-size: 13px;
+      color: #2b2320;
+    }
+
+    .items-count {
+      text-align: right;
+      font-size: 12px;
+      color: #5a4e49;
+      margin: 15px 0 20px 0;
+    }
+
+    /* Sidebar + Products Layout */
+    .shop-layout {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      border: 1px solid #e5d8d2;
+      border-radius: 6px;
+      padding: 18px;
+      background-color: #fcf7f4;
+    }
+
+    .sidebar h3 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .sidebar ul li {
+      margin-bottom: 8px;
+    }
+
+    .sidebar ul li a {
+      text-decoration: none;
+      color: #4a3f3a;
+      font-size: 13px;
+    }
+
+    .sidebar ul li a:hover {
+      color: #000;
+      font-weight: 600;
+    }
+
+    .sidebar-box {
+      border-top: 1px solid #e5d8d2;
+      padding-top: 14px;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Product Grid (3 Cards in a Row) */
+    .product-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      border: 1px solid #e5d8d2;
+      border-radius: 8px;
+      padding: 10px;
+      background-color: #fcf7f4;
+      position: relative;
+    }
+
+    .wishlist-icon {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      background-color: #f1e6e0;
+    }
+
+    .product-card h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .product-card .price {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .rating {
+      color: #e09f3e;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .add-btn {
+      width: 100%;
+      background-color: #f1e4de;
+      color: #2b2320;
+      border: 1px solid #dccac1;
+      padding: 8px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background-color: #e6d4cb;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 35px;
+      font-size: 13px;
+    }
+
+    .pagination a {
+      text-decoration: none;
+      color: #4a3f3a;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .pagination a.active {
+      background-color: #ebe0da;
+      font-weight: 600;
+      color: #2b2320;
+    }
+
+    /* ================= 3. FOOTER ================= */
+    .roovi-footer {
+      background-color: #f3e6e0;
+      padding: 50px 6% 20px 6%;
+      border-top: 1px solid #e5d8d2;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-bottom: 35px;
+    }
+
+    .footer-brand h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .footer-brand span {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: #4a3f3a;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #4a3f3a;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: #4a3f3a;
+    }
+
+    .footer-col ul li a:hover {
+      color: #000;
+    }
+
+    .newsletter-form {
+      display: flex;
+      margin-top: 8px;
+    }
+
+    .newsletter-form input {
+      padding: 8px 12px;
+      border: 1px solid #d5c6be;
+      background-color: #fff;
+      font-size: 13px;
+      outline: none;
+      width: 190px;
+    }
+
+    .newsletter-form button {
+      padding: 8px 16px;
+      background-color: #2b2320;
+      color: #fff;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #e0d1c9;
+      padding-top: 18px;
+      font-size: 12px;
+      color: #5a4e49;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .shop-layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .navbar {
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
+<body>
 
-  <body style="margin: 0; padding: 0;">
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="top-bar">
+    ✦ PURE 925 STERLING SILVER | FREE SHIPPING ON PREPAID ORDERS ✦
+  </div>
 
-  <iframe src="navbar.html" style="width: 100%; height: 115px; border: none; display: block; margin: 0; padding: 0;"></iframe>
- 
-  
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <h2>ROOVI</h2>
+      <span>925 SILVER JEWELLERY</span>
+    </a>
 
-  <main>
-    <h2>Welcome to ROOVI</h2>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <input type="text" class="search-box" placeholder="Search">
+      <span class="nav-icons">👤</span>
+      <span class="nav-icons">🛍️</span>
+    </div>
+  </header>
+
+  <!-- SHOP SECTION -->
+  <main class="roovi-shop-section">
+    <div class="shop-header">
+      <h1>Shop All Jewellery</h1>
+      <p>Discover our pure 925 sterling silver collection crafted for everyday elegance.</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <strong>Filter By:</strong>
+        <select><option>Category</option><option>Rings</option><option>Earrings</option></select>
+        <select><option>Price</option><option>Low to High</option><option>High to Low</option></select>
+        <select><option>Material</option><option>925 Sterling Silver</option></select>
+      </div>
+
+      <div class="filter-group">
+        <strong>Sort By:</strong>
+        <select><option>Featured</option><option>Newest</option><option>Best Selling</option></select>
+      </div>
+    </div>
+
+    <div class="items-count">Showing 1–12 of 36 items</div>
+
+    <!-- Sidebar + Product Grid -->
+    <div class="shop-layout">
+      
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <h3>Categories <span>⌃</span></h3>
+        <ul>
+          <li><a href="#">All</a></li>
+          <li><a href="#">Rings</a></li>
+          <li><a href="#">Earrings</a></li>
+          <li><a href="#">Necklaces</a></li>
+          <li><a href="#">Bracelets</a></li>
+          <li><a href="#">Anklets</a></li>
+          <li><a href="#">Toe Rings</a></li>
+        </ul>
+
+        <div class="sidebar-box">Price Range <span>⌄</span></div>
+        <div class="sidebar-box">Availability <span>⌄</span></div>
+      </aside>
+
+      <!-- 3x2 Product Grid -->
+      <div class="product-grid">
+        
+        <!-- Product 1 -->
+        <div class="product-card">
+          <span class="wishlist-icon">♡</span>
+          <img src="roovi_images_clone/petalring.webp" alt="Petal Silver Ring">
+          <h4>Petal Silver Ring</h4>
+          <p class="price">₹1,799</p>
+          <div class="rating">★★★★☆</div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <img src="roovi_images_clone/daisy silver.avif" alt="Daisy Silver Necklace">
+          <h4>Daisy Silver Necklace</h4>
+          <p class="price">₹2,499</p>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <img src="roovi_images_clone/bloomdrop.avif" alt="Bloom Drop Earrings">
+          <h4>Bloom Drop Earrings</h4>
+          <p class="price">₹1,999</p>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <img src="roovi_images_clone/Festive_Gold_Bracelet_Still_Life_1.avif" alt="Floral Silver Bracelet">
+          <h4>Floral Silver Bracelet</h4>
+          <p class="price">₹2,299</p>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+          <img src="roovi_images_clone/lotusearrings.avif" alt="Lotus Stud Earrings">
+          <h4>Lotus Stud Earrings</h4>
+          <p class="price">₹1,599</p>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card">
+          <img src="roovi_images_clone/Lotus_Charm_Anklets_on_Satin.avif" alt="Classic Silver Anklet">
+          <h4>Classic Silver Anklet</h4>
+          <p class="price">₹2,199</p>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <a href="#" class="active">1</a>
+      <a href="#">2</a>
+      <a href="#">3</a>
+      <a href="#">→</a>
+    </div>
   </main>
-   <iframe src="footer.html" style="width: 100%; height: 115px; border: none; display: block; margin: 0; padding: 0;"></iframe>
+
+  <!-- FOOTER -->
+  <footer class="roovi-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>ROOVI</h2>
+        <span>925 SILVER JEWELLERY</span>
+        <p>Elegance. Forever.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <ul>
+          <li>hello@roovi.com</li>
+          <li>+91 98765 43210</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Subscribe to our newsletter</h4>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Enter your email">
+          <button>Subscribe</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Roovi. All rights reserved. ♥
+    </div>
+  </footer>
 
 </body>
 </html>

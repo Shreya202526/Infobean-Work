@@ -4,18 +4,277 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ROOVI - 925 Silver Jewellery</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styleindex.css">
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Inter:wght@400;500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+   .heading{
+      background-color: #FAF7F2;
+      margin-bottom: 20px;
+      padding: 20px 0;
+    }
+* {
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+}
+section {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;        /* center ki jagah stretch — dono cards ki height barabar hogi */
+    justify-content: center;
+    gap: 40px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.title1 {
+    border: 1px solid #d9c5b8;
+    border-radius: 12px;
+    width: 35%;                  /* Thoda wide, zyada clean lagega */
+    padding: 35px;
+    background-color: #faf3ef;
+    box-sizing: border-box;
+}
+
+.title2 {
+    border: 1px solid #d9c5b8;
+    border-radius: 12px;
+    width: 35%;
+    padding: 35px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Agar title2 ke andar .form-card hai to uska extra border aur padding hata dein */
+.title2 .form-card {
+    border: none;
+    padding: 0;
+    max-width: none;
+}
+   
+
+.header{
+        position: sticky;
+    top: 0;
+    z-index: 1000;
+    }
+li{
+    list-style-type: none;
+}
+i{
+    color:darksalmon;
+    font-size: medium;
+}
+.icons i{
+    color:black;
+    font-size: large
+}
+.map-section img{
+    height: 250px;
+    width:100%;
+    object-fit: cover;
+    padding: 0;
+    margin: 0;
+}
+.map-caption {
+
+    text-align: center;
+    padding: 12px;
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+}
+/* Card Container */
+.form-card {
+    background-color: #ffffff;
+    border: 1px solid #d9c5b8;
+    border-radius: 12px;
+    padding: 35px;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: #2b2623;
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+/* Form Layout */
+.contact-form .form-group {
+    margin-bottom: 16px;
+}
+
+.contact-form label {
+    display: block;
+    font-size: 13px;
+    color: #3d3531;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dcd1ca;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.contact-form input {
+    height: 42px;
+}
+
+.contact-form textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #8c7060;
+}
+
+/* Send Message Button */
+.submit-btn {
+    background-color: #2b2623;
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 28px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #463e39;
+}
+</style>
 </head>
+
 <body style="margin: 0; padding: 0;">
 
-  <iframe src="navbar.html" style="width: 100%; height: 115px; border: none; display: block; margin: 0; padding: 0;"></iframe>
-  <div>
-  <iframe src="footer.html" style="width: 100%; height: 115px; border: none; display: block; margin: 0; padding: 0;"></iframe>
-  </div>
+  <div class="header">
+        <div class="header1">
+            <p class="intro">✦ PURE 925 STERLING SILVER | FREE SHIPPING ON PREPAID ORDERS ✦</p>
+        </div>
+        <div class="mainheader">
+            <div class="logo">
+                <h1>ROOVI</h1>
+                <p>925 SILVER JEWELLERY</p>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search jewellery...">
+                    <button type="button">⌕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+  <main>
+     <div class="heading">
+     <h1 style="text-align: center;font-family: 'Playfair Display', serif; margin: 0;">Contact Us</h1>
+     <h3 style="text-align: center; font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;">We'd love to hear from you. Get in touch with our team.</h3>
+    </div>
+    <section class="section">
+      <div class="title1">
+                    <h3>Get In Touch</h3>
+                    <br>
+
+                    <ol><i class="bi bi-geo-alt"></i><b> Visit Our Boutique
+                        </b> <li>
+                              102, Silver Arcade, Galleria Road, Jaipur, Rajasthan - 302001 
+                    </li>
+                </ol>
+
+            <ol>
+                <i class="bi bi-telephone"></i><b> Call us</b>
+                <li>+91 98765 43210 | (Mon-Sat, 10 AM - 7 PM)</li>
+            </ol>
+            <ol>
+                <i class="bi bi-envelope"></i><b> Email Us:</b>
+                <li>hello@roovi.com | care@roovi.com</li>
+            </ol>
+            <ol>
+                <i class="bi bi-person-plus"></i></i><b> Follow us</b>
+                <div class="icons">
+                <i class="bi bi-instagram"></i>
+                <i class="bi bi-facebook"></i>
+                <i class="bi bi-pinterest"></i>
+                <i class="bi bi-youtube"></i></li>
+                </div>
+            </ol>
+      </div>
+      <div class="title2">
+          <div class="contact-card form-card">
+    <h2>Send Us a Message</h2>
+    
+    <form action="#" method="post" class="contact-form">
+        <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" name="full_name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone">
+        </div>
+
+        <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+        </div>
+
+        <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message &rarr;</button>
+    </form>
+</div>
+      </div>
+    </section>
+        <div class="map-section">
+    <img src="roovi_images_clone/map.png" alt="Flagship Studio, Jaipur" class="map-img">
+    <p class="map-caption">Visit Our Store | Flagship Studio, Jaipur</p>
+</div>
+  </main>
+  
+  <iframe src="footer.html" style="width: 100%; height: 200px; border: none; display: block; margin: 0; padding: 0; overflow: hidden; "></iframe>
+
   
 
-  <main>
-    <h2>Welcome to ROOVI</h2>
-  </main>
+  
 </body>
 </html>

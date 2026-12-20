@@ -4,18 +4,106 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ROOVI - 925 Silver Jewellery</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styleindex.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Inter:wght@400;500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    .heading{
+      background-color: #FAF7F2;
+      margin-bottom: 20px;
+      padding: 20px 0;
+    }
+* {
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+}
+img{
+  height:350px;
+  width:550px;
+  border-radius: 1cm;
+  object-fit: cover;
+  display: block;
+}
+.story-section{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin: 20px auto;
+  padding: 20px;
+}
+.story-text{
+  width: 400px;
+}
+.header{
+        position: sticky;
+    top: 0;
+    z-index: 1000;
+    }
+  </style>
 </head>
 <body style="margin: 0; padding: 0;">
 
-  <iframe src="navbar.html" style="width: 100%; height: 115px; border: none; display: block; margin: 0; padding: 0;"></iframe>
-  
+  <div class="header">
+        <div class="header1">
+            <p class="intro">✦ PURE 925 STERLING SILVER | FREE SHIPPING ON PREPAID ORDERS ✦</p>
+        </div>
+        <div class="mainheader">
+            <div class="logo">
+                <h1>ROOVI</h1>
+                <p>925 SILVER JEWELLERY</p>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search jewellery...">
+                    <button type="button">⌕</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
   <main>
-    <h2></h2>
+    <div class="heading">
+     <h1 style="text-align: center;font-family: 'Playfair Display', serif; margin: 0;">Our Story</h1>
+     <h3 style="text-align: center; font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;">Timeless Elegance in Pure 925 Sterling Silver</h3>
+    </div>
+    <section class="story-section">
+    <div class="image1">
+      <img src="roovi_images_clone/image.png" alt="927">
+    </div>
+    <div class="story-text">
+      <h2>Crafted for Every Moment</h2>
+      <br>
+      <p>ROOVI's 925 sterling silver jewelry blends timeless beauty with everyday comfort, crafted with delicate details for a refined and effortless look.</p>
+      <p>We believe great design should feel inspiring and timeless, complementing every outfit. From careful selection to thoughtful packaging, each piece is perfected to become a lasting keepsake for your everyday moments.</p>
+    </div>
+    </section>
+    <section class="story-section">
+      <div class="story-text">
+      <h2>Pure Craftmen</h2>
+      <br>
+      <p>Every piece is thoughtfully hand-finished with smooth, polished edges for lasting shine and all-day comfort, showcasing fine craftsmanship in every curve.
+      </p>
+      <p>Made with skin-friendly 925 sterling silver, ROOVI's delicate designs are crafted to feel gentle on your skin and become a cherished part of your jewelry collection.</p>
+    </div>
+    <div class="image2">
+      <img src="roovi_images_clone/img2.png" alt="927">
+    </div>
+    </section>
   </main>
-  <iframe src="footer.html" style="width: 100%; height: 115px; border: none; display: block; margin: 0; padding: 0;"></iframe>
+ <iframe src="footer.html" style="width: 100%; height: 200px; border: none; display: block; margin: 0; padding: 0; overflow: hidden; "></iframe>
 
-  
 </body>
 </html>
